@@ -109,7 +109,7 @@ const venueAliases=[
 function inferVenue(p){return p.venue?.trim()||venueAliases.find(([,pattern])=>pattern.test(p.version||""))?.[0]||((/预印本/.test(p.version||""))?"预印本":"待补")}
 function inferYear(p){return String(p.year||String(p.version||"").match(/(?:19|20)\d{2}/)?.[0]||"待补")}
 function displayVenue(p){return p.venue?.trim()||inferVenue(p)}
-function displayYear(p){return p.year?String(p.year):inferYear(p)}
+function displayYear(p){return p.id==="120"?"2025 arXiv / 2026 BME":(p.year?String(p.year):inferYear(p))}
 function shortLabel(p){
   return p.short?.trim()||String(fullTitle(p)).split(/\s+/).find(word=>word.length>2)||p.title;
 }
