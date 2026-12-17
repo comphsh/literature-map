@@ -1,4 +1,5 @@
 # Textbooks Are All You Need
+作者：Suriya Gunasekar Yi Zhang Jyoti Aneja Caio C´esar Teodoro Mendes Allie Del Giorno Sivakanth Gopi Mojan Javaheripi Piero Kaufmann Gustavo de Rosa Olli Saarikivi Adil Salim Shital Shah Harkirat Singh Behl Xin Wang S´ebastien Bubeck Ronen Eldan Adam Tauman Kalai Yin Tat Lee Yuanzhi Li
 
 2023 arxiv · 可用信息与训练扩展 · 附件条目 204
 
@@ -26,15 +27,7 @@
 
 神经影像元数据清洗中的“质量”如何操作化？
 
+
 ## 直接相连的论文
 
-- [Data-Constrained Scaling](205-data-constrained-scaling.md) · 同题并行 · 数据质量与重复量。两作分别衡量语料筛选/合成与重复带来的训练收益。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2023_arxiv_Textbooks%20Are%20All%20You%20Need.pdf)
-- [在线来源](https://arxiv.org/abs/2306.11644v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [Data-Constrained Scaling](papers/205-data-constrained-scaling.md) · 同题并行 · 数据质量与重复量。两作分别衡量语料筛选/合成与重复带来的训练收益。

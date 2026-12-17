@@ -1,4 +1,5 @@
 # BrainWorld
+作者：Junfeng Xia 1 Wenhao Ye 1,3 Junxiang Zhang 1,4 Xuanye Pan 1 Mo Wang 2,1,5,\* Quanying Liu 1,4,5,\*
 
 2026 · 本地 NeurIPS 版 · fMRI 时序与生成 · 附件条目 309
 
@@ -30,17 +31,14 @@
 
 用重复扫描与外部患者站点评估生成增强，并检查其是否引入诊断捷径。
 
+
 ## 直接相连的论文
 
-- ← [Brain Harmony](121-brain-harmony.md) · 论文基线 · 融合表征与未来生成。BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。
-- [Brain-DiT](117-brain-dit.md) · 同题并行 · 扩散表征与滚动生成。同用扩散方法，前者去噪预训练表征，后者预测未来 4D 窗口。
-- ← [Omni-fMRI](118-omni-fmri.md) · 论文基线 · 功能表征用于生成对照。BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。
-
-## 原文
-
-PDF p. 3 §2.3；p. 6 §4.1；pp. 8–9 表 1–2、限制
-
-- [本地 PDF](../../../../paper_list/2026_NIPS_BrainWorld%20Modeling%20Whole-Brain%20Functional%20Dynamics%20through%20Predictive%204D%20fMRI%20Generation.pdf)
-- [在线来源](https://arxiv.org/abs/2606.17742v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Brain Harmony](papers/121-brain-harmony.md) · 论文基线 · 融合表征与未来生成。BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。
+- ↔ [Brain-DiT](papers/117-brain-dit.md) · 同团队作者重叠 · 共享作者团队；扩散表征与预测生成。Brain-DiT 与 BrainWorld 作者表均列 Junfeng Xia、Wenhao Ye、Xuanye Pan、Mo Wang、Quanying Liu。两文任务不同，作者重叠本身不证明方法继承。
+- ← [Omni-fMRI](papers/118-omni-fmri.md) · 论文基线 · 功能表征用于生成对照。BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。
+- ← [BrainLM](papers/123-brainlm.md) · 论文基线 · BrainLM 生成与迁移基线。BrainWorld 本地原文 §4.1、表 1–2：BrainLM 纳入预测生成与下游迁移比较。
+- ← [NeuroSTORM](papers/120-neurostorm.md) · 论文基线 · NeuroSTORM 生成与迁移基线。BrainWorld 本地原文 §4.1、表 1–2：NeuroSTORM 纳入预测生成与下游迁移比较。
+- ← [Brain-JEPA](papers/122-brain-jepa.md) · 论文基线 · Brain-JEPA 表征基线。BrainWorld 本地原文 §4.4、表 3 及补充材料模型说明：Brain-JEPA 作为下游表征模型比较。
+- ← [BrainMass](papers/125-brainmass.md) · 论文基线 · BrainMass 功能条件与表征基线。BrainWorld 本地原文 §4.4、表 3 及补充材料 §C：BrainMass 用于 past-FC 编码，并作为下游比较模型。
+- ← [SLIM-Brain](papers/119-slim-brain.md) · 论文基线 · SLIM-Brain 表征基线。BrainWorld 本地原文补充模型对照表：SLIM-Brain 列为下游表征对照。

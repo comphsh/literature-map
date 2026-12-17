@@ -1,4 +1,5 @@
 # AREION
+作者：Anonymous authors
 
 2026 · 预印本 · 本地为 ICLR 2027 审稿稿 · 脑连接组与临床解释 · 附件条目 305
 
@@ -30,16 +31,8 @@ Brain Region Contextualizing 给不同图谱的脑区建立共享上下文；分
 
 未见图谱和未见临床站点同时出现时，疾病分类和脑区解释能否稳定迁移？
 
+
 ## 直接相连的论文
 
-- ← [BrainGFM](115-braingfm.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。
-- ← [MV-BrainFM](103-mv-brainfm.md) · 原文引用 · 同人视图对齐与脑区上下文。AREION §2 讨论 MV-BrainFM，提出未见图谱适配及脑区上下文建模。
-
-## 原文
-
-本地 PDF pp. 5–6 §3；p. 9 §4.2.2、表 2（页码按 PDF 序号） · 本地为 ICLR 2027 审稿稿，在线链接指向 bioRxiv 预印本。
-
-- [本地 PDF](../../../../paper_list/2026_bioRxiv_AREION%20A%20Foundation%20Model%20for%20Atlas-Agnostic%20Representation%20Learning%20of%20Brain%20Connectome.pdf)
-- [在线来源](https://www.biorxiv.org/content/10.64898/2026.09.26.754551v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [BrainGFM](papers/115-braingfm.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。
+- ← [MV-BrainFM](papers/103-mv-brainfm.md) · 原文引用 · 同人视图对齐与脑区上下文。AREION §2 讨论 MV-BrainFM，提出未见图谱适配及脑区上下文建模。

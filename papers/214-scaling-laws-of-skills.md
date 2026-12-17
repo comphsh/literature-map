@@ -1,4 +1,5 @@
 # Scaling Laws of Skills
+作者：Evolvent AI Team
 
 2026 NIPS · 推理与 Agent 扩展 · 附件条目 214
 
@@ -26,16 +27,8 @@
 
 工具库跨实验室增大时，粒度和暴露方式怎么选？
 
+
 ## 直接相连的论文
 
-- [Scaling Agent Systems](209-scaling-agent-systems.md) · 同题并行 · 协作者数及可调用技能数。分别考察协作拓扑和技能库大小、粒度、暴露策略。
-- [NeuroPilot](134-neuropilot.md) · 评估迁移 · 随预处理技能库扩展测错选。借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_NIPS_The%20Scaling%20Laws%20of%20Skills%20in%20LLM%20Agent%20Systems.pdf)
-- [在线来源](https://arxiv.org/abs/2605.16508v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [Scaling Agent Systems](papers/209-scaling-agent-systems.md) · 同题并行 · 协作者数及可调用技能数。分别考察协作拓扑和技能库大小、粒度、暴露策略。
+- ↔ [NeuroPilot](papers/134-neuropilot.md) · 评估迁移 · 随预处理技能库扩展测错选。借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。

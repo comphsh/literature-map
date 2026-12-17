@@ -1,4 +1,5 @@
 # Brain-DiT
+作者：Junfeng Xia 1 , Wenhao Ye 1,2 , Xuanye Pan 1 , Xinke Shen 1 , Mo Wang 1\* , and Quanying Liu 1\*
 
 MICCAI 2026 · fMRI 时序与生成 · 附件条目 117
 
@@ -30,17 +31,12 @@ DiT 扩散去噪学习多尺度表征；元数据与去噪时间步条件通过 
 
 站点、诊断和采集协议强相关时，仍能在未知站点及未知 TR 上稳健预测吗？
 
+
 ## 直接相连的论文
 
-- [BrainMoE · fMRI](112-brainmoe-fmri.md) · 同题并行 · 多状态专家与扩散。两篇均扩大 fMRI 状态覆盖。BrainMoE 混合认知专家，Brain-DiT 从不同状态条件化学习。
-- [BrainWorld](309-brainworld.md) · 同题并行 · 扩散表征与滚动生成。同用扩散方法，前者去噪预训练表征，后者预测未来 4D 窗口。
-- ← [SLIM-Brain](119-slim-brain.md) · 论文基线 · 选窗 JEPA 与扩散。Brain-DiT 基线包含 SlimBrain-MAE 及 SlimBrain-JEPA。
-
-## 原文
-
-PDF pp. 4–5 方法；pp. 7–9 预训练、OOD 评估与消融
-
-- [本地 PDF](../../../../paper_list/2026_MICCAI_Brain-dit%20A%20universal%20multi-state%20fmri%20foundation%20model%20with%20metadata-conditioned%20pretraining.pdf)
-- [在线来源](https://arxiv.org/abs/2604.12683v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [BrainMoE · fMRI](papers/112-brainmoe-fmri.md) · 同题并行 · 多状态专家与扩散。两篇均扩大 fMRI 状态覆盖。BrainMoE 混合认知专家，Brain-DiT 从不同状态条件化学习。
+- ↔ [BrainWorld](papers/309-brainworld.md) · 同团队作者重叠 · 共享作者团队；扩散表征与预测生成。Brain-DiT 与 BrainWorld 作者表均列 Junfeng Xia、Wenhao Ye、Xuanye Pan、Mo Wang、Quanying Liu。两文任务不同，作者重叠本身不证明方法继承。
+- ← [SLIM-Brain](papers/119-slim-brain.md) · 论文基线 · 选窗 JEPA 与扩散。Brain-DiT 基线包含 SlimBrain-MAE 及 SlimBrain-JEPA。
+- ← [BrainLM](papers/123-brainlm.md) · 论文基线 · BrainLM 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：BrainLM 列为预训练表征基线。
+- ← [Brain-JEPA](papers/122-brain-jepa.md) · 论文基线 · Brain-JEPA 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：Brain-JEPA 列为预训练表征基线。
+- ← [BrainMass](papers/125-brainmass.md) · 论文基线 · BrainMass 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：BrainMass 列为预训练表征基线。

@@ -1,4 +1,5 @@
 # Universal Brain Model
+作者：Hubert Banville 1,∗ , Stéphane d’Ascoli 1,∗ , Simon Dahan 1,∗ , Julien Gadonneix 1,2,3,∗ , Bruno Aristimunha 4,∗ , Yohann Benchetrit 1 , Pierre Guetschel 5 , Jérémy Rapin 1 , Marlène Careil 1 , Jarod Lévy 1,6 , Saarang Panchavati 1 , Antoine Ratouchniak 1 , Linnea Evanson 1 , Mingfang (Lucy) Zhang 7,2 , Elisa Cascardi 1 , Katelyn Begany 1 , Teon Brooks 1 , Josephine Raugel 1,7 , Sophia Houhamdi 1,6 , Corentin Bel 7,8 , Andrea Santos Revilla 2,3 , Cédric Rommel 9 , Bhargav Kowshik 4 , Juan Cobos Álvarez 10 , Cuong Trinh Manh 11 , Quoc Duc Nguyen 11 , Julie Bonnaire 2 , Pierre Bourdillon 2,3 , Christophe Pallier 8 , Thomas Moreau 6 , Arnaud Delorme 4 , Jean-Rémi King 1
 
 Meta FAIR · 2026 · EEG 与多设备表征 · 附件条目 307
 
@@ -30,16 +31,8 @@ NeuralBench 包含 74 项任务；报告随模型规模与预训练算力增加�
 
 在小样本临床队列、缺配对 EEG 及低质量 fMRI 中，五模态联合训练能带来多少可复现收益？
 
+
 ## 直接相连的论文
 
-- ← [Brain-OF](105-brain-of.md) · 论文基线 · 三模态与五设备。UBM 的 NeuralBench 与模型引用包含 Brain-OF，见本地 PDF pp. 5–9、§A。
-- ← [NeuroRVQ](104-neurorvq.md) · 原文引用 · RVQ tokenizer 与多设备模型。UBM 引用 NeuroRVQ，并在设备基准中报告其模型对照。
-
-## 原文
-
-PDF pp. 3–4 架构和预处理；p. 12 局限；§A.1.8 fMRI 对照
-
-- [本地 PDF](../../../../paper_list/2026_Meta_Universal%20Brain%20Model%20%20A%20unified%20architecture%20to%20scale%20with%20human%20brain%20activity.pdf)
-- [在线来源](https://github.com/facebookresearch/universal-brain)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Brain-OF](papers/105-brain-of.md) · 论文基线 · 三模态与五设备。UBM 的 NeuralBench 与模型引用包含 Brain-OF，见本地 PDF pp. 5–9、§A。
+- ← [NeuroRVQ](papers/104-neurorvq.md) · 原文引用 · RVQ tokenizer 与多设备模型。UBM 引用 NeuroRVQ，并在设备基准中报告其模型对照。

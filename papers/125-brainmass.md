@@ -1,4 +1,5 @@
 # BrainMass
+作者：Yanwu Yang, Member, IEEE, Chenfei Ye, Guinan Su, Ziyao Zhang, Zhikai Chang, Hairui Chen, Piu Chan, Yue Yu, Ting Ma Member, IEEE
 
 2024 TMI · 脑连接组与临床解释 · 附件条目 125
 
@@ -26,19 +27,13 @@
 
 站点留出且年龄和头动匹配时增益是否稳定？
 
+
 ## 直接相连的论文
 
-- → [Brain Harmony](121-brain-harmony.md) · 论文基线 · 静态 FC 与异质 TR 动态。Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。
-- → [MV-BrainFM](103-mv-brainfm.md) · 论文基线 · 静态连接预训练对照。MV-BrainFM §§II–IV 对比同类静态功能连接预训练，包括 BrainMass。
-- → [BrainGFM](115-braingfm.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。
-- → [FCN-LLM](128-fcn-llm.md) · 原文引用 · 连接组编码到图级指令。FCN-LLM §2 引用 BrainMass，区分预训练图表征与 LLM 交互。
-- → [fMRI-LM](129-fmri-lm.md) · 论文基线 · 静态连接与时序 token。fMRI-LM 实验表列 BrainMass；两者输入空间与任务接口有别。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2024_TMI_Brainmass%20Advancing%20brain%20network%20analysis%20for%20diagnosis%20with%20large-scale%20self-supervised%20learning.pdf)
-- [在线来源](https://arxiv.org/abs/2403.01433v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- → [Brain Harmony](papers/121-brain-harmony.md) · 论文基线 · 静态 FC 与异质 TR 动态。Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。
+- → [MV-BrainFM](papers/103-mv-brainfm.md) · 论文基线 · 静态连接预训练对照。MV-BrainFM §§II–IV 对比同类静态功能连接预训练，包括 BrainMass。
+- → [BrainGFM](papers/115-braingfm.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。
+- → [FCN-LLM](papers/128-fcn-llm.md) · 原文引用 · 连接组编码到图级指令。FCN-LLM §2 引用 BrainMass，区分预训练图表征与 LLM 交互。
+- → [fMRI-LM](papers/129-fmri-lm.md) · 论文基线 · 静态连接与时序 token。fMRI-LM 实验表列 BrainMass；两者输入空间与任务接口有别。
+- → [Brain-DiT](papers/117-brain-dit.md) · 论文基线 · BrainMass 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：BrainMass 列为预训练表征基线。
+- → [BrainWorld](papers/309-brainworld.md) · 论文基线 · BrainMass 功能条件与表征基线。BrainWorld 本地原文 §4.4、表 3 及补充材料 §C：BrainMass 用于 past-FC 编码，并作为下游比较模型。

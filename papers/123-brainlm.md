@@ -1,4 +1,5 @@
 # BrainLM
+作者：Josue Ortega Caro§ ,1 , Antonio H. de O. Fonseca§ ,2 , Syed A. Rizvi§ ,4 , Matteo Rosati§ ,5 , Christopher Averill 3 , James L. Cross 4 , Prateek Mittal 4 , Emanuele Zappala 11 , Rahul M. Dhodapkar 7 , Chadi G. Abdallah 3, \*\* , David van Dijk 1,2,4,8,9,10, \*\*
 
 ICLR 2024 · fMRI 时序与生成 · 附件条目 123
 
@@ -30,16 +31,10 @@ AAL-424 分区时间序列，采样约 1 Hz；用脑区空间坐标表达位置�
 
 用留站点评估检验弱标签、年龄段或采样协议改变后的迁移。
 
+
 ## 直接相连的论文
 
-- → [Brain-JEPA](122-brain-jepa.md) · 沿用或扩展 · 波形目标改为潜预测。Brain-JEPA §§1–3 点名 BrainLM，改为潜空间预测及功能位置编码。
-- → [FM-as-Tools](136-fm-as-tools.md) · 沿用或扩展 · BrainLM 封装为分析工具。FM-as-Tools 明确将 BrainLM 作为 ROI 工具实例。
-
-## 原文
-
-PDF pp. 3–4 §§3.1–3.2；验证见 §§4–5
-
-- [本地 PDF](../../../../paper_list/2024_ICLR_BrainLM%20A%20foundation%20model%20for%20brain%20activity%20recordings.pdf)
-- [在线来源](https://proceedings.iclr.cc/paper_files/paper/2024/hash/029ce70401321de3808b3ac39e1ab167-Abstract-Conference.html)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- → [Brain-JEPA](papers/122-brain-jepa.md) · 沿用或扩展 · 波形目标改为潜预测。Brain-JEPA §§1–3 点名 BrainLM，改为潜空间预测及功能位置编码。
+- → [FM-as-Tools](papers/136-fm-as-tools.md) · 沿用或扩展 · BrainLM 封装为分析工具。FM-as-Tools 明确将 BrainLM 作为 ROI 工具实例。
+- → [Brain-DiT](papers/117-brain-dit.md) · 论文基线 · BrainLM 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：BrainLM 列为预训练表征基线。
+- → [BrainWorld](papers/309-brainworld.md) · 论文基线 · BrainLM 生成与迁移基线。BrainWorld 本地原文 §4.1、表 1–2：BrainLM 纳入预测生成与下游迁移比较。

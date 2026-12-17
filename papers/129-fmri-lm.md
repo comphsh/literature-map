@@ -1,4 +1,5 @@
 # fMRI-LM
+作者：Yuxiang Wei 1,† Yanteng Zhang 1 Xi Xiao 2 Chengxuan Qian 3 Tianyang Wang 2 Vince D. Calhoun 1,†
 
 2026 CVPR · 脑信号与语言 · 附件条目 129
 
@@ -26,19 +27,12 @@
 
 真人自由描述、未见站点或疾病中的语义能否可靠？
 
+
 ## 直接相连的论文
 
-- ← [BrainMass](125-brainmass.md) · 论文基线 · 静态连接与时序 token。fMRI-LM 实验表列 BrainMass；两者输入空间与任务接口有别。
-- ← [Brain-JEPA](122-brain-jepa.md) · 论文基线 · 神经预测与语言联合目标。fMRI-LM 引言、方法与实验列 Brain-JEPA 为此前神经信号表征方案。
-- ← [NeuroLM](302-neurolm.md) · 原文引用 · EEG token 与 fMRI token。fMRI-LM 参考文献引用 NeuroLM。两文都用神经 token 和语言模型，模态与语料不同。
-- [BrainChat](124-brainchat.md) · 同题并行 · 刺激描述与通用指令。BrainChat 描述已见刺激；fMRI-LM 将神经时序、结构化描述和下游指令联合建模。
-- [FCN-LLM](128-fcn-llm.md) · 同题并行 · 时序语言化与连接组语言化。两论文分别把 fMRI 时序 token 和静态连接图接到 LLM。
-- [NeuroVLM · 研究图谱](126-neurovlm.md) · 同题并行 · 文献统计图与个体时序。把群体研究图文与个体扫描时序的对齐范围区分开。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_CVPR_fMRI-LM%20Towards%20a%20Universal%20Foundation%20Model%20for%20Language-Aligned%20fMRI%20Understanding.pdf)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [BrainMass](papers/125-brainmass.md) · 论文基线 · 静态连接与时序 token。fMRI-LM 实验表列 BrainMass；两者输入空间与任务接口有别。
+- ← [Brain-JEPA](papers/122-brain-jepa.md) · 论文基线 · 神经预测与语言联合目标。fMRI-LM 引言、方法与实验列 Brain-JEPA 为此前神经信号表征方案。
+- ← [NeuroLM](papers/302-neurolm.md) · 原文引用 · EEG token 与 fMRI token。fMRI-LM 参考文献引用 NeuroLM。两文都用神经 token 和语言模型，模态与语料不同。
+- ↔ [BrainChat](papers/124-brainchat.md) · 同题并行 · 刺激描述与通用指令。BrainChat 描述已见刺激；fMRI-LM 将神经时序、结构化描述和下游指令联合建模。
+- ↔ [FCN-LLM](papers/128-fcn-llm.md) · 同题并行 · 时序语言化与连接组语言化。两论文分别把 fMRI 时序 token 和静态连接图接到 LLM。
+- ↔ [NeuroVLM · 研究图谱](papers/126-neurovlm.md) · 同题并行 · 文献统计图与个体时序。把群体研究图文与个体扫描时序的对齐范围区分开。

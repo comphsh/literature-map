@@ -1,4 +1,5 @@
 # ConceptNeuro
+作者：Song Wang 1∗ Zhenyu Lei 2 Zhen Tan 2 Jundong Li 2 Javier Rasero 2
 
 2025 arxiv · 脑连接组与临床解释 · 附件条目 111
 
@@ -26,16 +27,8 @@ LLM 生成与过滤连接组概念，将概念实现为子图，再走概念分�
 
 跨年龄和站点时概念、方向和诊断校准是否稳定？
 
+
 ## 直接相连的论文
 
-- [BLEG](130-bleg.md) · 同题并行 · 子图概念与语言增强。ConceptNeuro 用概念子图作为瓶颈，BLEG 用语言增强图表征，二者对解释的承诺不同。
-- [Surface Cues Over Structure](140-surface-cues-over-structure.md) · 评估迁移 · 置乱概念名及真实子图。将 Surface Cues 的控制实验迁到概念瓶颈是本图提议，验证语义与拓扑贡献。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2025_arxiv_Interpretable%20Neuropsychiatric%20Diagnosis%20via%20Concept-Guided%20Graph%20Neural%20Networks.pdf)
-- [在线来源](https://arxiv.org/abs/2510.03351v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [BLEG](papers/130-bleg.md) · 同题并行 · 子图概念与语言增强。ConceptNeuro 用概念子图作为瓶颈，BLEG 用语言增强图表征，二者对解释的承诺不同。
+- ↔ [Surface Cues](papers/140-surface-cues-over-structure.md) · 评估迁移 · 置乱概念名及真实子图。将 Surface Cues 的控制实验迁到概念瓶颈是本图提议，验证语义与拓扑贡献。

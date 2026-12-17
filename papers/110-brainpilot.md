@@ -1,4 +1,5 @@
 # BrainPilot
+作者：Haoxuan Li 1,2,\* , Tianci Gao 2,3,\* , Jianhe Li 4,\* , Yang Fan 5,\* , Runze Shi 1,2 , Weiran Wang 6 , Tianxiang Zhao 2,7 , Zezhao Wu 8 , Xiaoyang Jiang 9 , Qihui Zhang 10 , Jia Li 1 , Xiao Xiao 6 , Kai Du 11 , Xiaoxuan Jia 8 , Chao Xie 11 , Lu Mi 1,2, #
 
 2026 arxiv · 神经影像与科研 Agent · 附件条目 110
 
@@ -26,16 +27,8 @@ PI 与领域专家协作，利用知识库、技能和 Graph of Trace，另有 A
 
 跨团队复做长任务时，审计链能否定位结论分歧？
 
+
 ## 直接相连的论文
 
-- [NeuroAgent](133-neuroagent.md) · 同题并行 · 影像分析链与科研任务链。比较数据处理复做和研究过程追踪的不同覆盖。
-- [Brain Researcher](109-brain-researcher.md) · 同题并行 · 流程可追溯与主张可辩护。BrainPilot 记录过程与审计。Brain Researcher 重点检验多分析结果能支撑何等强度结论。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_BrainPilot%20Automating%20Brain%20Discovery%20with%20Agentic%20Research.pdf)
-- [在线来源](https://arxiv.org/abs/2607.15079v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [NeuroAgent](papers/133-neuroagent.md) · 同题并行 · 影像分析链与科研任务链。比较数据处理复做和研究过程追踪的不同覆盖。
+- ↔ [Brain Researcher](papers/109-brain-researcher.md) · 同题并行 · 流程可追溯与主张可辩护。BrainPilot 记录过程与审计。Brain Researcher 重点检验多分析结果能支撑何等强度结论。

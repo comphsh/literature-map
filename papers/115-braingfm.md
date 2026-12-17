@@ -1,4 +1,5 @@
 # BrainGFM
+作者：Xinxu Wei a , Kanhao Zhao a , Yong Jiao a , Lifang He a , Yu Zhang b
 
 ICLR 2026 · 脑连接组与临床解释 · 附件条目 115
 
@@ -30,18 +31,10 @@ ICLR 2026 · 脑连接组与临床解释 · 附件条目 115
 
 同步改变图谱、站点与人群时，保持受试者独立的测试能否复现增益？
 
+
 ## 直接相连的论文
 
-- ← [BrainMass](125-brainmass.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。
-- → [MV-BrainFM](103-mv-brainfm.md) · 论文基线 · 提示适配与多视图一致性。MV-BrainFM 把 BrainGFM 纳入跨图谱相关工作和对比。
-- → [AREION](305-areion.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。
-- → [FCN-LLM](128-fcn-llm.md) · 原文引用 · 脑图提示与语言交互。FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。
-
-## 原文
-
-PDF pp. 4–8 图构建、提示与实验；p. 10 §B
-
-- [本地 PDF](../../../../paper_list/2026_ICLR_A%20Brain%20Graph%20Foundation%20Model%20Pre-Training%20and%20Prompt-Tuning%20across%20Broad%20Atlases%20and%20Disorders.pdf)
-- [在线来源](https://arxiv.org/abs/2506.02044v3)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [BrainMass](papers/125-brainmass.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。
+- → [MV-BrainFM](papers/103-mv-brainfm.md) · 论文基线 · 提示适配与多视图一致性。MV-BrainFM 把 BrainGFM 纳入跨图谱相关工作和对比。
+- → [AREION](papers/305-areion.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。
+- → [FCN-LLM](papers/128-fcn-llm.md) · 原文引用 · 脑图提示与语言交互。FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。

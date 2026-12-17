@@ -1,4 +1,5 @@
 # Brain Harmony
+作者：Zijian Dong ∗1 Ruilin Li ∗1,2 Joanna Su Xian Chong 1 Niousha Dehestani 1 Yinghui Teng 1 Yi Lin 1 Zhizhou Li 1 Yichi Zhang 1 Yapei Xie 1 Leon Qi Rong Ooi 1 B.T. Thomas Yeo Juan Helen Zhou †1
 
 NeurIPS 2025 · fMRI 时序与生成 · 附件条目 121
 
@@ -30,18 +31,11 @@ TAPE 按 TR 调整 patch 样本数，通过 PI-resize 调整嵌入权重；共�
 
 在 T1 缺失、低质量或站点/设备全部留出时，融合能否稳定超过 fMRI 单分支？
 
+
 ## 直接相连的论文
 
-- ← [Brain-JEPA](122-brain-jepa.md) · 沿用或扩展 · TAPE 适配异质 TR。Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。
-- → [BrainWorld](309-brainworld.md) · 论文基线 · 融合表征与未来生成。BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。
-- ← [BrainMass](125-brainmass.md) · 论文基线 · 静态 FC 与异质 TR 动态。Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。
-- → [Brain-OF](105-brain-of.md) · 论文基线 · T1–fMRI 与功能信号联合。Brain-OF §4.2 以 BrainHarmonix-F 作 fMRI 基线，再测功能模态融合。
-
-## 原文
-
-PDF pp. 3–8 §§2–4.3、表 1–2；p. 25 附录 C.1；p. 28 附录 C.11
-
-- [本地 PDF](../../../../paper_list/2025_NIPS_Brain%20harmony%20a%20multimodal%20foundation%20model%20unifying%20morphology%20and%20function%20into%201D%20tokens.pdf)
-- [在线来源](https://proceedings.neurips.cc/paper_files/paper/2025/file/b0832cc57899cfd2d3fedeb3f330ba80-Paper-Conference.pdf)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Brain-JEPA](papers/122-brain-jepa.md) · 沿用或扩展 · TAPE 适配异质 TR。Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。
+- → [BrainWorld](papers/309-brainworld.md) · 论文基线 · 融合表征与未来生成。BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。
+- ← [BrainMass](papers/125-brainmass.md) · 论文基线 · 静态 FC 与异质 TR 动态。Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。
+- → [Brain-OF](papers/105-brain-of.md) · 论文基线 · T1–fMRI 与功能信号联合。Brain-OF §4.2 以 BrainHarmonix-F 作 fMRI 基线，再测功能模态融合。
+- ↔ [Brain-JEPA](papers/122-brain-jepa.md) · 同团队作者重叠 · 共享核心作者团队。两篇原文作者表共同列出 Zijian Dong、Ruilin Li、Joanna Su Xian Chong、Juan Helen Zhou。作者重叠说明团队连续性，不单独构成方法继承证据。

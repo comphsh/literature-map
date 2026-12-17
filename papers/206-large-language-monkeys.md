@@ -1,4 +1,5 @@
 # Large Language Monkeys
+作者：Bradley Brown $^{* \dagger \ddagger}$ , Jordan Juravsky $^{* \dagger}$ , Ryan Ehrlich $^{* \dagger}$ , Ronald Clark $^{\ddagger}$ , Quoc V. Le $^{\S}$ , Christopher Re $^{\dagger}$ , and Azalia Mirhoseini $^{\dagger \S}$
 
 2024 arxiv · 推理与 Agent 扩展 · 附件条目 206
 
@@ -26,16 +27,8 @@
 
 无独立金标的科研分析怎样确认多采样收益？
 
+
 ## 直接相连的论文
 
-- [Optimal Test-Time Compute](210-optimal-test-time-compute.md) · 同题并行 · 多采样覆盖与难度自适应。独立生成多个候选和用 verifier 分配预算分别需要不同的选择条件。
-- [Brain Researcher](109-brain-researcher.md) · 评估迁移 · 多尝试要计入验证质量。开列分析方案不等于证据成立，可量化候选覆盖和独立验证正确率，本图提出。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2024_arxiv_Large%20Language%20Monkeys%20%20Scaling%20Inference%20Compute%20with%20Repeated%20Sampling.pdf)
-- [在线来源](https://arxiv.org/abs/2407.21787v3)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [Optimal Test-Time Compute](papers/210-optimal-test-time-compute.md) · 同题并行 · 多采样覆盖与难度自适应。独立生成多个候选和用 verifier 分配预算分别需要不同的选择条件。
+- ↔ [Brain Researcher](papers/109-brain-researcher.md) · 评估迁移 · 多尝试要计入验证质量。开列分析方案不等于证据成立，可量化候选覆盖和独立验证正确率，本图提出。

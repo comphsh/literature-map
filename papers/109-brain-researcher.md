@@ -1,4 +1,5 @@
 # Brain Researcher
+作者：Zijiao Chen 1 , Nicholas Lu 1 , Xinhui Li 2 , Jocelyn A. Ricard 1 , Ce Ju 3 , Huan H. Wang 1 , Christian Kindermann 1 , Jeanette A. Mumford 1 , Steven Dillmann 1 , James Kent 4 , Alejandro de la Vega 4 , Sanmi Koyejo 1 , Vince D. Calhoun 2 , Joshua W. Buckholtz 1 , Juan Helen Zhou 5 , Stefen Bollmann 1,6 , Russell A. Poldrack 1
 
 2026 arxiv · 神经影像与科研 Agent · 附件条目 109
 
@@ -26,17 +27,9 @@
 
 竞争性方法选择和负结果在外部项目中能否得到同等记录？
 
+
 ## 直接相连的论文
 
-- [BrainPilot](110-brainpilot.md) · 同题并行 · 流程可追溯与主张可辩护。BrainPilot 记录过程与审计。Brain Researcher 重点检验多分析结果能支撑何等强度结论。
-- [CyberNeuro](131-cyberneuro.md) · 同题并行 · 执行核查与科学主张核查。分别约束本地分析运行和从结果到结论的证据边界。
-- [Large Language Monkeys](206-large-language-monkeys.md) · 评估迁移 · 多尝试要计入验证质量。开列分析方案不等于证据成立，可量化候选覆盖和独立验证正确率，本图提出。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_Bringing%20analytic%20rigor%20to%20agentic%20AI%20for%20science%20The%20Brain%20Researcher%20platform%20for%20neuroimaging%20data%20analysis.pdf)
-- [在线来源](https://arxiv.org/abs/2608.19902v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [BrainPilot](papers/110-brainpilot.md) · 同题并行 · 流程可追溯与主张可辩护。BrainPilot 记录过程与审计。Brain Researcher 重点检验多分析结果能支撑何等强度结论。
+- ↔ [CyberNeuro](papers/131-cyberneuro.md) · 同题并行 · 执行核查与科学主张核查。分别约束本地分析运行和从结果到结论的证据边界。
+- ↔ [Large Language Monkeys](papers/206-large-language-monkeys.md) · 评估迁移 · 多尝试要计入验证质量。开列分析方案不等于证据成立，可量化候选覆盖和独立验证正确率，本图提出。

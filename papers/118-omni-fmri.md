@@ -1,4 +1,5 @@
 # Omni-fMRI
+作者：Mo Wang \* 1 2 Wenhao Ye \* 1 3 Junfeng Xia 1 Junxiang Zhang 1 Xuanye Pan 1 Minghao Xu 2 Haotian Deng 1 Hongkai Wen 2 Quanying Liu 1
 
 ICML 2026 · 空间表示与临床数据 · 附件条目 118, 306
 
@@ -30,20 +31,12 @@ token 成本随分割阈值改变；论文消融中一档细分设置遇到显�
 
 留站点时，动态细分会优先读到神经信号，还是扫描协议、配准和运动产生的局部差异？
 
+
 ## 直接相连的论文
 
-- ← [Brain-JEPA](122-brain-jepa.md) · 论文基线 · ROI 时序与体素。Omni-fMRI 主实验把 Brain-JEPA 当作代表性 ROI 基线。
-- ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · 体素骨干与动态分块。Omni-fMRI 主实验报告 NeuroSTORM，对照体素路线。
-- [SLIM-Brain](119-slim-brain.md) · 同题并行 · 空间分块与时间选窗。空间自适应细分与低代价选窗分别控制体素建模开销。
-- → [FlatClip](106-flatclip.md) · 论文基线 · 体素预训练与冻结视觉。FlatClip 的比较包含 Omni-fMRI，评估跨空间表示。
-- → [BrainWorld](309-brainworld.md) · 论文基线 · 功能表征用于生成对照。BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。
-- → [FM-as-Tools](136-fm-as-tools.md) · 沿用或扩展 · Omni-fMRI 封装为体素工具。FM-as-Tools 明确封装 Omni-fMRI，比较 ROI 和体素调用。
-
-## 原文
-
-PDF pp. 2–5 动态分块与数据；pp. 7–8 阈值消融
-
-- [本地 PDF](../../../../paper_list/2026_ICML_Omni-fMRI%20A%20Universal%20Atlas-Free%20fMRI%20Foundation%20Model.pdf)
-- [在线来源](https://arxiv.org/abs/2601.23090)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Brain-JEPA](papers/122-brain-jepa.md) · 论文基线 · ROI 时序与体素。Omni-fMRI 主实验把 Brain-JEPA 当作代表性 ROI 基线。
+- ← [NeuroSTORM](papers/120-neurostorm.md) · 论文基线 · 体素骨干与动态分块。Omni-fMRI 主实验报告 NeuroSTORM，对照体素路线。
+- ↔ [SLIM-Brain](papers/119-slim-brain.md) · 同题并行 · 空间分块与时间选窗。空间自适应细分与低代价选窗分别控制体素建模开销。
+- → [FlatClip](papers/106-flatclip.md) · 论文基线 · 体素预训练与冻结视觉。FlatClip 的比较包含 Omni-fMRI，评估跨空间表示。
+- → [BrainWorld](papers/309-brainworld.md) · 论文基线 · 功能表征用于生成对照。BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。
+- → [FM-as-Tools](papers/136-fm-as-tools.md) · 沿用或扩展 · Omni-fMRI 封装为体素工具。FM-as-Tools 明确封装 Omni-fMRI，比较 ROI 和体素调用。

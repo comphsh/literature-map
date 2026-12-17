@@ -1,4 +1,5 @@
 # Trustworthy BAC
+作者：Yankai Chen 1,2,3 , Xinni Zhang 4 , Yifei Zhang 5 , Yangning Li 6 , Henry Peng Zou 1 , Chunyu Miao 1 , Weizhi Zhang 1 , Xue Liu 2,3 , Philip S. Yu 1
 
 2025 NIPS · 神经影像与科研 Agent · 附件条目 135
 
@@ -26,14 +27,7 @@
 
 辅助技术怎样在临床用户中进行长期评估？
 
+
 ## 直接相连的论文
 
-- [BrainAgent · 信号](132-brainagent.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2025_NIPS_Embracing%20Trustworthy%20Brain-Agent%20Collaboration%20as%20Paradigm%20Extension%20for%20Intelligent%20Assistive%20Technologies.pdf)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [BrainAgent · 信号](papers/132-brainagent.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。

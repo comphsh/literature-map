@@ -1,4 +1,5 @@
 # Graph Scaling Laws
+作者：Jingzhe Liu
 
 2024 ICML · 可用信息与训练扩展 · 附件条目 208
 
@@ -26,16 +27,8 @@
 
 哪些增长规律在同一人生成多个图时保持？
 
+
 ## 直接相连的论文
 
-- [Chinchilla](203-chinchilla.md) · 同题并行 · token 与图节点/边。把数据尺度问题从语言迁到不等大的图，计量单位不同。
-- [fMRI Scaling Study](211-fmri-scaling-study.md) · 评估迁移 · 区分规模的计量单位。将节点/边规模的思路转为受试者、扫描、站点和 token 的对照；本图提出。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2024_ICML_Towards%20neural%20scaling%20laws%20on%20graphs.pdf)
-- [在线来源](https://arxiv.org/abs/2402.02054v3)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [Chinchilla](papers/203-chinchilla.md) · 同题并行 · token 与图节点/边。把数据尺度问题从语言迁到不等大的图，计量单位不同。
+- ↔ [fMRI Scaling Study](papers/211-fmri-scaling-study.md) · 评估迁移 · 区分规模的计量单位。将节点/边规模的思路转为受试者、扫描、站点和 token 的对照；本图提出。

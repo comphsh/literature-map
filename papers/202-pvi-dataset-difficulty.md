@@ -1,4 +1,5 @@
 # PVI / Dataset Difficulty
+作者：Kawin Ethayarajh 1 Yejin Choi 2 3 Swabha Swayamdipta 2
 
 2022 ICML · 可用信息与训练扩展 · 附件条目 202
 
@@ -26,15 +27,8 @@ PVI 由指定模型和数据决定，低值可来自噪声、罕见样本或模�
 
 可否用低 PVI 子集寻找需要人工核查的病种或站点？
 
+
 ## 直接相连的论文
 
-- ← [V-Information](201-v-information.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
-- [fMRI Scaling Study](211-fmri-scaling-study.md) · 评估迁移 · 量化训练样本的可用信息。本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2022_ICML_Understanding%20Dataset%20Difficulty%20with%20V-Usable%20Information.pdf)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [V-Information](papers/201-v-information.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
+- ↔ [fMRI Scaling Study](papers/211-fmri-scaling-study.md) · 评估迁移 · 量化训练样本的可用信息。本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。

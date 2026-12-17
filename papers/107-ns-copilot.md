@@ -1,4 +1,5 @@
 # NS-Copilot
+作者：Wuche Liu 1 , Yiran Qiao 1 , Linlin Hou 1 , Rui Yang 1 , Shusen Pu 2 , Song Wang 3 , Jing Ma 1
 
 2026 EMNLP-Findings · 神经影像与科研 Agent · 附件条目 107
 
@@ -26,18 +27,10 @@
 
 新设备、未见范式或受限实验室能否执行并复现？
 
+
 ## 直接相连的论文
 
-- ← [NeuroLM](302-neurolm.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。
-- [BrainAgent · 信号](132-brainagent.md) · 同题并行 · 信号管线与预训练模型路由。都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。
-- [FM-as-Tools](136-fm-as-tools.md) · 同题并行 · 模型编排与 fMRI 空间接口。都把模型能力接入工作流，后者专门暴露跨 atlas 与 voxel 坐标约定。
-- [Scaling Agent Systems](209-scaling-agent-systems.md) · 评估迁移 · 同工具等算力比较 Agent 架构。把协调/独立的受控实验移植到神经模型编排，隔离外部工具差异。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_EMNLP-Findings_NS-Copilot%20An%20LLM-Driven%20Agent%20System%20for%20Autonomous%20Neuroscience%20Analysis.pdf)
-- [在线来源](https://arxiv.org/abs/2609.01971v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [NeuroLM](papers/302-neurolm.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。
+- ↔ [BrainAgent · 信号](papers/132-brainagent.md) · 同题并行 · 信号管线与预训练模型路由。都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。
+- ↔ [FM-as-Tools](papers/136-fm-as-tools.md) · 同题并行 · 模型编排与 fMRI 空间接口。都把模型能力接入工作流，后者专门暴露跨 atlas 与 voxel 坐标约定。
+- ↔ [Scaling Agent Systems](papers/209-scaling-agent-systems.md) · 评估迁移 · 同工具等算力比较 Agent 架构。把协调/独立的受控实验移植到神经模型编排，隔离外部工具差异。

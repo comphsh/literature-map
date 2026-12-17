@@ -1,4 +1,5 @@
 # MedicalMLOmni
+作者：Yiqing Shen, Mathias Unberath
 
 2026 arxiv · 神经影像与科研 Agent · 附件条目 138
 
@@ -26,15 +27,7 @@
 
 训练数据与部署域差异大时能否稳健选择方案？
 
+
 ## 直接相连的论文
 
-- [MedMCP](108-medmcp.md) · 同题并行 · 重放已选工具与搜索管线。MedMCP 的组件可验证，MedicalMLOmni 决策对象包含训练、架构与超参。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_A%20Multi-Agent%20Framework%20for%20Automated%20Machine%20Learning%20with%20Evidence-based%20Planning%20for%20Medical%20Image%20Analysis.pdf)
-- [在线来源](https://arxiv.org/abs/2610.28410v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [MedMCP](papers/108-medmcp.md) · 同题并行 · 重放已选工具与搜索管线。MedMCP 的组件可验证，MedicalMLOmni 决策对象包含训练、架构与超参。

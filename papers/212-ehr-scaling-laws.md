@@ -1,4 +1,5 @@
 # EHR Scaling Laws
+作者：Sheng Zhang $^{1}$ , Qin Liu $^{2,*}$ , Naoto Usuyama $^{1}$ , Cliff Wong $^{1}$ , Tristan Naumann $^{1}$ , Hoifung Poon $^{1}$
 
 2026 arxiv · 可用信息与训练扩展 · 附件条目 212
 
@@ -26,15 +27,7 @@
 
 迁到另一家医院或换成 fMRI 时需重新测哪些系数？
 
+
 ## 直接相连的论文
 
-- [Chinchilla](203-chinchilla.md) · 同题并行 · 语言 token 与患者事件。两作都用 IsoFLOPs 思路，EHR 样本单位与数据生成机制不同。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_Exploring%20Scaling%20Laws%20for%20EHR%20Foundation%20Models.pdf)
-- [在线来源](https://arxiv.org/abs/2505.22964v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [Chinchilla](papers/203-chinchilla.md) · 同题并行 · 语言 token 与患者事件。两作都用 IsoFLOPs 思路，EHR 样本单位与数据生成机制不同。

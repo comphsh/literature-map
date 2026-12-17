@@ -1,4 +1,5 @@
 # Laya
+作者：Saarang Panchavati
 
 预印本 · 2026 · EEG 与多设备表征 · 附件条目 304
 
@@ -30,17 +31,9 @@
 
 EEG 抗噪表征能否帮助独立临床队列中的配对 fMRI，或在推理缺 EEG 时仍保留迁移收益？
 
+
 ## 直接相连的论文
 
-- [NeuroLM](302-neurolm.md) · 同题并行 · 语言 token 与冻结潜表征。NeuroLM 做语言接口；Laya 检验潜预测表征，不使用指令调优作为目标。
-- ← [LeJEPA](301-lejepa.md) · 沿用或扩展 · LeJEPA 和 SIGReg 迁到 EEG。Laya §3.1–3.2 明确采用 LeJEPA 目标并扩展 query specialization。
-- [Brain-OF](105-brain-of.md) · 同题并行 · 潜预测 EEG 与多模态时频重建。对照目标粒度及单/多模态数据条件，不能据此互推临床收益。
-
-## 原文
-
-PDF pp. 3–5 §§3.1–3.2；pp. 7–9 鲁棒性与局限
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_Laya%20A%20LeJEPA%20Approach%20to%20EEG%20via%20Latent%20Prediction%20over%20Reconstruction.pdf)
-- [在线来源](https://arxiv.org/abs/2603.16281v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [NeuroLM](papers/302-neurolm.md) · 同题并行 · 语言 token 与冻结潜表征。NeuroLM 做语言接口；Laya 检验潜预测表征，不使用指令调优作为目标。
+- ← [LeJEPA](papers/301-lejepa.md) · 沿用或扩展 · LeJEPA 和 SIGReg 迁到 EEG。Laya §3.1–3.2 明确采用 LeJEPA 目标并扩展 query specialization。
+- ↔ [Brain-OF](papers/105-brain-of.md) · 同题并行 · 潜预测 EEG 与多模态时频重建。对照目标粒度及单/多模态数据条件，不能据此互推临床收益。

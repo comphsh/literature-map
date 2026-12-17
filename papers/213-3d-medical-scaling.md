@@ -1,4 +1,5 @@
 # 3D Medical Scaling
+作者：Ho Hin Lee and collaborators
 
 2026 arxiv · 可用信息与训练扩展 · 附件条目 213
 
@@ -26,16 +27,8 @@
 
 转移矩阵能否用于跨站点 fMRI 数据与病种混合？
 
+
 ## 直接相连的论文
 
-- [fMRI Scaling Study](211-fmri-scaling-study.md) · 同题并行 · 总样本量与域配比。前者在 fMRI 内分配模型与数据规模，后者估计不同 3D 影像域的非对称迁移。
-- [NeuroVFM](102-neurovfm.md) · 同题并行 · 真实院内数据与数据混合。一个研究院内常规数据训练，一个研究多域训练时应怎样分配数据。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_Knowledge%20Transfer%20Scaling%20Laws%20for%203D%20Medical%20Imaging.pdf)
-- [在线来源](https://arxiv.org/abs/2605.06859v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [fMRI Scaling Study](papers/211-fmri-scaling-study.md) · 同题并行 · 总样本量与域配比。前者在 fMRI 内分配模型与数据规模，后者估计不同 3D 影像域的非对称迁移。
+- ↔ [NeuroVFM](papers/102-neurovfm.md) · 同题并行 · 真实院内数据与数据混合。一个研究院内常规数据训练，一个研究多域训练时应怎样分配数据。

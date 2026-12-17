@@ -1,4 +1,5 @@
 # FlatClip
+作者：Mo Wang 1,2 Wenhao Ye 1,3 Zihan Ning 1 Jiayu Zuo 1 Junfeng Xia 1 Hongkai Wen 4,2,∗ Quanying Liu 1,∗
 
 2026 NIPS · 空间表示与临床数据 · 附件条目 106
 
@@ -26,16 +27,8 @@
 
 非视觉任务、皮层下主导疾病及新站点能否获益？
 
+
 ## 直接相连的论文
 
-- ← [Omni-fMRI](118-omni-fmri.md) · 论文基线 · 体素预训练与冻结视觉。FlatClip 的比较包含 Omni-fMRI，评估跨空间表示。
-- ← [CortexMAE / BRAINMARKS](101-cortexmae-brainmarks.md) · 原文引用 · 平面图上的两种骨干。FlatClip §2 讨论 CortexMAE-F 的 fMRI 预训练，自己使用冻结 SigLIP2。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_NIPS_FlatClip%20Reusing%20Image%20Foundation%20Models%20for%20fMRI%20Representation%20Learning%20via%20Cortical%20Flatmaps.pdf)
-- [在线来源](https://arxiv.org/abs/2609.31204v2)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Omni-fMRI](papers/118-omni-fmri.md) · 论文基线 · 体素预训练与冻结视觉。FlatClip 的比较包含 Omni-fMRI，评估跨空间表示。
+- ← [CortexMAE / Brainmarks](papers/101-cortexmae-brainmarks.md) · 原文引用 · 平面图上的两种骨干。FlatClip §2 讨论 CortexMAE-F 的 fMRI 预训练，自己使用冻结 SigLIP2。

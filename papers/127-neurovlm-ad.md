@@ -1,4 +1,5 @@
 # NeuroVLM · AD
+作者：作者信息未在本地可读版本首页识别
 
 2026 WACVW · 脑信号与语言 · 附件条目 127
 
@@ -26,14 +27,7 @@
 
 在外部医院、非模板临床文字和多病种下能否复现？
 
+
 ## 直接相连的论文
 
-- [NeuroVLM · 研究图谱](126-neurovlm.md) · 同题并行 · 研究脑图与结构 MRI。两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_WACVW_NeuroVLM%20A%20Contrastive%20Vision-Language%20Model%20for%20Medical%20Reasoning%20in%20Alzheimer%27s%20Disease%20Diagnosis.pdf)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [NeuroVLM · 研究图谱](papers/126-neurovlm.md) · 同题并行 · 研究脑图与结构 MRI。两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。

@@ -1,4 +1,5 @@
 # LLM Self-Rewriting
+作者：Jiajun Fan 1 , Neil He 1,6 , Changyi Yang 2 , Andy Mao 1 , Xi Zhu 3 , Chaoran Cheng 1 , Kaiqu Liang 4 , Shuaike Shen 2 , Zetian Li 5 , Ruihan Guo 1 , Ge Liu 1
 
 2026 arxiv · 推理与 Agent 扩展 · 附件条目 116
 
@@ -26,15 +27,7 @@
 
 离开特定评测与模型系列后能否稳定提高？
 
+
 ## 直接相连的论文
 
-- [Optimal Test-Time Compute](210-optimal-test-time-compute.md) · 同题并行 · 每题推理与跨题保留编辑。推理搜索是单次计算；自重写设置用练习筛选编辑并保留权重变化。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_arxiv_Language%20models%20can%20rewrite%20their%20own%20weights.pdf)
-- [在线来源](https://arxiv.org/abs/2611.21885v3)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [Optimal Test-Time Compute](papers/210-optimal-test-time-compute.md) · 同题并行 · 每题推理与跨题保留编辑。推理搜索是单次计算；自重写设置用练习筛选编辑并保留权重变化。

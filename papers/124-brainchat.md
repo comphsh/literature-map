@@ -1,4 +1,5 @@
 # BrainChat
+作者：Wanqiu Huang∗, Ke Ma∗, Tingyu Xie∗ and Hongwei Wang†
 
 2025 ICASSP · 脑信号与语言 · 附件条目 124
 
@@ -26,14 +27,7 @@
 
 新刺激、未见受试者以及自然连续场景能否泛化？
 
+
 ## 直接相连的论文
 
-- [fMRI-LM](129-fmri-lm.md) · 同题并行 · 刺激描述与通用指令。BrainChat 描述已见刺激；fMRI-LM 将神经时序、结构化描述和下游指令联合建模。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2025_ICASSP_BrainChat%20Interactive%20Semantic%20Information%20Decoding%20from%20fMRI%20Using%20Large-Scale%20Vision-Language%20Pretrained%20Models.pdf)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [fMRI-LM](papers/129-fmri-lm.md) · 同题并行 · 刺激描述与通用指令。BrainChat 描述已见刺激；fMRI-LM 将神经时序、结构化描述和下游指令联合建模。

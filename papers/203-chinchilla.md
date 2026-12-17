@@ -1,4 +1,5 @@
 # Chinchilla
+作者：Jordan Hoffmann $^{*}$ , Sebastian Borgeaud $^{*}$ , Arthur Mensch $^{*}$ , Elena Buchatskaya, Trevor Cai, Eliza Rutherford
 
 2022 NIPS · 可用信息与训练扩展 · 附件条目 203
 
@@ -26,19 +27,11 @@
 
 影像和重复扫描中，有效样本能否用 token 数近似？
 
+
 ## 直接相连的论文
 
-- → [Data-Constrained Scaling](205-data-constrained-scaling.md) · 沿用或扩展 · 唯一 token 到重复数据。Data-Constrained Scaling 明确扩展 Chinchilla 模型，估计重复数据边际收益。
-- → [Llama 3](207-llama-3.md) · 原文引用 · 预算分配与实训拟合。Llama 3 报告模型开发的缩放分析，具体参考 Chinchilla，见 PDF p. 7 等。
-- [Graph Scaling Laws](208-graph-scaling-laws.md) · 同题并行 · token 与图节点/边。把数据尺度问题从语言迁到不等大的图，计量单位不同。
-- [EHR Scaling Laws](212-ehr-scaling-laws.md) · 同题并行 · 语言 token 与患者事件。两作都用 IsoFLOPs 思路，EHR 样本单位与数据生成机制不同。
-- → [fMRI Scaling Study](211-fmri-scaling-study.md) · 原文引用 · 等算力分配迁到 fMRI。fMRI Scaling Study 引用 Hoffmann 等并用受控实验重估影像数据、模型与时长的关系。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2022_NIPS_Training%20Compute-Optimal%20Large%20Language%20Models.pdf)
-- [在线来源](https://arxiv.org/abs/2203.15556v1)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- → [Data-Constrained Scaling](papers/205-data-constrained-scaling.md) · 沿用或扩展 · 唯一 token 到重复数据。Data-Constrained Scaling 明确扩展 Chinchilla 模型，估计重复数据边际收益。
+- → [Llama 3](papers/207-llama-3.md) · 原文引用 · 预算分配与实训拟合。Llama 3 报告模型开发的缩放分析，具体参考 Chinchilla，见 PDF p. 7 等。
+- ↔ [Graph Scaling Laws](papers/208-graph-scaling-laws.md) · 同题并行 · token 与图节点/边。把数据尺度问题从语言迁到不等大的图，计量单位不同。
+- ↔ [EHR Scaling Laws](papers/212-ehr-scaling-laws.md) · 同题并行 · 语言 token 与患者事件。两作都用 IsoFLOPs 思路，EHR 样本单位与数据生成机制不同。
+- → [fMRI Scaling Study](papers/211-fmri-scaling-study.md) · 原文引用 · 等算力分配迁到 fMRI。fMRI Scaling Study 引用 Hoffmann 等并用受控实验重估影像数据、模型与时长的关系。

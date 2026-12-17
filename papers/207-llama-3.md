@@ -1,4 +1,5 @@
 # Llama 3
+作者：Llama Team, AI @ Meta 1
 
 2024 arxiv · 可用信息与训练扩展 · 附件条目 207
 
@@ -26,15 +27,7 @@
 
 同一工具编排在同提示和预算下对底座敏感吗？
 
+
 ## 直接相连的论文
 
-- ← [Chinchilla](203-chinchilla.md) · 原文引用 · 预算分配与实训拟合。Llama 3 报告模型开发的缩放分析，具体参考 Chinchilla，见 PDF p. 7 等。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2024_arxiv_The%20Llama%203%20Herd%20of%20Models.pdf)
-- [在线来源](https://arxiv.org/abs/2407.21783v3)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Chinchilla](papers/203-chinchilla.md) · 原文引用 · 预算分配与实训拟合。Llama 3 报告模型开发的缩放分析，具体参考 Chinchilla，见 PDF p. 7 等。

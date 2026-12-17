@@ -1,4 +1,5 @@
 # NeuroVLM · 研究图谱
+作者：Ryan Hammonds 2\* , Jerjes Aguirre-Chavez 2 , Borngreat Omoma-Edosa 2 , Aarya Patel 5 , Bradley Voytek 1,2,3,4
 
 2026 bioRxiv · 脑信号与语言 · 附件条目 126
 
@@ -26,16 +27,8 @@
 
 生成图谱能否用于独立研究提出假设并通过外部验证？
 
+
 ## 直接相连的论文
 
-- [NeuroVLM · AD](127-neurovlm-ad.md) · 同题并行 · 研究脑图与结构 MRI。两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。
-- [fMRI-LM](129-fmri-lm.md) · 同题并行 · 文献统计图与个体时序。把群体研究图文与个体扫描时序的对齐范围区分开。
-
-## 原文
-
-本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
-
-- [本地 PDF](../../../../paper_list/2026_bioRxiv_NeuroVLM%20A%20generative%20vision-language%20framework%20for%20human%20neuroimaging.pdf)
-- [在线来源](https://doi.org/10.64898/2026.02.06.704508;)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ↔ [NeuroVLM · AD](papers/127-neurovlm-ad.md) · 同题并行 · 研究脑图与结构 MRI。两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。
+- ↔ [fMRI-LM](papers/129-fmri-lm.md) · 同题并行 · 文献统计图与个体时序。把群体研究图文与个体扫描时序的对齐范围区分开。

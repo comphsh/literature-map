@@ -1,4 +1,5 @@
 # SLIM-Brain
+作者：Mo Wang 1,2,∗ , Junfeng Xia 1,∗ , Wenhao Ye 1 , Enyu Liu 1 , Kaining Peng 1 , Jianfeng Feng 3 , Quanying Liu 1,† , Hongkai Wen 2,†
 
 预印本 · 以 2026 v3 为准 · 空间表示与临床数据 · 附件条目 119
 
@@ -30,17 +31,10 @@
 
 若儿童数据有大量连段头动或短暂病理相关活动，选窗是否会偏向或跳过这些段？
 
+
 ## 直接相连的论文
 
-- ← [Brain-JEPA](122-brain-jepa.md) · 论文基线 · ROI JEPA 与 4D Hiera-JEPA。SLIM-Brain §2、表 1 引用并对照 Brain-JEPA。
-- → [Brain-DiT](117-brain-dit.md) · 论文基线 · 选窗 JEPA 与扩散。Brain-DiT 基线包含 SlimBrain-MAE 及 SlimBrain-JEPA。
-- [Omni-fMRI](118-omni-fmri.md) · 同题并行 · 空间分块与时间选窗。空间自适应细分与低代价选窗分别控制体素建模开销。
-
-## 原文
-
-PDF pp. 1–4 两阶段方法；p. 9 局限；p. 13 附录预处理
-
-- [本地 PDF](../../../../paper_list/2025_arxiv_SLIM-Brain%20A%20Data-%20and%20Training-Efficient%20Foundation%20Model%20for%20fMRI%20Data%20Analysis.pdf)
-- [在线来源](https://arxiv.org/abs/2512.21881v3)
-
-[返回使用说明](../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)
+- ← [Brain-JEPA](papers/122-brain-jepa.md) · 论文基线 · ROI JEPA 与 4D Hiera-JEPA。SLIM-Brain §2、表 1 引用并对照 Brain-JEPA。
+- → [Brain-DiT](papers/117-brain-dit.md) · 论文基线 · 选窗 JEPA 与扩散。Brain-DiT 基线包含 SlimBrain-MAE 及 SlimBrain-JEPA。
+- ↔ [Omni-fMRI](papers/118-omni-fmri.md) · 同题并行 · 空间分块与时间选窗。空间自适应细分与低代价选窗分别控制体素建模开销。
+- → [BrainWorld](papers/309-brainworld.md) · 论文基线 · SLIM-Brain 表征基线。BrainWorld 本地原文补充模型对照表：SLIM-Brain 列为下游表征对照。
