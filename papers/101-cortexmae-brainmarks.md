@@ -1,13 +1,24 @@
-# CortexMAE / BRAINMARKS
-作者：Connor Lane 1 2 Mihir Tripathy 1 3 Leema Krishna Murali 1 Ratna Sagari Grandhi 1 Shamus Sim Zi Yang Sam Gijsen 1 4 Debojyoti Das 1 Manish Ram 1 Utkarsh Kumar Singh 1 Cesar Kadir Torrico Villanueva 1 Yuxiang Wei 1 5 Will Beddow 1 Gianfranco Cortes´ 1 6 Suin Cho 1 Daniel Z. Kaplan 1 Benjamin Warner 1 2 Tanishq Mathew Abraham 1 2 Paul S. Scotti 1 2
+# CortexMAE / Brainmarks
 
 2026 ICML · 空间表示与临床数据 · 附件条目 101
 
-## 解决的问题
+## 作者
+
+Connor Lane 1 2 Mihir Tripathy 1 3 Leema Krishna Murali 1 Ratna Sagari Grandhi 1 Shamus Sim Zi Yang Sam Gijsen 1 4 Debojyoti Das 1 Manish Ram 1 Utkarsh Kumar Singh 1 Cesar Kadir Torrico Villanueva 1 Yuxiang Wei 1 5 Will Beddow 1 Gianfranco Cortes´ 1 6 Suin Cho 1 Daniel Z. Kaplan 1 Benjamin Warner 1 2 Tanishq Mathew Abraham 1 2 Paul S. Scotti 1 2
+
+## 一句话解释
+
+把皮层活动图当作视频输入视觉 Transformer，并用 Brainmarks 比较数据和模型规模。启发是二维视觉模型可以复用到皮层信号；但扩大模型并没有在所有受试者特征任务上稳定胜过传统方法。
+
+## 前提假设（人话）
+
+模型主要处理展平后的皮层表面，因此结论不能自动覆盖海马、杏仁核等皮层下结构；平面展开会带来切缝和形变。
+
+## 论文要解决的问题
 
 皮层平面图与 fMRI 缩放
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 皮层投影成 2D patch，以 MAE 训练 ViT，比较三种空间表示。
 
@@ -27,10 +38,17 @@
 
 疾病主要涉及皮层下时，能否维持泛化？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2510.13768v3
 
 ## 直接相连的论文
 
-- ← [NeuroSTORM](papers/120-neurostorm.md) · 论文基线 · 4D 体积与平面图。CortexMAE 论文使用 NeuroSTORM 作为对照，见 PDF pp. 8–11 的基线与评估。
-- → [FlatClip](papers/106-flatclip.md) · 原文引用 · 平面图上的两种骨干。FlatClip §2 讨论 CortexMAE-F 的 fMRI 预训练，自己使用冻结 SigLIP2。
-- → [ReadyNeuro / CortexMAE](papers/113-readyneuro-cortexmae.md) · 沿用或扩展 · CortexMAE 迁到原生空间。ReadyNeuro 方法直接沿用 CortexMAE 的设计元素，将主要输入改为原生空间 4D 体积。
-- → [fMRI Scaling Study](papers/211-fmri-scaling-study.md) · 论文基线 · 平面 MAE 与受控 ROI 扩展。fMRI Scaling Study 讨论 CortexMAE，并在评估中作为对照；新扩展实验统一为 ROI LeJEPA。
+- ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · 4D 体积与平面图。CortexMAE 论文使用 NeuroSTORM 作为对照，见 PDF pp. 8–11 的基线与评估。
+- → [FlatClip](106-flatclip.md) · 原文引用 · 平面图上的两种骨干。FlatClip §2 讨论 CortexMAE-F 的 fMRI 预训练，自己使用冻结 SigLIP2。
+- → [ReadyNeuro / CortexMAE](113-readyneuro-cortexmae.md) · 沿用或扩展 · CortexMAE 迁到原生空间。ReadyNeuro 方法直接沿用 CortexMAE 的设计元素，将主要输入改为原生空间 4D 体积。
+- → [fMRI Scaling Study](211-fmri-scaling-study.md) · 论文基线 · 平面 MAE 与受控 ROI 扩展。fMRI Scaling Study 讨论 CortexMAE，并在评估中作为对照；新扩展实验统一为 ROI LeJEPA。

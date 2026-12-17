@@ -1,13 +1,24 @@
 # BrainAgent · 信号
-作者：∗ Yangxuan Zhou 1,2 , Sha Zhao 1,2† , Jiquan Wang 1 , Shijian Li 1,2 , Gang Pan 1,2,3
 
 2026 arxiv · 神经影像与科研 Agent · 附件条目 132
 
-## 解决的问题
+## 作者
+
+∗ Yangxuan Zhou 1,2 , Sha Zhao 1,2† , Jiquan Wang 1 , Shijian Li 1,2 , Gang Pan 1,2,3
+
+## 一句话解释
+
+让多个 Agent 分解脑信号分析任务并调用工具，面向 EEG/BCI 工作流。启发是自然语言可驱动复杂处理步骤；新设备和工具覆盖不足时可能无法可靠执行。
+
+## 前提假设（人话）
+
+依赖论文支持的脑信号工具、任务和设备；流程自动完成不等于临床结论正确。
+
+## 论文要解决的问题
 
 让 Agent 完成脑信号处理与解码
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 按层级组织脑信号理解的工具和多 Agent，以任务分解贯穿长期操作。
 
@@ -27,9 +38,16 @@
 
 跨 BCI 任务、设备及使用者时是否降低操作门槛？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2606.25400v1
 
 ## 直接相连的论文
 
-- ↔ [Trustworthy BAC](papers/135-trustworthy-bac.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。
-- ↔ [NS-Copilot](papers/107-ns-copilot.md) · 同题并行 · 信号管线与预训练模型路由。都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。
-- ↔ [NeuroGraphs-Agent](papers/137-brainagent-neurographs.md) · 同题并行 · 同名工作：脑图与信号。BrainAgent 两篇 PDF 是独立论文，一个处理连接组，一个处理脑信号任务。
+- ↔ [Trustworthy BAC](135-trustworthy-bac.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。
+- ↔ [NS-Copilot](107-ns-copilot.md) · 同题并行 · 信号管线与预训练模型路由。都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。
+- ↔ [NeuroGraphs-Agent](137-brainagent-neurographs.md) · 同题并行 · 同名工作：脑图与信号。BrainAgent 两篇 PDF 是独立论文，一个处理连接组，一个处理脑信号任务。

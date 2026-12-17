@@ -1,13 +1,24 @@
 # NeuroVLM · 研究图谱
-作者：Ryan Hammonds 2\* , Jerjes Aguirre-Chavez 2 , Borngreat Omoma-Edosa 2 , Aarya Patel 5 , Bradley Voytek 1,2,3,4
 
 2026 bioRxiv · 脑信号与语言 · 附件条目 126
 
-## 解决的问题
+## 作者
+
+Ryan Hammonds 2\* , Jerjes Aguirre-Chavez 2 , Borngreat Omoma-Edosa 2 , Aarya Patel 5 , Bradley Voytek 1,2,3,4
+
+## 一句话解释
+
+让研究脑图与论文文字互相检索、解释或生成。启发是把文献中的图像证据变成可搜索资料；不能直接把群体统计图模型当作临床诊断器。
+
+## 前提假设（人话）
+
+输入来自论文中的脑统计图和研究文本，通常是群体研究结果，不是单个患者的原始影像。
+
+## 论文要解决的问题
 
 让脑统计图与文献文本互查
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 将文献激活坐标及统计图与文本配对，做对比学习和双向生成。
 
@@ -27,8 +38,15 @@
 
 生成图谱能否用于独立研究提出假设并通过外部验证？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://doi.org/10.64898/2026.02.06.704508;
 
 ## 直接相连的论文
 
-- ↔ [NeuroVLM · AD](papers/127-neurovlm-ad.md) · 同题并行 · 研究脑图与结构 MRI。两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。
-- ↔ [fMRI-LM](papers/129-fmri-lm.md) · 同题并行 · 文献统计图与个体时序。把群体研究图文与个体扫描时序的对齐范围区分开。
+- ↔ [NeuroVLM · AD](127-neurovlm-ad.md) · 同题并行 · 研究脑图与结构 MRI。两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。
+- ↔ [fMRI-LM](129-fmri-lm.md) · 同题并行 · 文献统计图与个体时序。把群体研究图文与个体扫描时序的对齐范围区分开。

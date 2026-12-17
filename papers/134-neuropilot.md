@@ -1,13 +1,24 @@
 # NeuroPilot
-作者：Yi y ao Chen # , Yuchen g Li # , Junhon g Ton g , Shao q i Wan g , Kunhao Zhou, Zi q uan Wei, M on i ca M urea, R an R en, M ar i ssa DiPi ero, Ti ng ti ng D an \* , G uorong W u \*
 
 2026 arxiv · 神经影像与科研 Agent · 附件条目 134
 
-## 解决的问题
+## 作者
+
+Yi y ao Chen # , Yuchen g Li # , Junhon g Ton g , Shao q i Wan g , Kunhao Zhou, Zi q uan Wei, M on i ca M urea, R an R en, M ar i ssa DiPi ero, Ti ng ti ng D an \* , G uorong W u \*
+
+## 一句话解释
+
+把格式转换、标准化预处理和影像质量检查组织成可重复的队列流程。启发是把大队列的人工操作变成技能流水线；处理速度不等于质控不会漏掉异常。
+
+## 前提假设（人话）
+
+输入格式、预处理工具及 QC 判定规则需要明确；自动质控需要人工升级路径处理疑难案例。
+
+## 论文要解决的问题
 
 大批量数据标准化、预处理和 QC
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 以 DICOM→BIDS、预处理和多层 QC 三类技能动态路由。
 
@@ -27,9 +38,16 @@
 
 在儿科或非典型解剖场景中，QC 漏检如何估计？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2608.07541v2
 
 ## 直接相连的论文
 
-- ↔ [NeuroAgent](papers/133-neuroagent.md) · 同题并行 · 端到端交互与队列级预处理。NeuroAgent 涵盖下游，NeuroPilot 强调数据标准化、预处理和 QC。
-- ↔ [CyberNeuro](papers/131-cyberneuro.md) · 同题并行 · 大规模 QC 与隐私工作台。后者增加本地模型、执行边界与数据治理问题。
-- ↔ [Scaling Laws of Skills](papers/214-scaling-laws-of-skills.md) · 评估迁移 · 随预处理技能库扩展测错选。借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。
+- ↔ [NeuroAgent](133-neuroagent.md) · 同题并行 · 端到端交互与队列级预处理。NeuroAgent 涵盖下游，NeuroPilot 强调数据标准化、预处理和 QC。
+- ↔ [CyberNeuro](131-cyberneuro.md) · 同题并行 · 大规模 QC 与隐私工作台。后者增加本地模型、执行边界与数据治理问题。
+- ↔ [Scaling Laws of Skills](214-scaling-laws-of-skills.md) · 评估迁移 · 随预处理技能库扩展测错选。借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。

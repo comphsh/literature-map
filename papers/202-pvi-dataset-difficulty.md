@@ -1,13 +1,24 @@
 # PVI / Dataset Difficulty
-作者：Kawin Ethayarajh 1 Yejin Choi 2 3 Swabha Swayamdipta 2
 
 2022 ICML · 可用信息与训练扩展 · 附件条目 202
 
-## 解决的问题
+## 作者
+
+Kawin Ethayarajh 1 Yejin Choi 2 3 Swabha Swayamdipta 2
+
+## 一句话解释
+
+逐个比较样本对预测的帮助，估计哪些例子对当前模型更难。启发是数据集质量可以按样本和子群体检查；不能把低 PVI 直接等同于错误标签。
+
+## 前提假设（人话）
+
+PVI 是相对于指定预测模型和数据计算的；低分可能表示样本难、含噪、罕见或模型不适配。
+
+## 论文要解决的问题
 
 衡量给定模型下的数据和样本难度
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 以 V-usable information 和点态 PVI 比较样本、属性和数据切片。
 
@@ -27,8 +38,15 @@ PVI 由指定模型和数据决定，低值可来自噪声、罕见样本或模�
 
 可否用低 PVI 子集寻找需要人工核查的病种或站点？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+本地记录未提供在线链接
 
 ## 直接相连的论文
 
-- ← [V-Information](papers/201-v-information.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
-- ↔ [fMRI Scaling Study](papers/211-fmri-scaling-study.md) · 评估迁移 · 量化训练样本的可用信息。本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。
+- ← [V-Information](201-v-information.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
+- ↔ [fMRI Scaling Study](211-fmri-scaling-study.md) · 评估迁移 · 量化训练样本的可用信息。本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。

@@ -1,13 +1,24 @@
 # Data-Constrained Scaling
-作者：Niklas Muennighoff 1 Alexander M. Rush 1 Boaz Barak 2 Teven Le Scao 1
 
 2023 NIPS · 可用信息与训练扩展 · 附件条目 205
 
-## 解决的问题
+## 作者
+
+Niklas Muennighoff 1 Alexander M. Rush 1 Boaz Barak 2 Teven Le Scao 1
+
+## 一句话解释
+
+研究新数据不够时重复训练旧数据会怎样影响收益。启发是小样本微调应比较增加数据、重复数据与增强数据的效果，而非默认多训练就更好。
+
+## 前提假设（人话）
+
+结果取决于数据重复次数、模型规模和语料类型；语言模型的重复规律不能直接照搬到影像。
+
+## 论文要解决的问题
 
 唯一数据耗尽时如何分配算力
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 控制训练语料的重复与参数规模，拟合重复 token 边际收益递减。
 
@@ -27,8 +38,15 @@
 
 稀有病种中如何分配重复与新增采集？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+本地记录未提供在线链接
 
 ## 直接相连的论文
 
-- ← [Chinchilla](papers/203-chinchilla.md) · 沿用或扩展 · 唯一 token 到重复数据。Data-Constrained Scaling 明确扩展 Chinchilla 模型，估计重复数据边际收益。
-- ↔ [Textbooks](papers/204-textbooks-are-all-you-need.md) · 同题并行 · 数据质量与重复量。两作分别衡量语料筛选/合成与重复带来的训练收益。
+- ← [Chinchilla](203-chinchilla.md) · 沿用或扩展 · 唯一 token 到重复数据。Data-Constrained Scaling 明确扩展 Chinchilla 模型，估计重复数据边际收益。
+- ↔ [Textbooks](204-textbooks-are-all-you-need.md) · 同题并行 · 数据质量与重复量。两作分别衡量语料筛选/合成与重复带来的训练收益。

@@ -1,17 +1,24 @@
 # BrainGFM
-作者：Xinxu Wei a , Kanhao Zhao a , Yong Jiao a , Lifang He a , Yu Zhang b
 
 ICLR 2026 · 脑连接组与临床解释 · 附件条目 115
 
-## 解决的问题
+## 作者
+
+Xinxu Wei a , Kanhao Zhao a , Yong Jiao a , Lifang He a , Yu Zhang b
+
+## 一句话解释
+
+在多个图谱和疾病数据上做图对比、掩码学习，再用提示适配下游任务。启发是图谱差异可以通过预训练和提示部分缓解；静态图仍不保留完整时间动态。
+
+## 前提假设（人话）
+
+不同图谱需先转成论文规定的图结构和提示；静态相关图以及图谱名称共同影响模型输入。
+
+## 论文要解决的问题
 
 怎样在多图谱、多疾病数据之间复用脑图预训练与下游适配？
 
-## 输入与假设
-
-从各图谱的 ROI 时序计算并二值化 Pearson 相关以建图；图谱和任务作为提示信息来源。
-
-## 核心方法
+## 方法（术语与通俗说明）
 
 图对比学习加掩码图自编码，结合图提示、语言提示和元学习进行迁移。
 
@@ -31,10 +38,17 @@ ICLR 2026 · 脑连接组与临床解释 · 附件条目 115
 
 同步改变图谱、站点与人群时，保持受试者独立的测试能否复现增益？
 
+## 原文位置
+
+PDF pp. 4–8 图构建、提示与实验；p. 10 §B
+
+## 在线来源
+
+https://arxiv.org/abs/2506.02044v3
 
 ## 直接相连的论文
 
-- ← [BrainMass](papers/125-brainmass.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。
-- → [MV-BrainFM](papers/103-mv-brainfm.md) · 论文基线 · 提示适配与多视图一致性。MV-BrainFM 把 BrainGFM 纳入跨图谱相关工作和对比。
-- → [AREION](papers/305-areion.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。
-- → [FCN-LLM](papers/128-fcn-llm.md) · 原文引用 · 脑图提示与语言交互。FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。
+- ← [BrainMass](125-brainmass.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。
+- → [MV-BrainFM](103-mv-brainfm.md) · 论文基线 · 提示适配与多视图一致性。MV-BrainFM 把 BrainGFM 纳入跨图谱相关工作和对比。
+- → [AREION](305-areion.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。
+- → [FCN-LLM](128-fcn-llm.md) · 原文引用 · 脑图提示与语言交互。FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。

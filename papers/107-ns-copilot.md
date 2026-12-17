@@ -1,13 +1,24 @@
 # NS-Copilot
-作者：Wuche Liu 1 , Yiran Qiao 1 , Linlin Hou 1 , Rui Yang 1 , Shusen Pu 2 , Song Wang 3 , Jing Ma 1
 
 2026 EMNLP-Findings · 神经影像与科研 Agent · 附件条目 107
 
-## 解决的问题
+## 作者
+
+Wuche Liu 1 , Yiran Qiao 1 , Linlin Hou 1 , Rui Yang 1 , Shusen Pu 2 , Song Wang 3 , Jing Ma 1
+
+## 一句话解释
+
+让不同角色的 Agent 选择神经信号模型、生成脚本并执行分析。启发是自动编排可降低操作门槛；选择正确工具和正确解释结果仍需验证。
+
+## 前提假设（人话）
+
+系统只能在已有模型和工具库范围内选择；软件版本或数据格式变化会影响运行。
+
+## 论文要解决的问题
 
 把神经信号模型变成可调用工作流
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 多 Agent 编排神经领域模型，提供模型选择、执行与结果评估。
 
@@ -27,10 +38,17 @@
 
 新设备、未见范式或受限实验室能否执行并复现？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2609.01971v2
 
 ## 直接相连的论文
 
-- ← [NeuroLM](papers/302-neurolm.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。
-- ↔ [BrainAgent · 信号](papers/132-brainagent.md) · 同题并行 · 信号管线与预训练模型路由。都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。
-- ↔ [FM-as-Tools](papers/136-fm-as-tools.md) · 同题并行 · 模型编排与 fMRI 空间接口。都把模型能力接入工作流，后者专门暴露跨 atlas 与 voxel 坐标约定。
-- ↔ [Scaling Agent Systems](papers/209-scaling-agent-systems.md) · 评估迁移 · 同工具等算力比较 Agent 架构。把协调/独立的受控实验移植到神经模型编排，隔离外部工具差异。
+- ← [NeuroLM](302-neurolm.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。
+- ↔ [BrainAgent · 信号](132-brainagent.md) · 同题并行 · 信号管线与预训练模型路由。都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。
+- ↔ [FM-as-Tools](136-fm-as-tools.md) · 同题并行 · 模型编排与 fMRI 空间接口。都把模型能力接入工作流，后者专门暴露跨 atlas 与 voxel 坐标约定。
+- ↔ [Scaling Agent Systems](209-scaling-agent-systems.md) · 评估迁移 · 同工具等算力比较 Agent 架构。把协调/独立的受控实验移植到神经模型编排，隔离外部工具差异。

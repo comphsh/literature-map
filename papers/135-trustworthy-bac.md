@@ -1,13 +1,24 @@
 # Trustworthy BAC
-作者：Yankai Chen 1,2,3 , Xinni Zhang 4 , Yifei Zhang 5 , Yangning Li 6 , Henry Peng Zou 1 , Chunyu Miao 1 , Weizhi Zhang 1 , Xue Liu 2,3 , Philip S. Yu 1
 
 2025 NIPS · 神经影像与科研 Agent · 附件条目 135
 
-## 解决的问题
+## 作者
+
+Yankai Chen 1,2,3 , Xinni Zhang 4 , Yifei Zhang 5 , Yangning Li 6 , Henry Peng Zou 1 , Chunyu Miao 1 , Weizhi Zhang 1 , Xue Liu 2,3 , Philip S. Yu 1
+
+## 一句话解释
+
+讨论人和脑信号智能体协作时的信任、隐私与安全问题。启发是评估 Agent 时也要测可控性和人类监督，不能只看任务分数。
+
+## 前提假设（人话）
+
+这是观点和框架论文，没有新模型实验；结论是研究议程而非已验证系统能力。
+
+## 论文要解决的问题
 
 定义脑–Agent 协同的研究议程
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 观点论文，讨论从 BCI 到互动协作及隐私、可靠性、人机关系。
 
@@ -27,7 +38,14 @@
 
 辅助技术怎样在临床用户中进行长期评估？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+本地记录未提供在线链接
 
 ## 直接相连的论文
 
-- ↔ [BrainAgent · 信号](papers/132-brainagent.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。
+- ↔ [BrainAgent · 信号](132-brainagent.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。

@@ -1,13 +1,24 @@
-# Surface Cues Over Structure
-作者：Prapti Roy and Khaled Mohammed Saifuddin
+# Surface Cues
 
 2026 arxiv · 脑连接组与临床解释 · 附件条目 140
 
-## 解决的问题
+## 作者
+
+Prapti Roy and Khaled Mohammed Saifuddin
+
+## 一句话解释
+
+研究者分别更换脑区名称、改变连边信息，观察语言模型判断是否变化。启发是需要用反事实测试检查模型到底看了什么；若改名字比改连接影响更大，模型可能依赖表面线索。
+
+## 前提假设（人话）
+
+结论限于论文测试的 LLM、ADHD 图文本格式和所用扰动；不能直接代表所有脑图模型。
+
+## 论文要解决的问题
 
 验证脑图 LLM 是否真用拓扑
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 在 ADHD 图分类中独立改变 ROI 命名及结构线索，对照六种 LLM。
 
@@ -27,10 +38,17 @@
 
 能否跨疾病、跨图谱区分解剖先验和患者特异结构？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2611.26913v1
 
 ## 直接相连的论文
 
-- ← [BLEG](papers/130-bleg.md) · 原文引用 · 脑图增强与线索消融。Surface Cues §II 讨论 BLEG，自己的六模型实验隔离通用 LLM 输入线索。
-- ← [FCN-LLM](papers/128-fcn-llm.md) · 原文引用 · 连接组对齐与线索消融。Surface Cues §II 引用 FCN-LLM，提出识别模型是否使用连边的独立评估问题。
-- ← [NeuroGraphs-Agent](papers/137-brainagent-neurographs.md) · 原文引用 · 图检索推理与结构识别。Surface Cues §II 引用 NeuroGraphs，把节点名和结构信息作为独立实验变量。
-- ↔ [ConceptNeuro](papers/111-conceptneuro.md) · 评估迁移 · 置乱概念名及真实子图。将 Surface Cues 的控制实验迁到概念瓶颈是本图提议，验证语义与拓扑贡献。
+- ← [BLEG](130-bleg.md) · 原文引用 · 脑图增强与线索消融。Surface Cues §II 讨论 BLEG，自己的六模型实验隔离通用 LLM 输入线索。
+- ← [FCN-LLM](128-fcn-llm.md) · 原文引用 · 连接组对齐与线索消融。Surface Cues §II 引用 FCN-LLM，提出识别模型是否使用连边的独立评估问题。
+- ← [NeuroGraphs-Agent](137-brainagent-neurographs.md) · 原文引用 · 图检索推理与结构识别。Surface Cues §II 引用 NeuroGraphs，把节点名和结构信息作为独立实验变量。
+- ↔ [ConceptNeuro](111-conceptneuro.md) · 评估迁移 · 置乱概念名及真实子图。将 Surface Cues 的控制实验迁到概念瓶颈是本图提议，验证语义与拓扑贡献。

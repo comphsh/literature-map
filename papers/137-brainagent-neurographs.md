@@ -1,13 +1,24 @@
-# BrainAgent · NeuroGraphs
-作者：Anonymous authors
+# NeuroGraphs-Agent
 
 2026 arxiv · 脑信号与语言 · 附件条目 137
 
-## 解决的问题
+## 作者
+
+Anonymous authors
+
+## 一句话解释
+
+把脑图写成文字，让模型检索神经科学资料、分析并复核答案。启发是检索和反思可组织分析流程；它们不能替代检查预测是否依赖真实连接结构。
+
+## 前提假设（人话）
+
+连接矩阵转成文字时假设重要网络关系仍被保留；检索到的资料也可能带来偏差。
+
+## 论文要解决的问题
 
 让 connectome 分类能检索、推理与复核
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 将脑图转换为多层结构描述，经检索、外部知识、推理与反思生成预测。
 
@@ -27,10 +38,17 @@
 
 队列或图谱改变后，反思能否减少未经验证的阳性结论？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+本地记录未提供在线链接
 
 ## 直接相连的论文
 
-- → [Surface Cues](papers/140-surface-cues-over-structure.md) · 原文引用 · 图检索推理与结构识别。Surface Cues §II 引用 NeuroGraphs，把节点名和结构信息作为独立实验变量。
-- ← [BLEG](papers/130-bleg.md) · 原文引用 · 语言增强与检索推理。NeuroGraphs 附录相关工作讨论 BLEG 的语言增强，见 PDF p. 14，随后说明其检索推理方案。
-- ↔ [FCN-LLM](papers/128-fcn-llm.md) · 同题并行 · 指令微调与工具检索。一个优化多任务 FC–LLM 接口，一个用外部知识和反思做分类。
-- ↔ [BrainAgent · 信号](papers/132-brainagent.md) · 同题并行 · 同名工作：脑图与信号。BrainAgent 两篇 PDF 是独立论文，一个处理连接组，一个处理脑信号任务。
+- → [Surface Cues](140-surface-cues-over-structure.md) · 原文引用 · 图检索推理与结构识别。Surface Cues §II 引用 NeuroGraphs，把节点名和结构信息作为独立实验变量。
+- ← [BLEG](130-bleg.md) · 原文引用 · 语言增强与检索推理。NeuroGraphs 附录相关工作讨论 BLEG 的语言增强，见 PDF p. 14，随后说明其检索推理方案。
+- ↔ [FCN-LLM](128-fcn-llm.md) · 同题并行 · 指令微调与工具检索。一个优化多任务 FC–LLM 接口，一个用外部知识和反思做分类。
+- ↔ [BrainAgent · 信号](132-brainagent.md) · 同题并行 · 同名工作：脑图与信号。BrainAgent 两篇 PDF 是独立论文，一个处理连接组，一个处理脑信号任务。

@@ -1,13 +1,24 @@
 # FCN-LLM
-作者：作者信息未在本地可读版本首页识别
 
-2026 arxiv · 脑信号与语言 · 附件条目 128, 139
+2026 arxiv · 脑信号与语言 · 附件条目 128
 
-## 解决的问题
+## 作者
+
+作者信息未在本地可读版本首页识别
+
+## 一句话解释
+
+将连接矩阵编码成提示向量，让语言模型完成多属性预测。启发是结构化脑网络可作为 LLM 输入；需要拓扑打乱等对照证明模型确实使用了连边。
+
+## 前提假设（人话）
+
+输入主要是多尺度静态功能连接与人口学信息；把矩阵映射为语言模型向量并不自动保证它理解了图拓扑。
+
+## 论文要解决的问题
 
 让语言模型处理受试者脑连接组
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 多尺度 FC 编码进语言模型语义空间，分阶段对齐及图级多任务指令微调。
 
@@ -27,11 +38,18 @@
 
 站点更换、诊断先验与图谱同时变化时能否保持校准？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2603.01135v1
 
 ## 直接相连的论文
 
-- → [Surface Cues](papers/140-surface-cues-over-structure.md) · 原文引用 · 连接组对齐与线索消融。Surface Cues §II 引用 FCN-LLM，提出识别模型是否使用连边的独立评估问题。
-- ← [BrainGFM](papers/115-braingfm.md) · 原文引用 · 脑图提示与语言交互。FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。
-- ← [BrainMass](papers/125-brainmass.md) · 原文引用 · 连接组编码到图级指令。FCN-LLM §2 引用 BrainMass，区分预训练图表征与 LLM 交互。
-- ↔ [fMRI-LM](papers/129-fmri-lm.md) · 同题并行 · 时序语言化与连接组语言化。两论文分别把 fMRI 时序 token 和静态连接图接到 LLM。
-- ↔ [NeuroGraphs-Agent](papers/137-brainagent-neurographs.md) · 同题并行 · 指令微调与工具检索。一个优化多任务 FC–LLM 接口，一个用外部知识和反思做分类。
+- → [Surface Cues](140-surface-cues-over-structure.md) · 原文引用 · 连接组对齐与线索消融。Surface Cues §II 引用 FCN-LLM，提出识别模型是否使用连边的独立评估问题。
+- ← [BrainGFM](115-braingfm.md) · 原文引用 · 脑图提示与语言交互。FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。
+- ← [BrainMass](125-brainmass.md) · 原文引用 · 连接组编码到图级指令。FCN-LLM §2 引用 BrainMass，区分预训练图表征与 LLM 交互。
+- ↔ [fMRI-LM](129-fmri-lm.md) · 同题并行 · 时序语言化与连接组语言化。两论文分别把 fMRI 时序 token 和静态连接图接到 LLM。
+- ↔ [NeuroGraphs-Agent](137-brainagent-neurographs.md) · 同题并行 · 指令微调与工具检索。一个优化多任务 FC–LLM 接口，一个用外部知识和反思做分类。

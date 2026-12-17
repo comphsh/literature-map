@@ -1,13 +1,24 @@
 # LLM Self-Rewriting
-作者：Jiajun Fan 1 , Neil He 1,6 , Changyi Yang 2 , Andy Mao 1 , Xi Zhu 3 , Chaoran Cheng 1 , Kaiqu Liang 4 , Shuaike Shen 2 , Zetian Li 5 , Ruihan Guo 1 , Ge Liu 1
 
 2026 arxiv · 推理与 Agent 扩展 · 附件条目 116
 
-## 解决的问题
+## 作者
+
+Jiajun Fan 1 , Neil He 1,6 , Changyi Yang 2 , Andy Mao 1 , Xi Zhu 3 , Chaoran Cheng 1 , Kaiqu Liang 4 , Shuaike Shen 2 , Zetian Li 5 , Ruihan Guo 1 , Ge Liu 1
+
+## 一句话解释
+
+让模型提出并测试对自身权重的修改，再决定是否保留。启发是模型可参与编辑自身参数；长期稳定、可逆和避免遗忘需要额外验证。
+
+## 前提假设（人话）
+
+权重改动通过练习题和特定模型筛选；改进一类能力可能损害其它能力。
+
+## 论文要解决的问题
 
 改变权重以保留自我修正
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 模型诊断自身错误并提议权重编辑，用练习题试验后保留编辑。
 
@@ -27,7 +38,14 @@
 
 离开特定评测与模型系列后能否稳定提高？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2611.21885v3
 
 ## 直接相连的论文
 
-- ↔ [Optimal Test-Time Compute](papers/210-optimal-test-time-compute.md) · 同题并行 · 每题推理与跨题保留编辑。推理搜索是单次计算；自重写设置用练习筛选编辑并保留权重变化。
+- ↔ [Optimal Test-Time Compute](210-optimal-test-time-compute.md) · 同题并行 · 每题推理与跨题保留编辑。推理搜索是单次计算；自重写设置用练习筛选编辑并保留权重变化。

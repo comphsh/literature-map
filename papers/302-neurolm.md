@@ -1,13 +1,24 @@
 # NeuroLM
-作者：Wei-Bang Jiang $^{1,*}$ , Yansen Wang $^{2}$ , Bao-Liang Lu $^{1}$ , Dongsheng Li $^{2}$
 
 2025 ICLR · EEG 与多设备表征 · 附件条目 302
 
-## 解决的问题
+## 作者
+
+Wei-Bang Jiang $^{1,*}$ , Yansen Wang $^{2}$ , Bao-Liang Lu $^{1}$ , Dongsheng Li $^{2}$
+
+## 一句话解释
+
+把 EEG 变成模型可读的离散符号，再与文字任务一起训练。启发是语言模型接口能覆盖多种 EEG 问答；通道变化、微弱波形和提示格式仍需专项评估。
+
+## 前提假设（人话）
+
+需要把 EEG 切分并编码成有限 token；离散化和指令模板可能影响细节保留及评估结果。
+
+## 论文要解决的问题
 
 将 EEG 和文本接入同一任务模型
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 时频 VQ 对齐、跨通道自回归、指令微调。
 
@@ -27,10 +38,17 @@
 
 新设备和无共享任务标签时语言接口是否通用？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+本地记录未提供在线链接
 
 ## 直接相连的论文
 
-- → [fMRI-LM](papers/129-fmri-lm.md) · 原文引用 · EEG token 与 fMRI token。fMRI-LM 参考文献引用 NeuroLM。两文都用神经 token 和语言模型，模态与语料不同。
-- ↔ [NeuroRVQ](papers/104-neurorvq.md) · 同题并行 · 文本对齐与信号保真。NeuroLM 的 VQ 面向语言交互，NeuroRVQ 的 RVQ 面向保真与掩码信号建模。
-- ↔ [Laya](papers/304-laya.md) · 同题并行 · 语言 token 与冻结潜表征。NeuroLM 做语言接口；Laya 检验潜预测表征，不使用指令调优作为目标。
-- → [NS-Copilot](papers/107-ns-copilot.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。
+- → [fMRI-LM](129-fmri-lm.md) · 原文引用 · EEG token 与 fMRI token。fMRI-LM 参考文献引用 NeuroLM。两文都用神经 token 和语言模型，模态与语料不同。
+- ↔ [NeuroRVQ](104-neurorvq.md) · 同题并行 · 文本对齐与信号保真。NeuroLM 的 VQ 面向语言交互，NeuroRVQ 的 RVQ 面向保真与掩码信号建模。
+- ↔ [Laya](304-laya.md) · 同题并行 · 语言 token 与冻结潜表征。NeuroLM 做语言接口；Laya 检验潜预测表征，不使用指令调优作为目标。
+- → [NS-Copilot](107-ns-copilot.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。

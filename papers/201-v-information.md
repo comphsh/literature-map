@@ -1,13 +1,24 @@
 # V-Information
-作者：Yilun Xu
 
 2020 ICLR · 可用信息与训练扩展 · 附件条目 201
 
-## 解决的问题
+## 作者
+
+Yilun Xu
+
+## 一句话解释
+
+把“数据里有什么”改成“某类有限能力的模型能从数据里预测出什么”。启发是衡量数据价值时应说明模型能力边界。
+
+## 前提假设（人话）
+
+信息量取决于选定的预测器类别；换更强或不同的模型，能提取的信息也会变化。
+
+## 论文要解决的问题
 
 定义受限预测器可用的信息量
 
-## 核心方法
+## 方法（术语与通俗说明）
 
 用预测函数族定义 V-信息，把观察者模型能力纳入度量。
 
@@ -27,7 +38,14 @@
 
 弱标签和配置变化时能否稳定比较神经影像样本？
 
+## 原文位置
+
+本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。
+
+## 在线来源
+
+https://arxiv.org/abs/2002.10689v1
 
 ## 直接相连的论文
 
-- → [PVI / Dataset Difficulty](papers/202-pvi-dataset-difficulty.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
+- → [PVI / Dataset Difficulty](202-pvi-dataset-difficulty.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
