@@ -46,6 +46,9 @@ Yanwu Yang, Member, IEEE, Chenfei Ye, Guinan Su, Ziyao Zhang, Zhikai Chang, Hair
 
 https://arxiv.org/abs/2403.01433v1
 
+
+
+
 ## 直接相连的论文
 
 - → [Brain Harmony](121-brain-harmony.md) · 论文基线 · 静态 FC 与异质 TR 动态。Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。
@@ -55,3 +58,5 @@ https://arxiv.org/abs/2403.01433v1
 - → [fMRI-LM](129-fmri-lm.md) · 论文基线 · 静态连接与时序 token。fMRI-LM 实验表列 BrainMass；两者输入空间与任务接口有别。
 - → [Brain-DiT](117-brain-dit.md) · 论文基线 · BrainMass 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：BrainMass 列为预训练表征基线。
 - → [BrainWorld](309-brainworld.md) · 论文基线 · BrainMass 功能条件与表征基线。BrainWorld 本地原文 §4.4、表 3 及补充材料 §C：BrainMass 用于 past-FC 编码，并作为下游比较模型。
+- → [Universal Brain Model](307-universal-brain-model.md) · 论文基线 · BrainMass · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- → [fMRI Scaling Study](211-fmri-scaling-study.md) · 论文基线 · BrainMass 缩放研究对照。fMRI Scaling Study §2 讨论 Brain-Mass 的 EMA 目标编码器方法；OOD 表格报告 BrainMASS 对照。

@@ -46,9 +46,13 @@ PDF pp. 1–4 两阶段方法；p. 9 局限；p. 13 附录预处理
 
 https://arxiv.org/abs/2512.21881v3
 
+
+
+
 ## 直接相连的论文
 
 - ← [Brain-JEPA](122-brain-jepa.md) · 论文基线 · ROI JEPA 与 4D Hiera-JEPA。SLIM-Brain §2、表 1 引用并对照 Brain-JEPA。
 - → [Brain-DiT](117-brain-dit.md) · 论文基线 · 选窗 JEPA 与扩散。Brain-DiT 基线包含 SlimBrain-MAE 及 SlimBrain-JEPA。
-- ↔ [Omni-fMRI](118-omni-fmri.md) · 同题并行 · 空间分块与时间选窗。空间自适应细分与低代价选窗分别控制体素建模开销。
+- ↔ [Omni-fMRI](118-omni-fmri.md) · 同团队作者重叠 · 共享作者团队 · 空间分块与时间选窗。Omni-fMRI 与 SLIM-Brain 作者表共同列出 Mo Wang、Junfeng Xia、Wenhao Ye、Quanying Liu、Hongkai Wen。两文分别用空间自适应分块和时间窗口筛选控制体素建模开销。
 - → [BrainWorld](309-brainworld.md) · 论文基线 · SLIM-Brain 表征基线。BrainWorld 本地原文补充模型对照表：SLIM-Brain 列为下游表征对照。
+- ↔ [FlatClip](106-flatclip.md) · 同团队作者重叠 · 共享核心作者团队。SLIM-Brain 与 FlatClip 作者表共同列出 Mo Wang、Junfeng Xia、Wenhao Ye、Quanying Liu、Hongkai Wen。

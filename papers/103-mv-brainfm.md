@@ -46,6 +46,9 @@ Jiaxing Xu, Jingying Ma, Xin Lin, Yuxiao Liu, Kai He, Qika Lin, Yiping Ke, Yang 
 
 https://arxiv.org/abs/2603.20348v1
 
+
+
+
 ## 直接相连的论文
 
 - ← [BrainMass](125-brainmass.md) · 论文基线 · 静态连接预训练对照。MV-BrainFM §§II–IV 对比同类静态功能连接预训练，包括 BrainMass。

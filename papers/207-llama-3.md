@@ -46,6 +46,9 @@ Llama Team, AI @ Meta 1
 
 https://arxiv.org/abs/2407.21783v3
 
+
+
+
 ## 直接相连的论文
 
 - ← [Chinchilla](203-chinchilla.md) · 原文引用 · 预算分配与实训拟合。Llama 3 报告模型开发的缩放分析，具体参考 Chinchilla，见 PDF p. 7 等。

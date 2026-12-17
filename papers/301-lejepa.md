@@ -46,8 +46,12 @@ PDF pp. 1–2 总览；§§3–5 理论与方法；§6 实验
 
 https://arxiv.org/abs/2511.08544v3
 
+
+
+
 ## 直接相连的论文
 
 - → [Multi-Scale Masking + VICReg](303-multi-scale-masking-vicreg.md) · 原文引用 · 分布约束的理论动机。扩展稿摘要及理论部分明确引用 LeJEPA，实验方法用 VICReg。
 - → [Laya](304-laya.md) · 沿用或扩展 · LeJEPA 和 SIGReg 迁到 EEG。Laya §3.1–3.2 明确采用 LeJEPA 目标并扩展 query specialization。
 - → [fMRI Scaling Study](211-fmri-scaling-study.md) · 沿用或扩展 · SIGReg 用于 fMRI 扩展实验。fMRI Scaling Study 方法明确使用 LeJEPA 的 SIGReg，目标改为 fMRI ROI 时序。
+- ↔ [Brain-JEPA](122-brain-jepa.md) · 同题并行 · JEPA 表征防坍塌的不同设计。Brain-JEPA 使用在线编码器、预测器和 EMA 目标编码器；LeJEPA 用 SIGReg 约束表示分布，探索更简洁的防坍塌设计。Brain-JEPA 原文方法与 fMRI Scaling Study §2 有相应方法说明；这是方法问题相近的并行对照，不表示 LeJEPA 是 Brain-JEPA 的后续论文。

@@ -46,14 +46,19 @@ PDF pp. 4–6 §§3–4.1；p. 10 §6
 
 https://proceedings.nips.cc/paper_files/paper/2024/hash/9c3828adf1500f5de3c56f6550dfe43c-Abstract-Conference.html
 
+
+
+
 ## 直接相连的论文
 
 - ← [BrainLM](123-brainlm.md) · 沿用或扩展 · 波形目标改为潜预测。Brain-JEPA §§1–3 点名 BrainLM，改为潜空间预测及功能位置编码。
-- → [Brain Harmony](121-brain-harmony.md) · 沿用或扩展 · TAPE 适配异质 TR。Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。
+- → [Brain Harmony](121-brain-harmony.md) · 沿用或扩展 · TAPE 适配异质 TR。Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。 两文作者表还共同列出 Zijian Dong、Ruilin Li、Joanna Su Xian Chong、Juan Helen Zhou。
 - → [Multi-Scale Masking + VICReg](303-multi-scale-masking-vicreg.md) · 沿用或扩展 · 多尺度掩码与 VICReg。扩展稿 §3.1 明示 Brain-JEPA 基座，再加两项改动。
 - → [Omni-fMRI](118-omni-fmri.md) · 论文基线 · ROI 时序与体素。Omni-fMRI 主实验把 Brain-JEPA 当作代表性 ROI 基线。
 - → [SLIM-Brain](119-slim-brain.md) · 论文基线 · ROI JEPA 与 4D Hiera-JEPA。SLIM-Brain §2、表 1 引用并对照 Brain-JEPA。
 - → [fMRI-LM](129-fmri-lm.md) · 论文基线 · 神经预测与语言联合目标。fMRI-LM 引言、方法与实验列 Brain-JEPA 为此前神经信号表征方案。
 - → [Brain-DiT](117-brain-dit.md) · 论文基线 · Brain-JEPA 表 1、2 基线。Brain-DiT 本地原文表 1、表 2 和 Baselines and Evaluation：Brain-JEPA 列为预训练表征基线。
 - → [BrainWorld](309-brainworld.md) · 论文基线 · Brain-JEPA 表征基线。BrainWorld 本地原文 §4.4、表 3 及补充材料模型说明：Brain-JEPA 作为下游表征模型比较。
-- ↔ [Brain Harmony](121-brain-harmony.md) · 同团队作者重叠 · 共享核心作者团队。两篇原文作者表共同列出 Zijian Dong、Ruilin Li、Joanna Su Xian Chong、Juan Helen Zhou。作者重叠说明团队连续性，不单独构成方法继承证据。
+- ↔ [LeJEPA](301-lejepa.md) · 同题并行 · JEPA 表征防坍塌的不同设计。Brain-JEPA 使用在线编码器、预测器和 EMA 目标编码器；LeJEPA 用 SIGReg 约束表示分布，探索更简洁的防坍塌设计。Brain-JEPA 原文方法与 fMRI Scaling Study §2 有相应方法说明；这是方法问题相近的并行对照，不表示 LeJEPA 是 Brain-JEPA 的后续论文。
+- → [Universal Brain Model](307-universal-brain-model.md) · 论文基线 · Brain-JEPA · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- → [fMRI Scaling Study](211-fmri-scaling-study.md) · 原文引用 · JEPA 目标与缩放设计背景。fMRI Scaling Study §2.1 讨论 Brain-JEPA 的 EMA 目标编码器和潜表征预测，并以 LeJEPA 作为简化设计依据。此处标注论文中的方法讨论，不表示复现了 Brain-JEPA 基线。

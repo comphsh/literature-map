@@ -46,6 +46,9 @@ Jordan Hoffmann $^{*}$ , Sebastian Borgeaud $^{*}$ , Arthur Mensch $^{*}$ , Elen
 
 https://arxiv.org/abs/2203.15556v1
 
+
+
+
 ## 直接相连的论文
 
 - → [Data-Constrained Scaling](205-data-constrained-scaling.md) · 沿用或扩展 · 唯一 token 到重复数据。Data-Constrained Scaling 明确扩展 Chinchilla 模型，估计重复数据边际收益。

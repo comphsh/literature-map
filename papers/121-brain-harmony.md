@@ -46,10 +46,14 @@ PDF pp. 3–8 §§2–4.3、表 1–2；p. 25 附录 C.1；p. 28 附录 C.11
 
 https://proceedings.neurips.cc/paper_files/paper/2025/file/b0832cc57899cfd2d3fedeb3f330ba80-Paper-Conference.pdf
 
+
+
+
 ## 直接相连的论文
 
-- ← [Brain-JEPA](122-brain-jepa.md) · 沿用或扩展 · TAPE 适配异质 TR。Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。
+- ← [Brain-JEPA](122-brain-jepa.md) · 沿用或扩展 · TAPE 适配异质 TR。Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。 两文作者表还共同列出 Zijian Dong、Ruilin Li、Joanna Su Xian Chong、Juan Helen Zhou。
 - → [BrainWorld](309-brainworld.md) · 论文基线 · 融合表征与未来生成。BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。
 - ← [BrainMass](125-brainmass.md) · 论文基线 · 静态 FC 与异质 TR 动态。Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。
 - → [Brain-OF](105-brain-of.md) · 论文基线 · T1–fMRI 与功能信号联合。Brain-OF §4.2 以 BrainHarmonix-F 作 fMRI 基线，再测功能模态融合。
-- ↔ [Brain-JEPA](122-brain-jepa.md) · 同团队作者重叠 · 共享核心作者团队。两篇原文作者表共同列出 Zijian Dong、Ruilin Li、Joanna Su Xian Chong、Juan Helen Zhou。作者重叠说明团队连续性，不单独构成方法继承证据。
+- ↔ [PVI / Dataset Difficulty](202-pvi-dataset-difficulty.md) · 评估迁移 · 用样本难度检查异质 TR 与 T1 质量影响。跨论文研究建议：可用 PVI 比较头动、低质量 T1、站点和 TR 差异是否改变模型可预测性。此边是本图提出的评估方向，不是两篇论文之间的引用或实验。
+- ↔ [NeuroPilot](134-neuropilot.md) · 评估迁移 · 把影像质控纳入多模态融合分析。跨论文研究建议：结合 NeuroPilot 的影像 QC 流程，按 T1/fMRI 质量分层检查融合收益。此边是应用方向，不是原文声称的集成。

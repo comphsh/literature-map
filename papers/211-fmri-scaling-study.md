@@ -46,6 +46,9 @@ Wenhao Ye 1,2 Xuanye Pan 1 Junfeng Xia 1 Junxiang Zhang 1,4 Junjie Yu 1
 
 https://arxiv.org/abs/2609.27232v2
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [PVI / Dataset Difficulty](202-pvi-dataset-difficulty.md) · 评估迁移 · 量化训练样本的可用信息。本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。
@@ -55,3 +58,7 @@ https://arxiv.org/abs/2609.27232v2
 - ↔ [ReadyNeuro / CortexMAE](113-readyneuro-cortexmae.md) · 同题并行 · 增加真实数据与分配算力。ReadyNeuro 改数据预处理与可用语料；Scaling Study 固定框架拆分预算变量。
 - ↔ [Graph Scaling Laws](208-graph-scaling-laws.md) · 评估迁移 · 区分规模的计量单位。将节点/边规模的思路转为受试者、扫描、站点和 token 的对照；本图提出。
 - ↔ [3D Medical Scaling](213-3d-medical-scaling.md) · 同题并行 · 总样本量与域配比。前者在 fMRI 内分配模型与数据规模，后者估计不同 3D 影像域的非对称迁移。
+- ↔ [FlatClip](106-flatclip.md) · 同团队作者重叠 · 共享核心作者团队。FlatClip 与 fMRI Scaling Study 作者表共同列出 Mo Wang、Junfeng Xia、Wenhao Ye、Quanying Liu。
+- ← [BrainLM](123-brainlm.md) · 论文基线 · BrainLM 缩放研究对照。fMRI Scaling Study §2 回顾 BrainLM 的数据和模型规模实验，表 2 及附录比较其不同规模检查点。
+- ← [BrainMass](125-brainmass.md) · 论文基线 · BrainMass 缩放研究对照。fMRI Scaling Study §2 讨论 Brain-Mass 的 EMA 目标编码器方法；OOD 表格报告 BrainMASS 对照。
+- ← [Brain-JEPA](122-brain-jepa.md) · 原文引用 · JEPA 目标与缩放设计背景。fMRI Scaling Study §2.1 讨论 Brain-JEPA 的 EMA 目标编码器和潜表征预测，并以 LeJEPA 作为简化设计依据。此处标注论文中的方法讨论，不表示复现了 Brain-JEPA 基线。

@@ -46,6 +46,9 @@ Agent 编写并运行神经影像处理代码，覆盖多模态预处理和分�
 
 https://arxiv.org/abs/2605.06584v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [NeuroPilot](134-neuropilot.md) · 同题并行 · 端到端交互与队列级预处理。NeuroAgent 涵盖下游，NeuroPilot 强调数据标准化、预处理和 QC。

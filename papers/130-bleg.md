@@ -46,6 +46,9 @@ Rui Dong Zitong Wang Jiaxing Li Weihuang Zheng Youyong Kong \*
 
 https://arxiv.org/abs/2604.07361v2
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [ConceptNeuro](111-conceptneuro.md) · 同题并行 · 子图概念与语言增强。ConceptNeuro 用概念子图作为瓶颈，BLEG 用语言增强图表征，二者对解释的承诺不同。

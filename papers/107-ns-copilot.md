@@ -46,6 +46,9 @@ Wuche Liu 1 , Yiran Qiao 1 , Linlin Hou 1 , Rui Yang 1 , Shusen Pu 2 , Song Wang
 
 https://arxiv.org/abs/2609.01971v2
 
+
+
+
 ## 直接相连的论文
 
 - ← [NeuroLM](302-neurolm.md) · 原文引用 · EEG 模型与工具编排。NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。

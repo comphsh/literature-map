@@ -46,6 +46,9 @@ Ho Hin Lee and collaborators
 
 https://arxiv.org/abs/2605.06859v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [fMRI Scaling Study](211-fmri-scaling-study.md) · 同题并行 · 总样本量与域配比。前者在 fMRI 内分配模型与数据规模，后者估计不同 3D 影像域的非对称迁移。

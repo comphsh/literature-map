@@ -46,6 +46,9 @@ PDF pp. 4–8 图构建、提示与实验；p. 10 §B
 
 https://arxiv.org/abs/2506.02044v3
 
+
+
+
 ## 直接相连的论文
 
 - ← [BrainMass](125-brainmass.md) · 论文基线 · 连接组预训练与脑图提示。BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。

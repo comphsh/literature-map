@@ -46,7 +46,18 @@ PDF pp. 3–4 架构和预处理；p. 12 局限；§A.1.8 fMRI 对照
 
 https://github.com/facebookresearch/universal-brain
 
+
+
+
 ## 直接相连的论文
 
 - ← [Brain-OF](105-brain-of.md) · 论文基线 · 三模态与五设备。UBM 的 NeuralBench 与模型引用包含 Brain-OF，见本地 PDF pp. 5–9、§A。
 - ← [NeuroRVQ](104-neurorvq.md) · 原文引用 · RVQ tokenizer 与多设备模型。UBM 引用 NeuroRVQ，并在设备基准中报告其模型对照。
+- ← [Brain-JEPA](122-brain-jepa.md) · 论文基线 · Brain-JEPA · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ← [BrainLM](123-brainlm.md) · 论文基线 · BrainLM · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ← [BrainMass](125-brainmass.md) · 论文基线 · BrainMass · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · NeuroSTORM · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ← [Omni-fMRI](118-omni-fmri.md) · 论文基线 · Omni-fMRI · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ← [CortexMAE / Brainmarks](101-cortexmae-brainmarks.md) · 论文基线 · CortexMAE · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ← [ReadyNeuro / CortexMAE](113-readyneuro-cortexmae.md) · 论文基线 · CortexMAE-ReadyNeuro · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。
+- ↔ [Laya](304-laya.md) · 同团队作者重叠 · 共享作者 Saarang Panchavati。Laya 与 Universal Brain Model 作者表共同列出 Saarang Panchavati。此边只表示共同作者，不表示 EEG 方法直接沿用 UBM。

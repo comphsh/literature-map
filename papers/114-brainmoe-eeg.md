@@ -46,6 +46,9 @@ ChannelFormer 编码通道，路由器为通道选择与加权专家。
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [BrainMoE · fMRI](112-brainmoe-fmri.md) · 同题并行 · 通道专家与认知专家。两篇 BrainMoE 分别按 EEG 通道路由和按 fMRI 认知状态融合。

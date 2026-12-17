@@ -46,6 +46,9 @@ Prapti Roy and Khaled Mohammed Saifuddin
 
 https://arxiv.org/abs/2611.26913v1
 
+
+
+
 ## 直接相连的论文
 
 - ← [BLEG](130-bleg.md) · 原文引用 · 脑图增强与线索消融。Surface Cues §II 讨论 BLEG，自己的六模型实验隔离通用 LLM 输入线索。

@@ -46,8 +46,11 @@ Ran Ren 1 , Junhong Tong 1 , Yunxi Kong 1 , Yiyao Chen 1,2 , Yucheng Li 1,2 , Ku
 
 https://arxiv.org/abs/2607.28841v1
 
+
+
+
 ## 直接相连的论文
 
-- ↔ [NeuroPilot](134-neuropilot.md) · 同题并行 · 大规模 QC 与隐私工作台。后者增加本地模型、执行边界与数据治理问题。
+- ↔ [NeuroPilot](134-neuropilot.md) · 同团队作者重叠 · 共享作者团队 · QC 流水线与隐私工作台。NeuroPilot 与 CyberNeuro 作者表共同列出 Ran Ren、Junhong Tong、Yiyao Chen、Yucheng Li、Kunhao Zhou、Shaoqi Wang、Marissa DiPiero、Tingting Dan、Guorong Wu。两篇侧重点不同：NeuroPilot 强调队列处理和 QC，CyberNeuro 强调本地隐私工作台。
 - ↔ [MedMCP](108-medmcp.md) · 同题并行 · MCP provenance 与私有队列。共同涉及受限环境下的执行与审计，具体模型和集成路径不同。
 - ↔ [Brain Researcher](109-brain-researcher.md) · 同题并行 · 执行核查与科学主张核查。分别约束本地分析运行和从结果到结论的证据边界。

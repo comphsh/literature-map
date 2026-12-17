@@ -46,6 +46,9 @@ Julian McGinnis 1,3,4,† , Paul Friedrich 2,† , Mark Mühlau 4 , Jan S. Kirsc
 
 https://doi.org/10.64898/2026.10.12.758708;
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [FM-as-Tools](136-fm-as-tools.md) · 同题并行 · 模型服务与可分发影像工具。把预训练表征模型做工具，对比把分析能力做成可重放的 MCP 服务。

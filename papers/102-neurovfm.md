@@ -46,6 +46,9 @@
 
 https://doi.org/10.1038/s41591-026-04497-1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [NeuroSTORM](120-neurostorm.md) · 同题并行 · 临床 MRI/CT 与临床 fMRI。NeuroVFM 从院内常规 MRI/CT 学习；NeuroSTORM 的院内证据是功能 MRI。采集场景不同。

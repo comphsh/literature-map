@@ -46,8 +46,12 @@ Yi y ao Chen # , Yuchen g Li # , Junhon g Ton g , Shao q i Wan g , Kunhao Zhou, 
 
 https://arxiv.org/abs/2608.07541v2
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [NeuroAgent](133-neuroagent.md) · 同题并行 · 端到端交互与队列级预处理。NeuroAgent 涵盖下游，NeuroPilot 强调数据标准化、预处理和 QC。
-- ↔ [CyberNeuro](131-cyberneuro.md) · 同题并行 · 大规模 QC 与隐私工作台。后者增加本地模型、执行边界与数据治理问题。
+- ↔ [CyberNeuro](131-cyberneuro.md) · 同团队作者重叠 · 共享作者团队 · QC 流水线与隐私工作台。NeuroPilot 与 CyberNeuro 作者表共同列出 Ran Ren、Junhong Tong、Yiyao Chen、Yucheng Li、Kunhao Zhou、Shaoqi Wang、Marissa DiPiero、Tingting Dan、Guorong Wu。两篇侧重点不同：NeuroPilot 强调队列处理和 QC，CyberNeuro 强调本地隐私工作台。
 - ↔ [Scaling Laws of Skills](214-scaling-laws-of-skills.md) · 评估迁移 · 随预处理技能库扩展测错选。借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。
+- ↔ [Brain Harmony](121-brain-harmony.md) · 评估迁移 · 把影像质控纳入多模态融合分析。跨论文研究建议：结合 NeuroPilot 的影像 QC 流程，按 T1/fMRI 质量分层检查融合收益。此边是应用方向，不是原文声称的集成。

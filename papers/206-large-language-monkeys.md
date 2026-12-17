@@ -46,6 +46,9 @@ Bradley Brown $^{* \dagger \ddagger}$ , Jordan Juravsky $^{* \dagger}$ , Ryan Eh
 
 https://arxiv.org/abs/2407.21787v3
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Optimal Test-Time Compute](210-optimal-test-time-compute.md) · 同题并行 · 多采样覆盖与难度自适应。独立生成多个候选和用 verifier 分配预算分别需要不同的选择条件。

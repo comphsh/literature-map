@@ -46,6 +46,9 @@ Konstantinos Barmpas Imperial College London & Cogitat
 
 https://arxiv.org/abs/2510.13068v5
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [NeuroLM](302-neurolm.md) · 同题并行 · 文本对齐与信号保真。NeuroLM 的 VQ 面向语言交互，NeuroRVQ 的 RVQ 面向保真与掩码信号建模。

@@ -46,6 +46,9 @@ PI 与领域专家协作，利用知识库、技能和 Graph of Trace，另有 A
 
 https://arxiv.org/abs/2607.15079v2
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [NeuroAgent](133-neuroagent.md) · 同题并行 · 影像分析链与科研任务链。比较数据处理复做和研究过程追踪的不同覆盖。

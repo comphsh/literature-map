@@ -46,6 +46,9 @@ Wei-Bang Jiang $^{1,*}$ , Yansen Wang $^{2}$ , Bao-Liang Lu $^{1}$ , Dongsheng L
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - → [fMRI-LM](129-fmri-lm.md) · 原文引用 · EEG token 与 fMRI token。fMRI-LM 参考文献引用 NeuroLM。两文都用神经 token 和语言模型，模态与语料不同。

@@ -46,6 +46,9 @@ Charlie Snell $^{♦,1}$ , Jaehoon Lee $^{2}$ , Kelvin Xu $^{♣,2}$ and Aviral 
 
 https://arxiv.org/abs/2408.03314v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Large Language Monkeys](206-large-language-monkeys.md) · 同题并行 · 多采样覆盖与难度自适应。独立生成多个候选和用 verifier 分配预算分别需要不同的选择条件。

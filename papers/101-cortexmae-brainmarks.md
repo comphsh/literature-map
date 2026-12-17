@@ -46,9 +46,13 @@ Connor Lane 1 2 Mihir Tripathy 1 3 Leema Krishna Murali 1 Ratna Sagari Grandhi 1
 
 https://arxiv.org/abs/2510.13768v3
 
+
+
+
 ## 直接相连的论文
 
 - ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · 4D 体积与平面图。CortexMAE 论文使用 NeuroSTORM 作为对照，见 PDF pp. 8–11 的基线与评估。
 - → [FlatClip](106-flatclip.md) · 原文引用 · 平面图上的两种骨干。FlatClip §2 讨论 CortexMAE-F 的 fMRI 预训练，自己使用冻结 SigLIP2。
 - → [ReadyNeuro / CortexMAE](113-readyneuro-cortexmae.md) · 沿用或扩展 · CortexMAE 迁到原生空间。ReadyNeuro 方法直接沿用 CortexMAE 的设计元素，将主要输入改为原生空间 4D 体积。
 - → [fMRI Scaling Study](211-fmri-scaling-study.md) · 论文基线 · 平面 MAE 与受控 ROI 扩展。fMRI Scaling Study 讨论 CortexMAE，并在评估中作为对照；新扩展实验统一为 ROI LeJEPA。
+- → [Universal Brain Model](307-universal-brain-model.md) · 论文基线 · CortexMAE · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。

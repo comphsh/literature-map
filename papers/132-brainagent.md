@@ -46,6 +46,9 @@
 
 https://arxiv.org/abs/2606.25400v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Trustworthy BAC](135-trustworthy-bac.md) · 同题并行 · 协同议程与脑信号执行。从可信脑–Agent 协作的研究议程对照具体信号解码平台。

@@ -46,9 +46,13 @@ Joseph Kilgore
 
 https://arxiv.org/abs/2611.06926v1
 
+
+
+
 ## 直接相连的论文
 
 - ← [BrainLM](123-brainlm.md) · 沿用或扩展 · BrainLM 封装为分析工具。FM-as-Tools 明确将 BrainLM 作为 ROI 工具实例。
 - ← [Omni-fMRI](118-omni-fmri.md) · 沿用或扩展 · Omni-fMRI 封装为体素工具。FM-as-Tools 明确封装 Omni-fMRI，比较 ROI 和体素调用。
 - ↔ [NS-Copilot](107-ns-copilot.md) · 同题并行 · 模型编排与 fMRI 空间接口。都把模型能力接入工作流，后者专门暴露跨 atlas 与 voxel 坐标约定。
 - ↔ [MedMCP](108-medmcp.md) · 同题并行 · 模型服务与可分发影像工具。把预训练表征模型做工具，对比把分析能力做成可重放的 MCP 服务。
+- ↔ [Scaling Laws of Skills](214-scaling-laws-of-skills.md) · 评估迁移 · 评估多工具路由与长输出负担。跨论文研究建议：用技能路由规模实验评估 FM-as-Tools 增加脑模型工具后的选择错误、上下文长度和任务收益。此边是本图提出的评估方向。

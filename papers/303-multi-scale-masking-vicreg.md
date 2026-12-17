@@ -46,6 +46,9 @@ Brain-JEPA 上加多尺度时间掩码与 VICReg；LeJEPA 是理论动机。
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - ← [Brain-JEPA](122-brain-jepa.md) · 沿用或扩展 · 多尺度掩码与 VICReg。扩展稿 §3.1 明示 Brain-JEPA 基座，再加两项改动。

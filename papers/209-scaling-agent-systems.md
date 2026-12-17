@@ -46,6 +46,9 @@ Yubin Kim and collaborators
 
 https://arxiv.org/abs/2512.08296v3
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Optimal Test-Time Compute](210-optimal-test-time-compute.md) · 同题并行 · 推理预算和协作预算。单模型搜索预算分配与 Agent 架构配置都是计算分配问题。

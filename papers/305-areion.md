@@ -46,6 +46,9 @@ Brain Region Contextualizing 给不同图谱的脑区建立共享上下文；分
 
 https://www.biorxiv.org/content/10.64898/2026.09.26.754551v1
 
+
+
+
 ## 直接相连的论文
 
 - ← [BrainGFM](115-braingfm.md) · 论文基线 · 多图谱训练与未见图谱。AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。

@@ -46,6 +46,9 @@ Yiqing Shen, Mathias Unberath
 
 https://arxiv.org/abs/2610.28410v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [MedMCP](108-medmcp.md) · 同题并行 · 重放已选工具与搜索管线。MedMCP 的组件可验证，MedicalMLOmni 决策对象包含训练、架构与超参。

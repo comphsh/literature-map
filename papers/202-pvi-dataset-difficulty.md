@@ -46,7 +46,11 @@ PVI 由指定模型和数据决定，低值可来自噪声、罕见样本或模�
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - ← [V-Information](201-v-information.md) · 沿用或扩展 · V-信息到点态难度。《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。
 - ↔ [fMRI Scaling Study](211-fmri-scaling-study.md) · 评估迁移 · 量化训练样本的可用信息。本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。
+- ↔ [Brain Harmony](121-brain-harmony.md) · 评估迁移 · 用样本难度检查异质 TR 与 T1 质量影响。跨论文研究建议：可用 PVI 比较头动、低质量 T1、站点和 TR 差异是否改变模型可预测性。此边是本图提出的评估方向，不是两篇论文之间的引用或实验。

@@ -46,6 +46,9 @@ Jiajun Fan 1 , Neil He 1,6 , Changyi Yang 2 , Andy Mao 1 , Xi Zhu 3 , Chaoran Ch
 
 https://arxiv.org/abs/2611.21885v3
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Optimal Test-Time Compute](210-optimal-test-time-compute.md) · 同题并行 · 每题推理与跨题保留编辑。推理搜索是单次计算；自重写设置用练习筛选编辑并保留权重变化。

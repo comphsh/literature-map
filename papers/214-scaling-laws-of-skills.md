@@ -46,7 +46,11 @@ Evolvent AI Team
 
 https://arxiv.org/abs/2605.16508v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Scaling Agent Systems](209-scaling-agent-systems.md) · 同题并行 · 协作者数及可调用技能数。分别考察协作拓扑和技能库大小、粒度、暴露策略。
 - ↔ [NeuroPilot](134-neuropilot.md) · 评估迁移 · 随预处理技能库扩展测错选。借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。
+- ↔ [FM-as-Tools](136-fm-as-tools.md) · 评估迁移 · 评估多工具路由与长输出负担。跨论文研究建议：用技能路由规模实验评估 FM-as-Tools 增加脑模型工具后的选择错误、上下文长度和任务收益。此边是本图提出的评估方向。

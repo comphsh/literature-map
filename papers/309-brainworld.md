@@ -46,10 +46,13 @@ PDF p. 3 §2.3；p. 6 §4.1；pp. 8–9 表 1–2、限制
 
 https://arxiv.org/abs/2606.17742v2
 
+
+
+
 ## 直接相连的论文
 
 - ← [Brain Harmony](121-brain-harmony.md) · 论文基线 · 融合表征与未来生成。BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。
-- ↔ [Brain-DiT](117-brain-dit.md) · 同团队作者重叠 · 共享作者团队；扩散表征与预测生成。Brain-DiT 与 BrainWorld 作者表均列 Junfeng Xia、Wenhao Ye、Xuanye Pan、Mo Wang、Quanying Liu。两文任务不同，作者重叠本身不证明方法继承。
+- ← [Brain-DiT](117-brain-dit.md) · 论文基线 · Brain-DiT 下游表征基线 · 共享核心作者。BrainWorld 补充材料基线比较将 Brain-DiT 纳入下游表征评估；两文作者表共同列出 Junfeng Xia、Wenhao Ye、Xuanye Pan、Mo Wang、Quanying Liu。论文基线关系有正文依据，作者重叠说明合作连续性。
 - ← [Omni-fMRI](118-omni-fmri.md) · 论文基线 · 功能表征用于生成对照。BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。
 - ← [BrainLM](123-brainlm.md) · 论文基线 · BrainLM 生成与迁移基线。BrainWorld 本地原文 §4.1、表 1–2：BrainLM 纳入预测生成与下游迁移比较。
 - ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · NeuroSTORM 生成与迁移基线。BrainWorld 本地原文 §4.1、表 1–2：NeuroSTORM 纳入预测生成与下游迁移比较。

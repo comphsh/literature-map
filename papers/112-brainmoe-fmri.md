@@ -46,6 +46,9 @@ Mixture-of-Experts 会按输入选择或组合子网络，尝试让不同认知�
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Brain-DiT](117-brain-dit.md) · 同题并行 · 多状态专家与扩散。两篇均扩大 fMRI 状态覆盖。BrainMoE 混合认知专家，Brain-DiT 从不同状态条件化学习。

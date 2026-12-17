@@ -46,8 +46,12 @@ Xujin “Chris” Liu, Connor Lane, Mihir Tripathy, and collaborators
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - ← [CortexMAE / Brainmarks](101-cortexmae-brainmarks.md) · 沿用或扩展 · CortexMAE 迁到原生空间。ReadyNeuro 方法直接沿用 CortexMAE 的设计元素，将主要输入改为原生空间 4D 体积。
 - ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · 原生与模板空间建模。ReadyNeuro 论文主结果表列 NeuroSTORM 作跨工作参照，应按表内各模型训练规模解读。
 - ↔ [fMRI Scaling Study](211-fmri-scaling-study.md) · 同题并行 · 增加真实数据与分配算力。ReadyNeuro 改数据预处理与可用语料；Scaling Study 固定框架拆分预算变量。
+- → [Universal Brain Model](307-universal-brain-model.md) · 论文基线 · CortexMAE-ReadyNeuro · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。

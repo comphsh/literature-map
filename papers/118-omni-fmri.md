@@ -46,11 +46,16 @@ PDF pp. 2–5 动态分块与数据；pp. 7–8 阈值消融
 
 https://arxiv.org/abs/2601.23090
 
+
+
+
 ## 直接相连的论文
 
 - ← [Brain-JEPA](122-brain-jepa.md) · 论文基线 · ROI 时序与体素。Omni-fMRI 主实验把 Brain-JEPA 当作代表性 ROI 基线。
 - ← [NeuroSTORM](120-neurostorm.md) · 论文基线 · 体素骨干与动态分块。Omni-fMRI 主实验报告 NeuroSTORM，对照体素路线。
-- ↔ [SLIM-Brain](119-slim-brain.md) · 同题并行 · 空间分块与时间选窗。空间自适应细分与低代价选窗分别控制体素建模开销。
+- ↔ [SLIM-Brain](119-slim-brain.md) · 同团队作者重叠 · 共享作者团队 · 空间分块与时间选窗。Omni-fMRI 与 SLIM-Brain 作者表共同列出 Mo Wang、Junfeng Xia、Wenhao Ye、Quanying Liu、Hongkai Wen。两文分别用空间自适应分块和时间窗口筛选控制体素建模开销。
 - → [FlatClip](106-flatclip.md) · 论文基线 · 体素预训练与冻结视觉。FlatClip 的比较包含 Omni-fMRI，评估跨空间表示。
 - → [BrainWorld](309-brainworld.md) · 论文基线 · 功能表征用于生成对照。BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。
 - → [FM-as-Tools](136-fm-as-tools.md) · 沿用或扩展 · Omni-fMRI 封装为体素工具。FM-as-Tools 明确封装 Omni-fMRI，比较 ROI 和体素调用。
+- ↔ [Brain-DiT](117-brain-dit.md) · 同团队作者重叠 · 共享核心作者团队。Brain-DiT 与 Omni-fMRI 作者表共同列出 Junfeng Xia、Wenhao Ye、Mo Wang、Quanying Liu。此边表示作者重叠，不表示两种方法相同。
+- → [Universal Brain Model](307-universal-brain-model.md) · 论文基线 · Omni-fMRI · NeuralBench 比较。Universal Brain Model 补充材料 NeuralBench 的 fMRI 模型清单和统一适配协议将该模型纳入基线比较（附录 A.1.8、A.1.9）。所有模型按各自输入空间运行，再使用共享评测设置。

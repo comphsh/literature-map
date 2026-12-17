@@ -46,6 +46,9 @@ Wanqiu Huang∗, Ke Ma∗, Tingyu Xie∗ and Hongwei Wang†
 
 本地记录未提供在线链接
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [fMRI-LM](129-fmri-lm.md) · 同题并行 · 刺激描述与通用指令。BrainChat 描述已见刺激；fMRI-LM 将神经时序、结构化描述和下游指令联合建模。

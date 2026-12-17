@@ -46,6 +46,9 @@ Zijiao Chen 1 , Nicholas Lu 1 , Xinhui Li 2 , Jocelyn A. Ricard 1 , Ce Ju 3 , Hu
 
 https://arxiv.org/abs/2608.19902v1
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [BrainPilot](110-brainpilot.md) · 同题并行 · 流程可追溯与主张可辩护。BrainPilot 记录过程与审计。Brain Researcher 重点检验多分析结果能支撑何等强度结论。

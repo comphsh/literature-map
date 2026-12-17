@@ -46,6 +46,9 @@ Sheng Zhang $^{1}$ , Qin Liu $^{2,*}$ , Naoto Usuyama $^{1}$ , Cliff Wong $^{1}$
 
 https://arxiv.org/abs/2505.22964v2
 
+
+
+
 ## 直接相连的论文
 
 - ↔ [Chinchilla](203-chinchilla.md) · 同题并行 · 语言 token 与患者事件。两作都用 IsoFLOPs 思路，EHR 样本单位与数据生成机制不同。
