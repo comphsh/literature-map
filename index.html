@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脑影像与科研 AI · 论文关系图</title>
+<style>
+:root{color-scheme:light;--ink:#172a33;--sub:#536872;--line:#d9e2e6;--base:#f1f5f6;--white:#fff;--accent:#145f66;--mark:#d9efed;--danger:#934537;font:15px "Geist","Inter","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);min-width:320px}
+h1,h2,h3,p{margin:0}
+.top{padding:25px 28px 17px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:25px;letter-spacing:-.045em}
+.sub{margin-top:6px;color:var(--sub);font-size:13px}
+.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button,.plain{appearance:none;border:1px solid var(--line);border-radius:7px;background:var(--white);padding:7px 10px;font-size:12px;cursor:pointer;min-height:34px;color:var(--ink);text-decoration:none}
+button:hover,.plain:hover{background:var(--base)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--mark);border-color:#96c2be;color:#10494c}
+input:not([type=file]),select,textarea{min-width:0;background:#fff;border:1px solid #c9d6dc;border-radius:7px;padding:8px 9px;font-size:13px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid #117e8b;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,345px);gap:0}
+.workspace{min-width:0;padding:15px 20px 18px}
+.filter{gap:8px;margin-bottom:10px}
+.filter input{min-width:min(205px,100%);flex:1;max-width:300px}
+.graph{position:relative;background:var(--white);overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:calc(100vh - 211px);min-height:370px;scrollbar-color:#b4c4ca transparent}
+.graph svg{display:block;margin-inline:auto}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;color:var(--sub);font-size:11px;padding:11px 1px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:18px;height:0;border-top:2px solid;display:block}
+.legend i.dash{border-top-style:dashed}
+.side{min-width:0;padding:19px 19px 22px;background:#fff;border-left:1px solid var(--line);min-height:calc(100vh - 91px);max-height:calc(100vh - 91px);overflow:auto}
+.side h2{font-size:22px;line-height:1.25;overflow-wrap:anywhere;margin:5px 0 9px}
+.side h3{font-size:13px;color:var(--accent);margin:13px 0 4px}
+.side p,.side a{overflow-wrap:anywhere}
+.side p{font-size:13px;line-height:1.57}
+.side .paper-title{margin:4px 0 9px;color:var(--ink);font-size:15px;line-height:1.45;user-select:text}
+.side .paper-meta{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.side .paper-meta span{background:#edf3f4;border-radius:5px;padding:4px 7px;font-size:12px;color:#344b55}
+.selection-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.selection-list button{max-width:100%;overflow-wrap:anywhere;text-align:left}
+.detail-tools{margin-top:12px}
+.relation-endpoints{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 8px;align-items:center;margin:10px 0}
+.relation-endpoints button{text-align:left;overflow-wrap:anywhere}
+.tag{font-size:11px;color:var(--sub)}
+.details{display:grid;gap:1px;margin:10px 0}
+.neighbors{display:grid;gap:5px;margin:7px 0 15px}
+.neighbors button{text-align:left;line-height:1.4;background:#f8fafb}
+.neighbors small{display:block;color:var(--sub);margin-top:2px}
+.status{font-size:12px;color:var(--sub);min-height:21px;margin-top:3px}
+form{display:grid;gap:8px;margin-top:14px}
+form label{display:grid;gap:4px;font-size:12px;color:var(--sub)}
+form textarea{width:100%;min-height:53px;resize:vertical;line-height:1.35}
+form select,form input{width:100%}
+a{color:var(--accent)}
+.sources{display:grid;gap:6px;padding-top:4px;font-size:12px}
+svg text{user-select:none;font-family:inherit}
+svg .paper{cursor:pointer}
+svg .paper:hover rect,svg .paper:focus-visible rect{stroke:#1c7983;stroke-width:2}
+svg .paper[aria-pressed=true] rect{stroke:#116b70;stroke-width:2.4;fill:#dff1f0}
+svg .paper.neighbor rect{stroke:#9bb5be;stroke-width:1.6}
+svg .edge-press{cursor:pointer}
+svg .edge-press:hover,svg .edge-press:focus-visible{opacity:1}
+svg .edge-press:hover path:first-of-type,svg .edge-press:focus-visible path:first-of-type{stroke-width:3}
+svg .group-title{font-weight:700}
+svg .group-sub{fill:#536872}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.side{border-top:1px solid var(--line);border-left:0;min-height:0;max-height:none}.graph{max-height:63vh;min-height:300px}.top{padding:16px 14px}.workspace{padding:12px}.side{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header class="top">
+  <div><h1>脑影像与科研 AI · 论文关系图</h1><p class="sub" id="totals"></p></div>
+  <div class="tools"><button id="new-paper">添加论文</button><button id="new-edge">添加关系</button><button id="import">导入 JSON</button><button id="export">导出 JSON</button><input id="upload" type="file" accept="application/json,.json" hidden></div>
+</header>
+<main class="layout">
+  <section class="workspace" aria-label="论文关系图">
+    <div class="tools filter">
+      <input id="search" type="search" placeholder="查找论文或问题" aria-label="查找论文或问题">
+      <select id="topic" aria-label="选择主题"><option value="">全部主题</option></select>
+      <select id="kind" aria-label="选择连线类型"><option value="">全部关系</option></select>
+      <button id="focus" aria-pressed="false">只看邻居</button>
+      <button id="multi-select" aria-pressed="false">多选关系</button>
+      <button id="smaller" aria-label="缩小">−</button><button id="larger" aria-label="放大">＋</button><button id="fit">重置缩放</button>
+    </div>
+    <div class="graph" id="graph"></div>
+    <div id="legend" class="legend"></div>
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+  <aside class="side" id="detail" aria-label="编辑与详情"></aside>
+</main>
+<script id="seed" type="application/json">{"papers": [{"id": "123", "title": "BrainLM", "question": "如何用大规模无标签 fMRI 学到可复用的脑活动表征？", "method": "时空掩码自编码，以重建被遮住的 BOLD 时间序列片段作为学习目标。", "result": "微调支持年龄、焦虑、PTSD 等表型预测与信号预测；HCP 提供外部队列证据。", "limit": "输入由固定分区与处理流程定义。Brain-JEPA 指出波形重建可能受噪声影响，并在其线性探测设置中比较。", "tech": "同数据、同架构与同掩码下比较信号重建和潜空间预测，分开测线性探测、全量微调和噪声敏感性。", "scenario": "用留站点评估检验弱标签、年龄段或采样协议改变后的迁移。", "source": "PDF pp. 3–4 §§3.1–3.2；验证见 §§4–5", "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/029ce70401321de3808b3ac39e1ab167-Abstract-Conference.html", "assumptions": "AAL-424 分区时间序列，采样约 1 Hz；用脑区空间坐标表达位置。UKB 用于训练，HCP 作外部评估。", "version": "ICLR 2024", "topic": "A", "short": "BrainLM", "files": ["paper_list/2024_ICLR_BrainLM A foundation model for brain activity recordings.pdf"], "records": ["123"], "full": "BrainLM A foundation model for brain activity recordings", "year": 2024, "links": ["../../../paper_list/2024_ICLR_BrainLM%20A%20foundation%20model%20for%20brain%20activity%20recordings.pdf"], "md": "papers/123-brainlm.md", "row": 0, "col": 0}, {"id": "122", "title": "Brain-JEPA", "question": "如何让自监督目标更适合 fMRI，并让位置编码反映功能组织？", "method": "对被遮区域进行潜表征预测，配合功能梯度位置编码和时空掩码。高时间分辨率数据以步长 3 降采样，向约 2 秒对齐。", "result": "在本论文协议下改善多项线性探测和微调结果，并在 HCP-A、ADNI、MACC 做外部评估。", "limit": "原流程通过预处理对齐 TR；移植到儿童或新图谱时需要核对群体梯度和输入协议。原文把更丰富队列与多模态列为后续工作。", "tech": "用逐扫描 TR 适配替代统一降采样后，需独立测量频率信息、舍入误差和跨 TR 表征一致性。", "scenario": "儿童、多中心病例和未见图谱中的功能梯度是否仍适合直接复用？", "source": "PDF pp. 4–6 §§3–4.1；p. 10 §6", "url": "https://proceedings.nips.cc/paper_files/paper/2024/hash/9c3828adf1500f5de3c56f6550dfe43c-Abstract-Conference.html", "assumptions": "450 ROI（Schaefer-400 + Tian Scale III），默认 160 个时间点；群体梯度用 UKB 预训练子集估计。", "version": "NeurIPS 2024", "topic": "A", "short": "Brain-JEPA", "files": ["paper_list/2024_NIPS_Brain-jepa Brain dynamics foundation model with gradient positioning and spatiotemporal masking.pdf"], "records": ["122"], "full": "Brain-jepa Brain dynamics foundation model with gradient positioning and spatiotemporal masking", "year": 2024, "links": ["../../../paper_list/2024_NIPS_Brain-jepa%20Brain%20dynamics%20foundation%20model%20with%20gradient%20positioning%20and%20spatiotemporal%20masking.pdf"], "md": "papers/122-brain-jepa.md", "row": 0, "col": 1}, {"id": "121", "title": "Brain Harmony", "question": "如何兼容同队列或跨队列的不同 fMRI TR，并让 T1 形态与功能动态互补？", "method": "TAPE 按 TR 调整 patch 样本数，通过 PI-resize 调整嵌入权重；共享 brain hub token 融合两模态。功能分支沿用 Brain-JEPA 的时空掩码。", "result": "在 ABIDE-I/II、ADHD-200 的异质 TR 设置运行；HCP-A 补做合成降采样。ADHD-200 相比功能分支，融合准确率 70.09% 对 67.69%，F1 66.72% 对 68.75%。", "limit": "附录 C.11 将 T1 头动伪影列为可能解释。表 1 的 Brain-JEPA/BrainLM 留空；结果基于随机划分，跨站点或未见 TR 的提升须单独验证。", "tech": "怎样按逐模态质量调整融合，并测近似等时长分块对短序列和频谱的影响？", "scenario": "在 T1 缺失、低质量或站点/设备全部留出时，融合能否稳定超过 fMRI 单分支？", "source": "PDF pp. 3–8 §§2–4.3、表 1–2；p. 25 附录 C.1；p. 28 附录 C.11", "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b0832cc57899cfd2d3fedeb3f330ba80-Paper-Conference.pdf", "assumptions": "逐扫描 TR 已知；功能分支使用 Schaefer-400 ROI。论文的融合预训练和三项神经发育评估采用配对 T1–fMRI 数据。", "version": "NeurIPS 2025", "topic": "A", "short": "Brain Harmony", "files": ["paper_list/2025_NIPS_Brain harmony a multimodal foundation model unifying morphology and function into 1D tokens.pdf"], "records": ["121"], "full": "Brain harmony a multimodal foundation model unifying morphology and function into 1D tokens", "year": 2025, "links": ["../../../paper_list/2025_NIPS_Brain%20harmony%20a%20multimodal%20foundation%20model%20unifying%20morphology%20and%20function%20into%201D%20tokens.pdf"], "md": "papers/121-brain-harmony.md", "row": 1, "col": 0}, {"id": "309", "title": "BrainWorld", "question": "如何用个体 sMRI 与近期功能连接，条件化预测未来的全脑 4D fMRI？", "method": "用 3D VAE 编码每帧空间结构，DiT 用 sMRI 和近期 FC 条件化去噪，逐窗自回归生成。", "result": "报告最长 400 帧的条件预测，并测试生成样本增强和下游表征。§2.3 明确对照 Brain Harmony 的融合表征目标。", "limit": "作者指出长序列有累积误差与时延。生成样本的增强收益与真实复测一致性、个体反事实有效性是不同证据。", "tech": "量化滚动误差、生成不确定性以及 sMRI / FC 条件错配对时空统计的影响。", "scenario": "用重复扫描与外部患者站点评估生成增强，并检查其是否引入诊断捷径。", "source": "PDF p. 3 §2.3；p. 6 §4.1；pp. 8–9 表 1–2、限制", "url": "https://arxiv.org/abs/2606.17742v2", "assumptions": "训练时序插值到 0.72 s；结构像及历史窗可作为生成条件，窗口滚动时以前次片段作为上下文。", "version": "2026 · 本地 NeurIPS 版", "topic": "A", "short": "BrainWorld", "files": ["paper_list/2026_NIPS_BrainWorld Modeling Whole-Brain Functional Dynamics through Predictive 4D fMRI Generation.pdf"], "records": ["309"], "full": "BrainWorld Modeling Whole-Brain Functional Dynamics through Predictive 4D fMRI Generation", "year": 2026, "links": ["../../../paper_list/2026_NIPS_BrainWorld%20Modeling%20Whole-Brain%20Functional%20Dynamics%20through%20Predictive%204D%20fMRI%20Generation.pdf"], "md": "papers/309-brainworld.md", "row": 1, "col": 1}, {"id": "112", "title": "BrainMoE · fMRI", "question": "利用任务态脑活动提高 fMRI 迁移", "method": "多认知状态的专家嵌入经交叉注意力认知适配器混合，用任务态与静息态数据。", "result": "评估年龄性别、行为、疾病和 fMRI–EEG 相关任务。", "limit": "跨任务和跨状态评估依据论文所选状态和分布；任务覆盖与数据规模可共同影响结果。", "tech": "控制训练规模，分离任务态覆盖、专家数量和适配器贡献。", "scenario": "从已见任务迁到儿童静息或未见范式时收益是否保留？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "A", "short": "BrainMoE · fMRI", "files": ["paper_list/2025_NIPS_BrainMoE Cognition Joint Embedding via Mixture-of-Expert Towards Robust Brain Foundation Model.pdf"], "records": ["112"], "full": "BrainMoE Cognition Joint Embedding via Mixture-of-Expert Towards Robust Brain Foundation Model", "version": "2025 NIPS", "assumptions": "", "year": 2025, "url": "", "links": ["../../../paper_list/2025_NIPS_BrainMoE%20Cognition%20Joint%20Embedding%20via%20Mixture-of-Expert%20Towards%20Robust%20Brain%20Foundation%20Model.pdf"], "md": "papers/112-brainmoe-fmri.md", "row": 2, "col": 0}, {"id": "117", "title": "Brain-DiT", "question": "如何利用静息、任务、自然刺激、疾病和睡眠状态做统一预训练？", "method": "DiT 扩散去噪学习多尺度表征；元数据与去噪时间步条件通过 AdaLN-Zero 注入。", "result": "论文比较元数据条件与不同预训练状态组合；NKI、ADHD-200 和 PPMI 留作 OOD 评估。", "limit": "条件化消融与队列外评估提供任务层证据。元数据条件是否减少特定站点、头动或标签捷径，需要相应的控制实验。", "tech": "采用仅无关元数据、置乱元数据和诊断字段屏蔽做对照，核查收益来源。", "scenario": "站点、诊断和采集协议强相关时，仍能在未知站点及未知 TR 上稳健预测吗？", "source": "PDF pp. 4–5 方法；pp. 7–9 预训练、OOD 评估与消融", "url": "https://arxiv.org/abs/2604.12683v2", "assumptions": "将 BOLD 插值到 0.72 s 后提取 ROI；可选年龄、性别与诊断等元数据，并定义缺失状态的处理策略。", "version": "MICCAI 2026", "topic": "A", "short": "Brain-DiT", "files": ["paper_list/2026_MICCAI_Brain-dit A universal multi-state fmri foundation model with metadata-conditioned pretraining.pdf"], "records": ["117"], "full": "Brain-dit A universal multi-state fmri foundation model with metadata-conditioned pretraining", "year": 2026, "links": ["../../../paper_list/2026_MICCAI_Brain-dit%20A%20universal%20multi-state%20fmri%20foundation%20model%20with%20metadata-conditioned%20pretraining.pdf"], "md": "papers/117-brain-dit.md", "row": 2, "col": 1}, {"id": "303", "title": "Multi-Scale Masking + VICReg", "question": "扩展 Brain-JEPA 的时间范围及嵌入约束", "method": "Brain-JEPA 上加多尺度时间掩码与 VICReg；LeJEPA 是理论动机。", "result": "单一 UCLA CNP 队列做冻结性别探测，结果属于初步实验。", "limit": "单一队列和性别探测属于初步证据，联合提升尚需更广任务和独立队列复核。", "tech": "分别控住掩码比例与协方差正则，报告重复划分不确定性。", "scenario": "跨 TR、跨站点及有病例任务上能否复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "A", "short": "Multi-Scale Masking + VICReg", "files": ["paper_list/2025_Zenodo_Multi-Scale Temporal Masking and Distribution Regularization.pdf"], "records": ["303"], "full": "Multi-Scale Temporal Masking and Distribution Regularization", "version": "2025 Zenodo", "assumptions": "", "year": 2025, "url": "", "links": ["../../../paper_list/2025_Zenodo_Multi-Scale%20Temporal%20Masking%20and%20Distribution%20Regularization.pdf"], "md": "papers/303-multi-scale-masking-vicreg.md", "row": 3, "col": 0}, {"id": "120", "title": "NeuroSTORM", "question": "对 4D fMRI 统一预训练与快速适配", "method": "Shifted-Window Mamba 在 4D 体积建模，配轻量下游适配。", "result": "评估多项人口学、表型、临床疾病、重识别和状态任务，含院内数据。", "limit": "模型直接读标准化 4D 影像。体素架构效益与跨中心预处理效应需要控条件区分。", "tech": "比较体积表征与 ROI 在控预算和相同划分下的贡献。", "scenario": "常规临床分布、未见年龄和协议下的增益能否复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "B", "short": "NeuroSTORM", "files": ["paper_list/2026_BME_Towards a general-purpose foundation model for fMRI analysis.pdf"], "records": ["120"], "full": "Towards a general-purpose foundation model for fMRI analysis", "version": "2026 BME", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2506.11167v2", "links": ["../../../paper_list/2026_BME_Towards%20a%20general-purpose%20foundation%20model%20for%20fMRI%20analysis.pdf"], "md": "papers/120-neurostorm.md", "row": 0, "col": 0}, {"id": "118", "title": "Omni-fMRI", "question": "怎样保留 ROI 平均化丢掉的体素信息，同时控制 4D 输入成本？", "method": "按空间信息动态细化体素 patch，使重要位置使用更密的 token，控制其余区域的序列长度。", "result": "在 9 个数据集、49,497 个 session 上预训练，并在 11 个数据集上覆盖静息和任务基准。", "limit": "token 成本随分割阈值改变；论文消融中一档细分设置遇到显存不足。配准和固定 TR 仍为管线前提。", "tech": "在等 token 预算下量化对小区域或弱信号的空间信息保留，以及不同阈值的迁移稳定性。", "scenario": "留站点时，动态细分会优先读到神经信号，还是扫描协议、配准和运动产生的局部差异？", "source": "PDF pp. 2–5 动态分块与数据；pp. 7–8 阈值消融", "url": "https://arxiv.org/abs/2601.23090", "assumptions": "可直接处理体素表示；需要空间标准化到 2 mm 和固定体积尺寸，不同 TR 用三次 B 样条统一到 0.72 s。", "version": "ICML 2026", "topic": "B", "short": "Omni-fMRI", "files": ["paper_list/2026_ICML_Omni-fMRI A Universal Atlas-Free fMRI Foundation Model.pdf"], "records": ["118", "306"], "full": "Omni-fMRI A Universal Atlas-Free fMRI Foundation Model", "year": 2026, "links": ["../../../paper_list/2026_ICML_Omni-fMRI%20A%20Universal%20Atlas-Free%20fMRI%20Foundation%20Model.pdf"], "md": "papers/118-omni-fmri.md", "row": 0, "col": 1}, {"id": "119", "title": "SLIM-Brain", "question": "怎样在小样本及有限显存下做无图谱的体素时序预训练？", "method": "依据互掩重建给窗口排序、选 Top-k，再用 4D Hiera-JEPA 学习，并删除高比例被掩 patch。", "result": "在七个公开基准评估；论文报告相对其对照使用约 30% 的 GPU 显存。", "limit": "作者指出全分辨率 4D 仍有 I/O 压力，代表性打分可能忽略稀有但与任务相关的事件窗口。", "tech": "在固定 I/O 和显存预算下，比较代表性、随机与事件感知选窗，并统计短暂事件的保留率。", "scenario": "若儿童数据有大量连段头动或短暂病理相关活动，选窗是否会偏向或跳过这些段？", "source": "PDF pp. 1–4 两阶段方法；p. 9 局限；p. 13 附录预处理", "url": "https://arxiv.org/abs/2512.21881v3", "assumptions": "全序列由轻量分支读出；体素主干只处理入选窗口。预处理将时间采样统一到 0.72 s。", "version": "预印本 · 以 2026 v3 为准", "topic": "B", "short": "SLIM-Brain", "files": ["paper_list/2025_arxiv_SLIM-Brain A Data- and Training-Efficient Foundation Model for fMRI Data Analysis.pdf"], "records": ["119"], "full": "SLIM-Brain A Data- and Training-Efficient Foundation Model for fMRI Data Analysis", "year": 2025, "links": ["../../../paper_list/2025_arxiv_SLIM-Brain%20A%20Data-%20and%20Training-Efficient%20Foundation%20Model%20for%20fMRI%20Data%20Analysis.pdf"], "md": "papers/119-slim-brain.md", "row": 1, "col": 0}, {"id": "101", "title": "CortexMAE / BRAINMARKS", "question": "皮层平面图与 fMRI 缩放", "method": "皮层投影成 2D patch，以 MAE 训练 ViT，比较三种空间表示。", "result": "报告缩放趋势和 Brainmarks 受控比较，受试者特征预测未出现统一领先者。", "limit": "当前受试者特征预测仍无明确统一领先结果；皮层以外信号的利用受到输入投影范围约束。", "tech": "检测平面切缝、皮层外损失及等算力表示差异。", "scenario": "疾病主要涉及皮层下时，能否维持泛化？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "B", "short": "CortexMAE / Brainmarks", "files": ["paper_list/2026_ICML_Scaling Vision Transformers for Functional MRI with Flat Maps.pdf"], "records": ["101"], "full": "Scaling Vision Transformers for Functional MRI with Flat Maps", "version": "2026 ICML", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2510.13768v3", "links": ["../../../paper_list/2026_ICML_Scaling%20Vision%20Transformers%20for%20Functional%20MRI%20with%20Flat%20Maps.pdf"], "md": "papers/101-cortexmae-brainmarks.md", "row": 1, "col": 1}, {"id": "106", "title": "FlatClip", "question": "复用冻结视觉模型", "method": "将皮层活动变为解剖对应平面图，冻结 SigLIP2，只训练读出层。", "result": "静息四基准与 NSD，部分优于 ROI 基线，整体弱于最强体素模型；扰动空间排布使结果下滑。", "limit": "相对强体素基线的差距可见于静息基准；所测 NSD 依赖任务相关皮层区域选择。", "tech": "在等输入区域、等读出下比较冻结视觉与 fMRI 预训练。", "scenario": "非视觉任务、皮层下主导疾病及新站点能否获益？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "B", "short": "FlatClip", "files": ["paper_list/2026_NIPS_FlatClip Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps.pdf"], "records": ["106"], "full": "FlatClip Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps", "version": "2026 NIPS", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2609.31204v2", "links": ["../../../paper_list/2026_NIPS_FlatClip%20Reusing%20Image%20Foundation%20Models%20for%20fMRI%20Representation%20Learning%20via%20Cortical%20Flatmaps.pdf"], "md": "papers/106-flatclip.md", "row": 2, "col": 0}, {"id": "113", "title": "ReadyNeuro / CortexMAE", "question": "减少 fMRI 大规模预处理成本", "method": "用保留受试者脑形状的原生空间预处理和体积 patch 训练 CortexMAE 变体。", "result": "同数据规模下与模板空间大致相当；固定预算下更多数据带来有限收益。", "limit": "结果针对特定体积训练配置和 Brainmarks；原生空间的域偏差仍需留站点评估。", "tech": "分离配准、数据量和域差异，测跨协议与定位代价。", "scenario": "未见多中心、形态异常或小样本病种能否同样受益？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "B", "short": "ReadyNeuro / CortexMAE", "files": ["paper_list/2026_NIPSW_Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies.pdf"], "records": ["113"], "full": "Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies", "version": "2026 NIPSW", "assumptions": "", "year": 2026, "url": "", "links": ["../../../paper_list/2026_NIPSW_Scaling%20fMRI%20Foundation%20Models%20with%20Native-Space%20Data%20from%20Heterogeneous%20Public%20Studies.pdf"], "md": "papers/113-readyneuro-cortexmae.md", "row": 2, "col": 1}, {"id": "102", "title": "NeuroVFM", "question": "院内常规 MRI/CT 学习", "method": "在卫生系统的常规临床数据上以体积预测自监督训练。", "result": "报告临床影像任务上的外部及内部评估。", "limit": "数据来自卫生系统的临床 MRI/CT。外部评估的结论取决于所测医院和任务；fMRI 的 TR 议题需要单独实证。", "tech": "拆分语料临床来源、标注噪声与体积架构的贡献。", "scenario": "跨医院成像协议和疾病构成改变后还能迁移多远？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "B", "short": "NeuroVFM", "files": ["paper_list/2026_NatureMedicine_Health system learning enables generalist neuroimaging models.pdf"], "records": ["102"], "full": "Health system learning enables generalist neuroimaging models", "version": "2026 NatureMedicine", "assumptions": "", "year": 2026, "url": "https://doi.org/10.1038/s41591-026-04497-1", "links": ["../../../paper_list/2026_NatureMedicine_Health%20system%20learning%20enables%20generalist%20neuroimaging%20models.pdf"], "md": "papers/102-neurovfm.md", "row": 3, "col": 0}, {"id": "125", "title": "BrainMass", "question": "静态脑连接组可迁移预训练", "method": "随机删时间点生成 pseudo-FC，使用 Mask-ROI 与潜表征对齐。", "result": "多队列预训练，评估脑疾病任务与少样本/零样本设置。", "limit": "静态 FC 汇总时间点，无法从该输入直接恢复帧级时序。", "tech": "静态相关聚合掉时序，需测增强是否抹掉弱病理相关信号。", "scenario": "站点留出且年龄和头动匹配时增益是否稳定？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "C", "short": "BrainMass", "files": ["paper_list/2024_TMI_Brainmass Advancing brain network analysis for diagnosis with large-scale self-supervised learning.pdf"], "records": ["125"], "full": "Brainmass Advancing brain network analysis for diagnosis with large-scale self-supervised learning", "version": "2024 TMI", "assumptions": "", "year": 2024, "url": "https://arxiv.org/abs/2403.01433v1", "links": ["../../../paper_list/2024_TMI_Brainmass%20Advancing%20brain%20network%20analysis%20for%20diagnosis%20with%20large-scale%20self-supervised%20learning.pdf"], "md": "papers/125-brainmass.md", "row": 0, "col": 0}, {"id": "115", "title": "BrainGFM", "question": "怎样在多图谱、多疾病数据之间复用脑图预训练与下游适配？", "method": "图对比学习加掩码图自编码，结合图提示、语言提示和元学习进行迁移。", "result": "论文构建覆盖 27 个数据集的预训练资源，报告跨图谱设置以及多种疾病任务。", "limit": "静态相关建图压缩了帧级时间结构；对特定未见图谱与独立队列，需查看专门外部证据。", "tech": "区分性能来自图谱标签、连接模式还是对同一受试者的多视图；检验连续边权与动态连接的增益。", "scenario": "同步改变图谱、站点与人群时，保持受试者独立的测试能否复现增益？", "source": "PDF pp. 4–8 图构建、提示与实验；p. 10 §B", "url": "https://arxiv.org/abs/2506.02044v3", "assumptions": "从各图谱的 ROI 时序计算并二值化 Pearson 相关以建图；图谱和任务作为提示信息来源。", "version": "ICLR 2026", "topic": "C", "short": "BrainGFM", "files": ["paper_list/2026_ICLR_A Brain Graph Foundation Model Pre-Training and Prompt-Tuning across Broad Atlases and Disorders.pdf"], "records": ["115"], "full": "A Brain Graph Foundation Model Pre-Training and Prompt-Tuning across Broad Atlases and Disorders", "year": 2026, "links": ["../../../paper_list/2026_ICLR_A%20Brain%20Graph%20Foundation%20Model%20Pre-Training%20and%20Prompt-Tuning%20across%20Broad%20Atlases%20and%20Disorders.pdf"], "md": "papers/115-braingfm.md", "row": 0, "col": 1}, {"id": "103", "title": "MV-BrainFM", "question": "同人多图谱一致性", "method": "用解剖距离引导图 Transformer，把同受试者不同 atlas 的 FC 表征对齐。", "result": "报告跨图谱脑网络分析与临床识别实验。", "limit": "模型处理各 atlas 导出的 FC，所测跨图谱迁移结果依赖采用的适配协议。", "tech": "测新图谱投影训练成本及视图对齐是否平滑掉特异信号。", "scenario": "未见图谱与未见临床站点同时出现时能否维持收益？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "C", "short": "MV-BrainFM", "files": ["paper_list/2026_TPAMI_Toward a Multi-View Brain Network Foundation Model  Cross-View Consistency Learning Across Arbitrary Atlases.pdf"], "records": ["103"], "full": "Toward a Multi-View Brain Network Foundation Model  Cross-View Consistency Learning Across Arbitrary Atlases", "version": "2026 TPAMI", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2603.20348v1", "links": ["../../../paper_list/2026_TPAMI_Toward%20a%20Multi-View%20Brain%20Network%20Foundation%20Model%20%20Cross-View%20Consistency%20Learning%20Across%20Arbitrary%20Atlases.pdf"], "md": "papers/103-mv-brainfm.md", "row": 1, "col": 0}, {"id": "305", "title": "AREION", "question": "如何利用不同脑区数和边维度的连接组，迁移到预训练中未见的图谱？", "method": "Brain Region Contextualizing 给不同图谱的脑区建立共享上下文；分层 Transformer 处理变长连接 profile。", "result": "在外部 PNC 上使用预训练未见的 Glasser360 与 Brainnetome，与 BrainGFM 等比较。", "limit": "静态 FC 输入聚合了原始时序，证据落在跨图谱连接组迁移；它与保留体素细节的 atlas-free 路线处理不同问题。", "tech": "测试站点、配准和低质量扫描如何影响脑区上下文及跨图谱一致性。", "scenario": "未见图谱和未见临床站点同时出现时，疾病分类和脑区解释能否稳定迁移？", "source": "本地 PDF pp. 5–6 §3；p. 9 §4.2.2、表 2（页码按 PDF 序号） · 本地为 ICLR 2027 审稿稿，在线链接指向 bioRxiv 预印本。", "url": "https://www.biorxiv.org/content/10.64898/2026.09.26.754551v1", "assumptions": "仍由图谱定义脑区；以全段 ROI 时序计算 Pearson 静态功能连接，并提供空间、功能和形态上下文。", "version": "2026 · 预印本 · 本地为 ICLR 2027 审稿稿", "topic": "C", "short": "AREION", "files": ["paper_list/2026_bioRxiv_AREION A Foundation Model for Atlas-Agnostic Representation Learning of Brain Connectome.pdf"], "records": ["305"], "full": "AREION A Foundation Model for Atlas-Agnostic Representation Learning of Brain Connectome", "year": 2026, "links": ["../../../paper_list/2026_bioRxiv_AREION%20A%20Foundation%20Model%20for%20Atlas-Agnostic%20Representation%20Learning%20of%20Brain%20Connectome.pdf"], "md": "papers/305-areion.md", "row": 1, "col": 1}, {"id": "111", "title": "ConceptNeuro", "question": "用神经生物学概念解释精神疾病预测", "method": "LLM 生成与过滤连接组概念，将概念实现为子图，再走概念分类器。", "result": "论文给出概念层解释用于预测。", "limit": "概念子图的可读性与其临床稳定性需要分别验证。", "tech": "置乱概念名和子图，量化概念对标签预测的真实贡献。", "scenario": "跨年龄和站点时概念、方向和诊断校准是否稳定？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "C", "short": "ConceptNeuro", "files": ["paper_list/2025_arxiv_Interpretable Neuropsychiatric Diagnosis via Concept-Guided Graph Neural Networks.pdf"], "records": ["111"], "full": "Interpretable Neuropsychiatric Diagnosis via Concept-Guided Graph Neural Networks", "version": "2025 arxiv", "assumptions": "", "year": 2025, "url": "https://arxiv.org/abs/2510.03351v1", "links": ["../../../paper_list/2025_arxiv_Interpretable%20Neuropsychiatric%20Diagnosis%20via%20Concept-Guided%20Graph%20Neural%20Networks.pdf"], "md": "papers/111-conceptneuro.md", "row": 2, "col": 0}, {"id": "130", "title": "BLEG", "question": "用 LLM 知识增强脑图 GNN", "method": "生成增强文字，经语言表示辅助脑图学习，下游使用图网络。", "result": "报告包括性别和抑郁等分类设置及增强消融。", "limit": "预测收益无法单独判断模型在用拓扑还是名称语义；需要反事实输入对照。", "tech": "对照无解剖词、假文本与拓扑破坏。", "scenario": "站点、队列和图谱一起改变时增强是否稳定？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "C", "short": "BLEG", "files": ["paper_list/2026_CVPR-Findings_BLEG LLM Functions as Powerful fMRI Graph-Enhancer for Brain Network Analysis.pdf"], "records": ["130"], "full": "BLEG LLM Functions as Powerful fMRI Graph-Enhancer for Brain Network Analysis", "version": "2026 CVPR-Findings", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2604.07361v2", "links": ["../../../paper_list/2026_CVPR-Findings_BLEG%20LLM%20Functions%20as%20Powerful%20fMRI%20Graph-Enhancer%20for%20Brain%20Network%20Analysis.pdf"], "md": "papers/130-bleg.md", "row": 2, "col": 1}, {"id": "140", "title": "Surface Cues Over Structure", "question": "验证脑图 LLM 是否真用拓扑", "method": "在 ADHD 图分类中独立改变 ROI 命名及结构线索，对照六种 LLM。", "result": "实验提示所测模型较容易依赖表面线索，能使用真实连边的证据有限。", "limit": "主实验限于所测通用 LLM、图转文本和 ADHD 数据；不能推到所有有图编码器的方法。", "tech": "把同样的消融移植到显式图编码器与图增强模型。", "scenario": "能否跨疾病、跨图谱区分解剖先验和患者特异结构？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "C", "short": "Surface Cues", "files": ["paper_list/2026_arxiv_Surface Cues Over Structure Probing LLM Behavior on Brain Connectivity Graphs.pdf"], "records": ["140"], "full": "Surface Cues Over Structure Probing LLM Behavior on Brain Connectivity Graphs", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2611.26913v1", "links": ["../../../paper_list/2026_arxiv_Surface%20Cues%20Over%20Structure%20Probing%20LLM%20Behavior%20on%20Brain%20Connectivity%20Graphs.pdf"], "md": "papers/140-surface-cues-over-structure.md", "row": 3, "col": 0}, {"id": "302", "title": "NeuroLM", "question": "将 EEG 和文本接入同一任务模型", "method": "时频 VQ 对齐、跨通道自回归、指令微调。", "result": "在多种 EEG 任务及选择题选项打乱设置中评估。", "limit": "选项与提示设计、通道和下游数据分布都会影响能力估计。", "tech": "量化任务提示里的显式线索，并比较通道/波形遮挡。", "scenario": "新设备和无共享任务标签时语言接口是否通用？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "D", "short": "NeuroLM", "files": ["paper_list/2025_ICLR_NeuroLM A universal multi-task foundation model for bridging the gap between language and EEG signals.pdf"], "records": ["302"], "full": "NeuroLM A universal multi-task foundation model for bridging the gap between language and EEG signals", "version": "2025 ICLR", "assumptions": "", "year": 2025, "url": "", "links": ["../../../paper_list/2025_ICLR_NeuroLM%20A%20universal%20multi-task%20foundation%20model%20for%20bridging%20the%20gap%20between%20language%20and%20EEG%20signals.pdf"], "md": "papers/302-neurolm.md", "row": 0, "col": 0}, {"id": "114", "title": "BrainMoE · EEG", "question": "按 EEG 通道做动态专家分配", "method": "ChannelFormer 编码通道，路由器为通道选择与加权专家。", "result": "在多个下游 EEG 任务与基准上测试通道分工。", "limit": "专家路由的收益依赖通道表征和任务设置；跨电极布局和临床设备需进一步核查。", "tech": "控参比较路由、随机专家、通道重排和缺失电极。", "scenario": "更换电极布局、设备或临床人群时还能泛化吗？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "D", "short": "BrainMoE · EEG", "files": ["paper_list/2026_arxiv_BrainMoE  Towards Universal EEG Foundation Models with Channel-wise Mixture-of-Experts.pdf"], "records": ["114"], "full": "BrainMoE  Towards Universal EEG Foundation Models with Channel-wise Mixture-of-Experts", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "", "links": ["../../../paper_list/2026_arxiv_BrainMoE%20%20Towards%20Universal%20EEG%20Foundation%20Models%20with%20Channel-wise%20Mixture-of-Experts.pdf"], "md": "papers/114-brainmoe-eeg.md", "row": 0, "col": 1}, {"id": "104", "title": "NeuroRVQ", "question": "高保真离散生理信号", "method": "分尺度时域卷积、分层残差向量量化及频谱相位损失，覆盖 EEG/ECG/EMG。", "result": "比较重构并以各模态的掩码 token 模型检验下游。", "limit": "重建保真与下游临床效用是两层证据；分模态模型的结果需要配对融合实验才能外推。", "tech": "比较相同码率时，时域/相位保真是否改善特定表型。", "scenario": "跨设备或合用 fMRI 时，量化策略能否迁移？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "D", "short": "NeuroRVQ", "files": ["paper_list/2026_NIPS_NeuroRVQ Multi-Scale Biosignal Tokenization for Generative Foundation Models.pdf"], "records": ["104"], "full": "NeuroRVQ Multi-Scale Biosignal Tokenization for Generative Foundation Models", "version": "2026 NIPS", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2510.13068v5", "links": ["../../../paper_list/2026_NIPS_NeuroRVQ%20Multi-Scale%20Biosignal%20Tokenization%20for%20Generative%20Foundation%20Models.pdf"], "md": "papers/104-neurorvq.md", "row": 1, "col": 0}, {"id": "304", "title": "Laya", "question": "把 LeJEPA 的潜预测目标用于 EEG，能否改善临床任务的冻结表征？", "method": "将 LeJEPA 的潜预测与 SIGReg 用于掩码 EEG 学习，并增加 query specialization 损失。", "result": "对照匹配的 MAE 变体，报告临床分类线性探测收益，并测试合成噪声和通道 dropout。", "limit": "较大版本在临床任务上未稳定领先小版本；作者指出测试偏分类，BCI 表现及规模趋势仍有局限。", "tech": "联合控制训练数据、SIGReg 系数和通道缺失比例，比较弱事件信号的稳定性。", "scenario": "EEG 抗噪表征能否帮助独立临床队列中的配对 fMRI，或在推理缺 EEG 时仍保留迁移收益？", "source": "PDF pp. 3–5 §§3.1–3.2；pp. 7–9 鲁棒性与局限", "url": "https://arxiv.org/abs/2603.16281v2", "assumptions": "面向 EEG，论文统一重采样到 250 Hz；主要使用冻结编码器的线性探测协议。", "version": "预印本 · 2026", "topic": "D", "short": "Laya", "files": ["paper_list/2026_arxiv_Laya A LeJEPA Approach to EEG via Latent Prediction over Reconstruction.pdf"], "records": ["304"], "full": "Laya A LeJEPA Approach to EEG via Latent Prediction over Reconstruction", "year": 2026, "links": ["../../../paper_list/2026_arxiv_Laya%20A%20LeJEPA%20Approach%20to%20EEG%20via%20Latent%20Prediction%20over%20Reconstruction.pdf"], "md": "papers/304-laya.md", "row": 1, "col": 1}, {"id": "105", "title": "Brain-OF", "question": "如何统一 fMRI、EEG 与 MEG 的表征，同时保留不同模态的时频信息？", "method": "ARNESS 以交叉注意力压缩到固定数量的共享潜 token；DINT 与稀疏 MoE 建模，时频双域掩码重建。", "result": "可用单模态输入；配对融合实验在 CamCAN（fMRI+MEG）和 LEMON（fMRI+EEG）上做年龄相关任务。", "limit": "附录 R 指出 fMRI 样本少于 EEG/MEG、串行融合机制简单。ARNESS 的异构表示能力与 TAPE 的逐扫描等时长 patch 语义不同。", "tech": "比较模态顺序、质量门控和噪声注入时的负迁移，并分别测试有模态与缺模态的任务收益。", "scenario": "在儿童或精神疾病外部队列，低质量/缺失配对 EEG 时，联合预训练和推理时融合各自贡献多少？", "source": "PDF p. 4 §3；p. 9 §4.5、表 4；p. 19 A.1；p. 34 附录 R", "url": "https://arxiv.org/abs/2602.23410v4", "assumptions": "先做各模态预处理：EEG/MEG 重采样至 200 Hz；fMRI 提取 Brainnetome-246 ROI。配对融合和单模态分别评估。", "version": "NeurIPS 2026", "topic": "D", "short": "Brain-OF", "files": ["paper_list/2026_NIPS_Brain-OF An Omnifunctional Foundation Model for fMRI, EEG and MEG.pdf"], "records": ["105", "308"], "full": "Brain-OF An Omnifunctional Foundation Model for fMRI, EEG and MEG", "year": 2026, "links": ["../../../paper_list/2026_NIPS_Brain-OF%20An%20Omnifunctional%20Foundation%20Model%20for%20fMRI%2C%20EEG%20and%20MEG.pdf"], "md": "papers/105-brain-of.md", "row": 2, "col": 0}, {"id": "307", "title": "Universal Brain Model", "question": "能否用共享模型和基准覆盖五种脑信号记录设备？", "method": "设备专用 token 化，共享 Transformer 编码器，掩码预测脑信号并在适用数据上预测刺激特征。", "result": "NeuralBench 包含 74 项任务；报告随模型规模与预训练算力增加的性能趋势，以多种专用模型作对照。", "limit": "作者指出受试者级临床诊断覆盖仍少、部分测试集小；解剖 MRI 和临床量表被列为扩展方向。", "tech": "用等算力、等采样协议对照拆出共用骨干、联合数据量和刺激监督对 fMRI 的作用。", "scenario": "在小样本临床队列、缺配对 EEG 及低质量 fMRI 中，五模态联合训练能带来多少可复现收益？", "source": "PDF pp. 3–4 架构和预处理；p. 12 局限；§A.1.8 fMRI 对照", "url": "https://github.com/facebookresearch/universal-brain", "assumptions": "EEG、MEG、iEEG、fMRI、fNIRS 分模态适配；预训练 EEG/MEG 为 200 Hz，fMRI 为 1 Hz；有外部刺激时可加刺激预测。", "version": "Meta FAIR · 2026", "topic": "D", "short": "Universal Brain Model", "files": ["paper_list/2026_Meta_Universal Brain Model  A unified architecture to scale with human brain activity.pdf"], "records": ["307"], "full": "Universal Brain Model  A unified architecture to scale with human brain activity", "year": 2026, "links": ["../../../paper_list/2026_Meta_Universal%20Brain%20Model%20%20A%20unified%20architecture%20to%20scale%20with%20human%20brain%20activity.pdf"], "md": "papers/307-universal-brain-model.md", "row": 2, "col": 1}, {"id": "124", "title": "BrainChat", "question": "由 fMRI 解码所见内容并做问答", "method": "掩码脑建模后，与图像和文本嵌入对齐，通过文本解码器生成描述。", "result": "主要评估视觉刺激相关 caption 与可选问答。", "limit": "刺激内容生成可能吸收图像或文本先验；直接临床推理需要独立证据。", "tech": "对照图像先验和脑信号打乱，测回答究竟来自哪里。", "scenario": "新刺激、未见受试者以及自然连续场景能否泛化？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "E", "short": "BrainChat", "files": ["paper_list/2025_ICASSP_BrainChat Interactive Semantic Information Decoding from fMRI Using Large-Scale Vision-Language Pretrained Models.pdf"], "records": ["124"], "full": "BrainChat Interactive Semantic Information Decoding from fMRI Using Large-Scale Vision-Language Pretrained Models", "version": "2025 ICASSP", "assumptions": "", "year": 2025, "url": "", "links": ["../../../paper_list/2025_ICASSP_BrainChat%20Interactive%20Semantic%20Information%20Decoding%20from%20fMRI%20Using%20Large-Scale%20Vision-Language%20Pretrained%20Models.pdf"], "md": "papers/124-brainchat.md", "row": 0, "col": 0}, {"id": "129", "title": "fMRI-LM", "question": "离散 fMRI token 与语言联合建模", "method": "神经 token 化、LLM 联合预训练和多任务指令微调；使用影像特征构造文字。", "result": "评估多种神经和临床下游，并对照 BrainLM、Brain-JEPA、BrainMass 等。", "limit": "大量文本由影像特征构造，模板信号与自由描述的临床能力需要分开评估。", "tech": "区分信号驱动的语义与文本生成模板带来的高分。", "scenario": "真人自由描述、未见站点或疾病中的语义能否可靠？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "E", "short": "fMRI-LM", "files": ["paper_list/2026_CVPR_fMRI-LM Towards a Universal Foundation Model for Language-Aligned fMRI Understanding.pdf"], "records": ["129"], "full": "fMRI-LM Towards a Universal Foundation Model for Language-Aligned fMRI Understanding", "version": "2026 CVPR", "assumptions": "", "year": 2026, "url": "", "links": ["../../../paper_list/2026_CVPR_fMRI-LM%20Towards%20a%20Universal%20Foundation%20Model%20for%20Language-Aligned%20fMRI%20Understanding.pdf"], "md": "papers/129-fmri-lm.md", "row": 0, "col": 1}, {"id": "128", "title": "FCN-LLM", "question": "让语言模型处理受试者脑连接组", "method": "多尺度 FC 编码进语言模型语义空间，分阶段对齐及图级多任务指令微调。", "result": "报告跨数据集零样本结果，涉及 19 种人口学、表型及精神病相关属性。", "limit": "跨数据集结果和连边使用证据是不同问题；置乱拓扑是待做对照。", "tech": "用拓扑置乱、ROI 匿名化及只用文本更严格定位信息源。", "scenario": "站点更换、诊断先验与图谱同时变化时能否保持校准？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "E", "short": "FCN-LLM", "files": ["paper_list/2026_arxiv_FCN-LLM Empower LLM for Brain Functional Connectivity Network Understanding via Graph-level Multi-task Instruction Tuning.pdf", "paper_list/2026_arxiv_FCN-LLM  EMPOWER LLM FOR BRAIN FUNCTIONAL CONNECTIVITY NETWORK UNDERSTANDING.pdf"], "records": ["128", "139"], "full": "FCN-LLM Empower LLM for Brain Functional Connectivity Network Understanding via Graph-level Multi-task Instruction Tuning", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2603.01135v1", "links": ["../../../paper_list/2026_arxiv_FCN-LLM%20Empower%20LLM%20for%20Brain%20Functional%20Connectivity%20Network%20Understanding%20via%20Graph-level%20Multi-task%20Instruction%20Tuning.pdf", "../../../paper_list/2026_arxiv_FCN-LLM%20%20EMPOWER%20LLM%20FOR%20BRAIN%20FUNCTIONAL%20CONNECTIVITY%20NETWORK%20UNDERSTANDING.pdf"], "md": "papers/128-fcn-llm.md", "row": 1, "col": 0}, {"id": "137", "title": "BrainAgent · NeuroGraphs", "question": "让 connectome 分类能检索、推理与复核", "method": "将脑图转换为多层结构描述，经检索、外部知识、推理与反思生成预测。", "result": "报告四个公开 rs-fMRI 数据集的基线与消融。", "limit": "反思与检索改善基准结果，并不直接证明解释基于受试者拓扑。", "tech": "置乱 ROI 名、拓扑和检索结果，验证预测与解释依据。", "scenario": "队列或图谱改变后，反思能否减少未经验证的阳性结论？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "E", "short": "BrainAgent · NeuroGraphs", "files": ["paper_list/2026_arxiv_When Language Models Meet NeuroGraphs Exploring Enhanced Agentic LLM Framework Towards Brain Network Analysis.pdf"], "records": ["137"], "full": "When Language Models Meet NeuroGraphs Exploring Enhanced Agentic LLM Framework Towards Brain Network Analysis", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "", "links": ["../../../paper_list/2026_arxiv_When%20Language%20Models%20Meet%20NeuroGraphs%20Exploring%20Enhanced%20Agentic%20LLM%20Framework%20Towards%20Brain%20Network%20Analysis.pdf"], "md": "papers/137-brainagent-neurographs.md", "row": 1, "col": 1}, {"id": "126", "title": "NeuroVLM · 研究图谱", "question": "让脑统计图与文献文本互查", "method": "将文献激活坐标及统计图与文本配对，做对比学习和双向生成。", "result": "展示脑图或文本检索、脑图解释及标签生成。", "limit": "论文训练对象是研究文本及其统计图。群体结果能否迁到个体临床决策需另验。", "tech": "按论文和来源数据分组隔离重复图，检验图文一致性。", "scenario": "生成图谱能否用于独立研究提出假设并通过外部验证？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "E", "short": "NeuroVLM · 研究图谱", "files": ["paper_list/2026_bioRxiv_NeuroVLM A generative vision-language framework for human neuroimaging.pdf"], "records": ["126"], "full": "NeuroVLM A generative vision-language framework for human neuroimaging", "version": "2026 bioRxiv", "assumptions": "", "year": 2026, "url": "https://doi.org/10.64898/2026.02.06.704508;", "links": ["../../../paper_list/2026_bioRxiv_NeuroVLM%20A%20generative%20vision-language%20framework%20for%20human%20neuroimaging.pdf"], "md": "papers/126-neurovlm.md", "row": 2, "col": 0}, {"id": "127", "title": "NeuroVLM · AD", "question": "对齐 AD 结构 MRI 与临床描述", "method": "在 ADNI 的 T1 与结构化临床描述配对上适配 CLIP。", "result": "主要证据在 AD 图文检索设置。", "limit": "对比结果来自结构影像及特定描述的 AD 检索，配对模板可能影响难度。", "tech": "屏蔽诊断词并打乱描述，拆分影像信息与模板捷径。", "scenario": "在外部医院、非模板临床文字和多病种下能否复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "E", "short": "NeuroVLM · AD", "files": ["paper_list/2026_WACVW_NeuroVLM A Contrastive Vision-Language Model for Medical Reasoning in Alzheimer's Disease Diagnosis.pdf"], "records": ["127"], "full": "NeuroVLM A Contrastive Vision-Language Model for Medical Reasoning in Alzheimer's Disease Diagnosis", "version": "2026 WACVW", "assumptions": "", "year": 2026, "url": "", "links": ["../../../paper_list/2026_WACVW_NeuroVLM%20A%20Contrastive%20Vision-Language%20Model%20for%20Medical%20Reasoning%20in%20Alzheimer%27s%20Disease%20Diagnosis.pdf"], "md": "papers/127-neurovlm-ad.md", "row": 2, "col": 1}, {"id": "135", "title": "Trustworthy BAC", "question": "定义脑–Agent 协同的研究议程", "method": "观点论文，讨论从 BCI 到互动协作及隐私、可靠性、人机关系。", "result": "贡献是框架和挑战归纳。", "limit": "本文为观点论文，对其框架的临床有效性需要后续实证。", "tech": "把伦理、信任与人类可干预性转化成可测协议。", "scenario": "辅助技术怎样在临床用户中进行长期评估？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "Trustworthy BAC", "files": ["paper_list/2025_NIPS_Embracing Trustworthy Brain-Agent Collaboration as Paradigm Extension for Intelligent Assistive Technologies.pdf"], "records": ["135"], "full": "Embracing Trustworthy Brain-Agent Collaboration as Paradigm Extension for Intelligent Assistive Technologies", "version": "2025 NIPS", "assumptions": "", "year": 2025, "url": "", "links": ["../../../paper_list/2025_NIPS_Embracing%20Trustworthy%20Brain-Agent%20Collaboration%20as%20Paradigm%20Extension%20for%20Intelligent%20Assistive%20Technologies.pdf"], "md": "papers/135-trustworthy-bac.md", "row": 0, "col": 0}, {"id": "132", "title": "BrainAgent · 信号", "question": "让 Agent 完成脑信号处理与解码", "method": "按层级组织脑信号理解的工具和多 Agent，以任务分解贯穿长期操作。", "result": "原文侧重脑信号任务与系统工作流能力。", "limit": "成果依赖可调用工具与任务覆盖；操作完成率与科学/临床有效性需分别报告。", "tech": "控制工具和预算，比较多 Agent 与单 Agent 的完成率。", "scenario": "跨 BCI 任务、设备及使用者时是否降低操作门槛？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "BrainAgent · 信号", "files": ["paper_list/2026_arxiv_BrainAgent A Large Language Model-Driven Multi-Agent Framework for Autonomous Brain Signal Understanding.pdf"], "records": ["132"], "full": "BrainAgent A Large Language Model-Driven Multi-Agent Framework for Autonomous Brain Signal Understanding", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2606.25400v1", "links": ["../../../paper_list/2026_arxiv_BrainAgent%20A%20Large%20Language%20Model-Driven%20Multi-Agent%20Framework%20for%20Autonomous%20Brain%20Signal%20Understanding.pdf"], "md": "papers/132-brainagent.md", "row": 0, "col": 1}, {"id": "107", "title": "NS-Copilot", "question": "把神经信号模型变成可调用工作流", "method": "多 Agent 编排神经领域模型，提供模型选择、执行与结果评估。", "result": "原文展示标准任务与生成代码执行的比较。", "limit": "模型集成依赖工具库覆盖、版本和模型可用性；更广设备及 OOD 需要单独验证。", "tech": "固定可用工具和预算，测模型路由错误与运行失败。", "scenario": "新设备、未见范式或受限实验室能否执行并复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "NS-Copilot", "files": ["paper_list/2026_EMNLP-Findings_NS-Copilot An LLM-Driven Agent System for Autonomous Neuroscience Analysis.pdf"], "records": ["107"], "full": "NS-Copilot An LLM-Driven Agent System for Autonomous Neuroscience Analysis", "version": "2026 EMNLP-Findings", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2609.01971v2", "links": ["../../../paper_list/2026_EMNLP-Findings_NS-Copilot%20An%20LLM-Driven%20Agent%20System%20for%20Autonomous%20Neuroscience%20Analysis.pdf"], "md": "papers/107-ns-copilot.md", "row": 1, "col": 0}, {"id": "136", "title": "FM-as-Tools", "question": "让不兼容的模型经同一 Agent 使用", "method": "将 BrainLM、Omni-fMRI 各自封为工具，与经典分析、文献工具编排。", "result": "比较 76 个问题、工具开关消融和评判，体素接口容易溢出上下文。", "limit": "结果依赖两个已接入模型和评测协议；体素工具存在上下文溢出。", "tech": "测空间词表映射、上下文限额以及评判器一致性。", "scenario": "加入 EEG 工具和外部队列后能否保持跨模型可复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "FM-as-Tools", "files": ["paper_list/2026_NIPSW_Foundation Models as Modular Tools for fMRI Analysis.pdf"], "records": ["136"], "full": "Foundation Models as Modular Tools for fMRI Analysis", "version": "2026 NIPSW", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2611.06926v1", "links": ["../../../paper_list/2026_NIPSW_Foundation%20Models%20as%20Modular%20Tools%20for%20fMRI%20Analysis.pdf"], "md": "papers/136-fm-as-tools.md", "row": 1, "col": 1}, {"id": "133", "title": "NeuroAgent", "question": "统一多模态神经影像预处理和下游", "method": "分层 Agent 调用 sMRI、fMRI、dMRI、PET 管线，并支持自然语言分析。", "result": "展示从多模态预处理到下游统计/疾病任务的实例。", "limit": "不同模态的标准操作和验证要求不同，现场软件环境改变可能影响可执行性。", "tech": "比较人工脚本与 Agent，记录参数正确率和失败恢复。", "scenario": "更换格式、软件依赖或现场设备时能否复做？", "source": "本地 PDF p. 3 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "NeuroAgent", "files": ["paper_list/2026_arxiv_NeuroAgent LLM Agents for Multimodal Neuroimaging Analysis and Research.pdf"], "records": ["133"], "full": "NeuroAgent LLM Agents for Multimodal Neuroimaging Analysis and Research", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2605.06584v1", "links": ["../../../paper_list/2026_arxiv_NeuroAgent%20LLM%20Agents%20for%20Multimodal%20Neuroimaging%20Analysis%20and%20Research.pdf"], "md": "papers/133-neuroagent.md", "row": 2, "col": 0}, {"id": "134", "title": "NeuroPilot", "question": "大批量数据标准化、预处理和 QC", "method": "以 DICOM→BIDS、预处理和多层 QC 三类技能动态路由。", "result": "原文报告 17 队列部署，并提供 3D QC 界面和人工升级路径。", "limit": "大规模处理覆盖体现部署可行性，仍需对稀有异常及 QC 漏检做独立评估。", "tech": "验证失败分层、质控召回率及处理边界的可追踪性。", "scenario": "在儿科或非典型解剖场景中，QC 漏检如何估计？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "NeuroPilot", "files": ["paper_list/2026_arxiv_NeuroPilot An Agent-Driven Smart Pipeline for Processing, Quality Control, and Managing Neuroimages.pdf"], "records": ["134"], "full": "NeuroPilot An Agent-Driven Smart Pipeline for Processing, Quality Control, and Managing Neuroimages", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2608.07541v2", "links": ["../../../paper_list/2026_arxiv_NeuroPilot%20An%20Agent-Driven%20Smart%20Pipeline%20for%20Processing%2C%20Quality%20Control%2C%20and%20Managing%20Neuroimages.pdf"], "md": "papers/134-neuropilot.md", "row": 2, "col": 1}, {"id": "108", "title": "MedMCP", "question": "把医学影像工具做成可验证组件", "method": "本地模型编排，MCP 服务运行工具，记录参数与来源并可回放工作流。", "result": "原文展示工具接入与可复用工作流。", "limit": "组件可重放依赖输入、版本和参数可获取；跨院复现仍需要独立验证。", "tech": "统一工具版本、权限边界以及工作流重放后的输出一致性。", "scenario": "同一工作流搬到另一家医院、另一套工具栈能否复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "MedMCP", "files": ["paper_list/2026_bioRxiv_MedMCP An Open Agentic Ecosystem for Medical Imaging Workflows.pdf"], "records": ["108"], "full": "MedMCP An Open Agentic Ecosystem for Medical Imaging Workflows", "version": "2026 bioRxiv", "assumptions": "", "year": 2026, "url": "https://doi.org/10.64898/2026.10.12.758708;", "links": ["../../../paper_list/2026_bioRxiv_MedMCP%20An%20Open%20Agentic%20Ecosystem%20for%20Medical%20Imaging%20Workflows.pdf"], "md": "papers/108-medmcp.md", "row": 3, "col": 0}, {"id": "131", "title": "CyberNeuro", "question": "本地保密环境中的整队列分析", "method": "本地模型与 Planner/Validator/Dispatcher/Reporter 协同，让确定性工具执行并有人核查。", "result": "报告基准、端到端批处理和人工质量检查。", "limit": "本地运行和人工复核可追溯，跨机构的权限与模型行为依赖部署条件。", "tech": "按系统失败类型和 OOD 任务分析校验器的增量价值。", "scenario": "跨院内设施时权限、托管模型和数据格式都变更怎么办？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "CyberNeuro", "files": ["paper_list/2026_arxiv_CyberNeuro a privacy-preserving agentic workbench for cohort-scale neuroimage and clinical data analysis.pdf"], "records": ["131"], "full": "CyberNeuro a privacy-preserving agentic workbench for cohort-scale neuroimage and clinical data analysis", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2607.28841v1", "links": ["../../../paper_list/2026_arxiv_CyberNeuro%20a%20privacy-preserving%20agentic%20workbench%20for%20cohort-scale%20neuroimage%20and%20clinical%20data%20analysis.pdf"], "md": "papers/131-cyberneuro.md", "row": 3, "col": 1}, {"id": "138", "title": "MedicalMLOmni", "question": "用可证据追溯计划做医学 AutoML", "method": "多 Agent 从任务目标规划模型、管线与超参，并结合外部或实验反馈。", "result": "原文报告单模态和多模态医学任务管线。", "limit": "管线性能依赖反馈指标与试验预算。临床外部泛化需留域评估。", "tech": "比较固定预算下的规划正确性、搜索效率和结果泄漏。", "scenario": "训练数据与部署域差异大时能否稳健选择方案？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "MedicalMLOmni", "files": ["paper_list/2026_arxiv_A Multi-Agent Framework for Automated Machine Learning with Evidence-based Planning for Medical Image Analysis.pdf"], "records": ["138"], "full": "A Multi-Agent Framework for Automated Machine Learning with Evidence-based Planning for Medical Image Analysis", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2610.28410v1", "links": ["../../../paper_list/2026_arxiv_A%20Multi-Agent%20Framework%20for%20Automated%20Machine%20Learning%20with%20Evidence-based%20Planning%20for%20Medical%20Image%20Analysis.pdf"], "md": "papers/138-medicalmlomni.md", "row": 4, "col": 0}, {"id": "110", "title": "BrainPilot", "question": "用多 Agent 协调神经科学研究", "method": "PI 与领域专家协作，利用知识库、技能和 Graph of Trace，另有 Auditor。", "result": "展示任务基准与可追溯研究过程。", "limit": "流程轨迹和审查仍需结合独立的结果验证及方法复现。", "tech": "区分追踪完整性、检索正确性和科学主张正确性。", "scenario": "跨团队复做长任务时，审计链能否定位结论分歧？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "BrainPilot", "files": ["paper_list/2026_arxiv_BrainPilot Automating Brain Discovery with Agentic Research.pdf"], "records": ["110"], "full": "BrainPilot Automating Brain Discovery with Agentic Research", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2607.15079v2", "links": ["../../../paper_list/2026_arxiv_BrainPilot%20Automating%20Brain%20Discovery%20with%20Agentic%20Research.pdf"], "md": "papers/110-brainpilot.md", "row": 4, "col": 1}, {"id": "109", "title": "Brain Researcher", "question": "让 Agent 分析产出支撑可审查主张", "method": "为神经影像分析定义许可、对照和主张范围，以审查、多重分析与证据追踪约束结论。", "result": "报告工具选择、可核查依据和协作案例，多重分析揭示选择敏感性。", "limit": "可核查依据率与科学主张最终成立是两层证据；当前结果依赖任务和规则覆盖。", "tech": "由独立评审比较主张准确性、覆盖率、拒答与误拦。", "scenario": "竞争性方法选择和负结果在外部项目中能否得到同等记录？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "F", "short": "Brain Researcher", "files": ["paper_list/2026_arxiv_Bringing analytic rigor to agentic AI for science The Brain Researcher platform for neuroimaging data analysis.pdf"], "records": ["109"], "full": "Bringing analytic rigor to agentic AI for science The Brain Researcher platform for neuroimaging data analysis", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2608.19902v1", "links": ["../../../paper_list/2026_arxiv_Bringing%20analytic%20rigor%20to%20agentic%20AI%20for%20science%20The%20Brain%20Researcher%20platform%20for%20neuroimaging%20data%20analysis.pdf"], "md": "papers/109-brain-researcher.md", "row": 5, "col": 0}, {"id": "201", "title": "V-Information", "question": "定义受限预测器可用的信息量", "method": "用预测函数族定义 V-信息，把观察者模型能力纳入度量。", "result": "理论推导与结构学习、公平性表征例子。", "limit": "度量随可用的预测函数族改变；估计结果取决于函数族和数据分布。", "tech": "改变模型族和表征，检查估计方差与基线选择。", "scenario": "弱标签和配置变化时能否稳定比较神经影像样本？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "V-Information", "files": ["paper_list/2020_ICLR_A Theory of Usable Information Under Computational Constraints.pdf"], "records": ["201"], "full": "A Theory of Usable Information Under Computational Constraints", "version": "2020 ICLR", "assumptions": "", "year": 2020, "url": "https://arxiv.org/abs/2002.10689v1", "links": ["../../../paper_list/2020_ICLR_A%20Theory%20of%20Usable%20Information%20Under%20Computational%20Constraints.pdf"], "md": "papers/201-v-information.md", "row": 0, "col": 0}, {"id": "202", "title": "PVI / Dataset Difficulty", "question": "衡量给定模型下的数据和样本难度", "method": "以 V-usable information 和点态 PVI 比较样本、属性和数据切片。", "result": "用 NLP 数据说明切片和输入变换的诊断性。", "limit": "PVI 由指定模型和数据决定，低值可来自噪声、罕见样本或模型失配。", "tech": "比较生物信号难度与站点或标签噪声带来的假难度。", "scenario": "可否用低 PVI 子集寻找需要人工核查的病种或站点？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "PVI / Dataset Difficulty", "files": ["paper_list/2022_ICML_Understanding Dataset Difficulty with V-Usable Information.pdf"], "records": ["202"], "full": "Understanding Dataset Difficulty with V-Usable Information", "version": "2022 ICML", "assumptions": "", "year": 2022, "url": "", "links": ["../../../paper_list/2022_ICML_Understanding%20Dataset%20Difficulty%20with%20V-Usable%20Information.pdf"], "md": "papers/202-pvi-dataset-difficulty.md", "row": 0, "col": 1}, {"id": "203", "title": "Chinchilla", "question": "固定训练算力分多少参数和 token", "method": "用多规模 LLM 与 IsoFLOPs 拟合，在相同算力下训练候选模型。", "result": "原文给出模型和新 token 近似同步扩展的经验结果。", "limit": "拟合来自见到的语言模型范围与相对独立 token，迁移到成像须重新拟合。", "tech": "把唯一受试者、检查和 patch 单位分别定义再拟合。", "scenario": "影像和重复扫描中，有效样本能否用 token 数近似？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "Chinchilla", "files": ["paper_list/2022_NIPS_Training Compute-Optimal Large Language Models.pdf"], "records": ["203"], "full": "Training Compute-Optimal Large Language Models", "version": "2022 NIPS", "assumptions": "", "year": 2022, "url": "https://arxiv.org/abs/2203.15556v1", "links": ["../../../paper_list/2022_NIPS_Training%20Compute-Optimal%20Large%20Language%20Models.pdf"], "md": "papers/203-chinchilla.md", "row": 1, "col": 0}, {"id": "205", "title": "Data-Constrained Scaling", "question": "唯一数据耗尽时如何分配算力", "method": "控制训练语料的重复与参数规模，拟合重复 token 边际收益递减。", "result": "报告特定实验区间内低轮次重复的开销收益关系。", "limit": "重复收益随数据规模、轮数和模型变化；语言结果不能直接换算成影像重复扫描。", "tech": "以受试者分组，比较重采/重复切片和加入新受试者的学习曲线。", "scenario": "稀有病种中如何分配重复与新增采集？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "Data-Constrained Scaling", "files": ["paper_list/2023_NIPS_Scaling Data-Constrained Language Models.pdf"], "records": ["205"], "full": "Scaling Data-Constrained Language Models", "version": "2023 NIPS", "assumptions": "", "year": 2023, "url": "", "links": ["../../../paper_list/2023_NIPS_Scaling%20Data-Constrained%20Language%20Models.pdf"], "md": "papers/205-data-constrained-scaling.md", "row": 1, "col": 1}, {"id": "204", "title": "Textbooks Are All You Need", "question": "数据筛选和合成能否弥补规模", "method": "精选高质量代码数据并生成教程和练习，训练 phi-1。", "result": "用代码任务表现展示筛选及合成数据路线。", "limit": "证据聚焦代码与教程。筛选、合成和验证数据需要严格隔离。", "tech": "检查训练与测试污染、合成偏差和等质量等量对照。", "scenario": "神经影像元数据清洗中的“质量”如何操作化？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "Textbooks", "files": ["paper_list/2023_arxiv_Textbooks Are All You Need.pdf"], "records": ["204"], "full": "Textbooks Are All You Need", "version": "2023 arxiv", "assumptions": "", "year": 2023, "url": "https://arxiv.org/abs/2306.11644v2", "links": ["../../../paper_list/2023_arxiv_Textbooks%20Are%20All%20You%20Need.pdf"], "md": "papers/204-textbooks-are-all-you-need.md", "row": 2, "col": 0}, {"id": "207", "title": "Llama 3", "question": "大规模训练、后训练及工具使用工程", "method": "训练多尺度通用 LLM，结合数据处理、后训练和多类基准。", "result": "发布多个模型及多语、代码、工具等实证结果。", "limit": "整套训练结果混合了数据和工程因素，不能由最终规模直接归因。", "tech": "区分数据配方、规模、对齐与推理预算的具体贡献。", "scenario": "同一工具编排在同提示和预算下对底座敏感吗？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "Llama 3", "files": ["paper_list/2024_arxiv_The Llama 3 Herd of Models.pdf"], "records": ["207"], "full": "The Llama 3 Herd of Models", "version": "2024 arxiv", "assumptions": "", "year": 2024, "url": "https://arxiv.org/abs/2407.21783v3", "links": ["../../../paper_list/2024_arxiv_The%20Llama%203%20Herd%20of%20Models.pdf"], "md": "papers/207-llama-3.md", "row": 2, "col": 1}, {"id": "208", "title": "Graph Scaling Laws", "question": "图任务如何定义数据规模", "method": "用节点或边数量衡量不等大的图，比较模型规模与深度。", "result": "在多类通用图任务中测试 scaling。", "limit": "样本量单位随图大小变化；重复相关图中节点总数可能高估独立信息。", "tech": "脑连接图节点数常固定，应分别计受试者、站点、边及多图谱视图。", "scenario": "哪些增长规律在同一人生成多个图时保持？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "Graph Scaling Laws", "files": ["paper_list/2024_ICML_Towards neural scaling laws on graphs.pdf"], "records": ["208"], "full": "Towards neural scaling laws on graphs", "version": "2024 ICML", "assumptions": "", "year": 2024, "url": "https://arxiv.org/abs/2402.02054v3", "links": ["../../../paper_list/2024_ICML_Towards%20neural%20scaling%20laws%20on%20graphs.pdf"], "md": "papers/208-graph-scaling-laws.md", "row": 3, "col": 0}, {"id": "211", "title": "fMRI Scaling Study", "question": "固定预算下数据量、网络与训练如何配", "method": "在同一 ROI 预训练框架中用 LeJEPA/SIGReg，独立改变模型、数据规模和时长。", "result": "二百多个数据源，含等算力分配比较及 OOD 任务评估。", "limit": "主要缩放实验固定于一个 ROI 预训练配置，参数–数据规律仍需其他空间表示复核。", "tech": "比较唯一受试者与扫描次数、站点多样性及高质量样本构成。", "scenario": "在不同空间表示和未见临床队列上，最优配方能否复现？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "fMRI Scaling Study", "files": ["paper_list/2026_arxiv_A Scaling Study for fMRI Foundation Models.pdf"], "records": ["211"], "full": "A Scaling Study for fMRI Foundation Models", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2609.27232v2", "links": ["../../../paper_list/2026_arxiv_A%20Scaling%20Study%20for%20fMRI%20Foundation%20Models.pdf"], "md": "papers/211-fmri-scaling-study.md", "row": 3, "col": 1}, {"id": "212", "title": "EHR Scaling Laws", "question": "把算力分配问题放到电子病历", "method": "用 MIMIC-IV 患者时间线训练多尺度 Transformer，比较 IsoFLOPs 与临床效用。", "result": "展示所测 EHR 数据上的扩展曲线。", "limit": "临床事件记法和单一主要数据源会约束估计的转移性。", "tech": "识别 token、就诊量、病人量和事件稀疏性影响。", "scenario": "迁到另一家医院或换成 fMRI 时需重新测哪些系数？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "EHR Scaling Laws", "files": ["paper_list/2026_arxiv_Exploring Scaling Laws for EHR Foundation Models.pdf"], "records": ["212"], "full": "Exploring Scaling Laws for EHR Foundation Models", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2505.22964v2", "links": ["../../../paper_list/2026_arxiv_Exploring%20Scaling%20Laws%20for%20EHR%20Foundation%20Models.pdf"], "md": "papers/212-ehr-scaling-laws.md", "row": 4, "col": 0}, {"id": "213", "title": "3D Medical Scaling", "question": "多种体积影像如何按转移收益分数据", "method": "建模 CT/MRI/PET 域间非对称转移，再优化训练比例。", "result": "用跨域损失和下游临床任务比较混合数据方案。", "limit": "域混合收益依赖所定义的 CT、MRI、PET 域及任务；需要对未见机构做验证。", "tech": "在固定算力下验证表征增益是否和部署域一致。", "scenario": "转移矩阵能否用于跨站点 fMRI 数据与病种混合？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "G", "short": "3D Medical Scaling", "files": ["paper_list/2026_arxiv_Knowledge Transfer Scaling Laws for 3D Medical Imaging.pdf"], "records": ["213"], "full": "Knowledge Transfer Scaling Laws for 3D Medical Imaging", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2605.06859v1", "links": ["../../../paper_list/2026_arxiv_Knowledge%20Transfer%20Scaling%20Laws%20for%203D%20Medical%20Imaging.pdf"], "md": "papers/213-3d-medical-scaling.md", "row": 4, "col": 1}, {"id": "301", "title": "LeJEPA", "question": "如何对 JEPA 的表征分布加明确约束，简化避免坍塌的训练设计？", "method": "将 JEPA 的预测目标与 SIGReg 结合，通过随机投影约束嵌入分布，原方法可采用单编码器训练。", "result": "论文在 ImageNet 等视觉数据上检验线性探测和规模扩展。Laya 明确把该目标移植到 EEG。", "limit": "原设定中尚缺异质 TR fMRI 和 EEG–fMRI 融合的实证支持；Laya 的 EEG 结果提供单独的跨域例子。", "tech": "量化 SIGReg 对位点、年龄和真实临床变异的影响，比较正则权重、视图与训练稳定性。", "scenario": "儿童 fMRI 的跨 TR 和跨站点设置能否维持线性可分性及临床校准？", "source": "PDF pp. 1–2 总览；§§3–5 理论与方法；§6 实验", "url": "https://arxiv.org/abs/2511.08544v3", "assumptions": "把各向同性高斯作为对象函数的目标分布；实验依赖所选视图和主干，理论含文中设定。", "version": "预印本 · 2025", "topic": "G", "short": "LeJEPA", "files": ["paper_list/2025_arxiv_LeJEPA Provable and Scalable Self-Supervised Learning Without the Heuristics.pdf"], "records": ["301"], "full": "LeJEPA Provable and Scalable Self-Supervised Learning Without the Heuristics", "year": 2025, "links": ["../../../paper_list/2025_arxiv_LeJEPA%20Provable%20and%20Scalable%20Self-Supervised%20Learning%20Without%20the%20Heuristics.pdf"], "md": "papers/301-lejepa.md", "row": 5, "col": 0}, {"id": "206", "title": "Large Language Monkeys", "question": "增加独立采样次数的覆盖收益", "method": "采样多个候选并比较可验证 oracle、投票与排序选择。", "result": "代码等可验证任务覆盖随采样增长，非 oracle 的选择可能饱和。", "limit": "覆盖率衡量有一个正确样本；没有可靠 verifier 时，实际正确率可以较快饱和。", "tech": "将候选覆盖率和选择正确率单独评估。", "scenario": "无独立金标的科研分析怎样确认多采样收益？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "H", "short": "Large Language Monkeys", "files": ["paper_list/2024_arxiv_Large Language Monkeys  Scaling Inference Compute with Repeated Sampling.pdf"], "records": ["206"], "full": "Large Language Monkeys  Scaling Inference Compute with Repeated Sampling", "version": "2024 arxiv", "assumptions": "", "year": 2024, "url": "https://arxiv.org/abs/2407.21787v3", "links": ["../../../paper_list/2024_arxiv_Large%20Language%20Monkeys%20%20Scaling%20Inference%20Compute%20with%20Repeated%20Sampling.pdf"], "md": "papers/206-large-language-monkeys.md", "row": 0, "col": 0}, {"id": "210", "title": "Optimal Test-Time Compute", "question": "在推理时动态分配搜索预算", "method": "比较 verifier 搜索和更新生成分布，并按任务难度分配测试计算。", "result": "经验表明收益依赖难度、底座与额外预算。", "limit": "推理收益依赖任务难度和选择器质量，缺少 verifier 的条件需重新估计。", "tech": "在同成本下比较独立重采样、验证器与增大模型。", "scenario": "没有可靠 verifier 的临床/科研问题怎样衡量收益？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "H", "short": "Optimal Test-Time Compute", "files": ["paper_list/2025_ICLR_Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters.pdf"], "records": ["210"], "full": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters", "version": "2025 ICLR", "assumptions": "", "year": 2025, "url": "https://arxiv.org/abs/2408.03314v1", "links": ["../../../paper_list/2025_ICLR_Scaling%20LLM%20Test-Time%20Compute%20Optimally%20can%20be%20More%20Effective%20than%20Scaling%20Model%20Parameters.pdf"], "md": "papers/210-optimal-test-time-compute.md", "row": 0, "col": 1}, {"id": "209", "title": "Scaling Agent Systems", "question": "什么任务适合多 Agent 扩展", "method": "统一工具、Prompt 与算力，比较五种架构并拟合任务与协作因素。", "result": "报告协作收益随可分解性等变化，并观察能力饱和。", "limit": "拟合基于所选语言 Agent 基准与固定工具设置；需要验证未见神经科学任务。", "tech": "同底座预算比较神经影像工具链的路由和错误传播。", "scenario": "跨队列批处理与开放科研任务会呈现不同扩展曲线吗？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "H", "short": "Scaling Agent Systems", "files": ["paper_list/2025_arxiv_Towards a Science of Scaling Agent Systems.pdf"], "records": ["209"], "full": "Towards a Science of Scaling Agent Systems", "version": "2025 arxiv", "assumptions": "", "year": 2025, "url": "https://arxiv.org/abs/2512.08296v3", "links": ["../../../paper_list/2025_arxiv_Towards%20a%20Science%20of%20Scaling%20Agent%20Systems.pdf"], "md": "papers/209-scaling-agent-systems.md", "row": 1, "col": 0}, {"id": "214", "title": "Scaling Laws of Skills", "question": "技能库越大为何越难路由", "method": "分离单步路由和多步执行，拟合技能规模、干扰与可恢复性。", "result": "在大规模技能库和多个 LLM 上测试并验证减少干扰的方法。", "limit": "技能竞争和恢复效应依赖任务及技能库；新增神经影像工具的阈值需要实测。", "tech": "测相似神经影像技能的错选率及可验证恢复。", "scenario": "工具库跨实验室增大时，粒度和暴露方式怎么选？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "H", "short": "Scaling Laws of Skills", "files": ["paper_list/2026_NIPS_The Scaling Laws of Skills in LLM Agent Systems.pdf"], "records": ["214"], "full": "The Scaling Laws of Skills in LLM Agent Systems", "version": "2026 NIPS", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2605.16508v1", "links": ["../../../paper_list/2026_NIPS_The%20Scaling%20Laws%20of%20Skills%20in%20LLM%20Agent%20Systems.pdf"], "md": "papers/214-scaling-laws-of-skills.md", "row": 1, "col": 1}, {"id": "116", "title": "LLM Self-Rewriting", "question": "改变权重以保留自我修正", "method": "模型诊断自身错误并提议权重编辑，用练习题试验后保留编辑。", "result": "报告未见问题、连续编辑与损坏模型恢复实验。", "limit": "验证集中在特定模型及基准；长期编辑可能改变其他任务能力，需要联合测试。", "tech": "控制筛选预算和历史数据，测编辑可逆性及遗忘。", "scenario": "离开特定评测与模型系列后能否稳定提高？", "source": "本地 PDF p. 1 摘要或开篇；主要依据为摘要与方法/实验概览。", "topic": "H", "short": "LLM Self-Rewriting", "files": ["paper_list/2026_arxiv_Language models can rewrite their own weights.pdf"], "records": ["116"], "full": "Language models can rewrite their own weights", "version": "2026 arxiv", "assumptions": "", "year": 2026, "url": "https://arxiv.org/abs/2611.21885v3", "links": ["../../../paper_list/2026_arxiv_Language%20models%20can%20rewrite%20their%20own%20weights.pdf"], "md": "papers/116-llm-self-rewriting.md", "row": 2, "col": 0}], "edges": [{"id": "e001", "source": "123", "target": "122", "type": "沿用或扩展", "label": "波形目标改为潜预测", "evidence": "Brain-JEPA §§1–3 点名 BrainLM，改为潜空间预测及功能位置编码。", "directed": true}, {"id": "e002", "source": "122", "target": "121", "type": "沿用或扩展", "label": "TAPE 适配异质 TR", "evidence": "Brain Harmony §§2、3.1.2、4.2 明确回应并延续时空掩码。", "directed": true}, {"id": "e003", "source": "121", "target": "309", "type": "论文基线", "label": "融合表征与未来生成", "evidence": "BrainWorld §2.3 与表 1–2：引用并对照 Brain Harmony，将 sMRI 用作生成条件。", "directed": true}, {"id": "e004", "source": "112", "target": "117", "type": "同题并行", "label": "多状态专家与扩散", "evidence": "两篇均扩大 fMRI 状态覆盖。BrainMoE 混合认知专家，Brain-DiT 从不同状态条件化学习。", "directed": false}, {"id": "e005", "source": "117", "target": "309", "type": "同题并行", "label": "扩散表征与滚动生成", "evidence": "同用扩散方法，前者去噪预训练表征，后者预测未来 4D 窗口。", "directed": false}, {"id": "e006", "source": "122", "target": "303", "type": "沿用或扩展", "label": "多尺度掩码与 VICReg", "evidence": "扩展稿 §3.1 明示 Brain-JEPA 基座，再加两项改动。", "directed": true}, {"id": "e007", "source": "301", "target": "303", "type": "原文引用", "label": "分布约束的理论动机", "evidence": "扩展稿摘要及理论部分明确引用 LeJEPA，实验方法用 VICReg。", "directed": true}, {"id": "e008", "source": "122", "target": "118", "type": "论文基线", "label": "ROI 时序与体素", "evidence": "Omni-fMRI 主实验把 Brain-JEPA 当作代表性 ROI 基线。", "directed": true}, {"id": "e009", "source": "120", "target": "118", "type": "论文基线", "label": "体素骨干与动态分块", "evidence": "Omni-fMRI 主实验报告 NeuroSTORM，对照体素路线。", "directed": true}, {"id": "e010", "source": "122", "target": "119", "type": "论文基线", "label": "ROI JEPA 与 4D Hiera-JEPA", "evidence": "SLIM-Brain §2、表 1 引用并对照 Brain-JEPA。", "directed": true}, {"id": "e011", "source": "119", "target": "117", "type": "论文基线", "label": "选窗 JEPA 与扩散", "evidence": "Brain-DiT 基线包含 SlimBrain-MAE 及 SlimBrain-JEPA。", "directed": true}, {"id": "e012", "source": "118", "target": "119", "type": "同题并行", "label": "空间分块与时间选窗", "evidence": "空间自适应细分与低代价选窗分别控制体素建模开销。", "directed": false}, {"id": "e013", "source": "120", "target": "101", "type": "论文基线", "label": "4D 体积与平面图", "evidence": "CortexMAE 论文使用 NeuroSTORM 作为对照，见 PDF pp. 8–11 的基线与评估。", "directed": true}, {"id": "e014", "source": "118", "target": "106", "type": "论文基线", "label": "体素预训练与冻结视觉", "evidence": "FlatClip 的比较包含 Omni-fMRI，评估跨空间表示。", "directed": true}, {"id": "e015", "source": "101", "target": "106", "type": "原文引用", "label": "平面图上的两种骨干", "evidence": "FlatClip §2 讨论 CortexMAE-F 的 fMRI 预训练，自己使用冻结 SigLIP2。", "directed": true}, {"id": "e016", "source": "101", "target": "113", "type": "沿用或扩展", "label": "CortexMAE 迁到原生空间", "evidence": "ReadyNeuro 方法直接沿用 CortexMAE 的设计元素，将主要输入改为原生空间 4D 体积。", "directed": true}, {"id": "e017", "source": "120", "target": "113", "type": "论文基线", "label": "原生与模板空间建模", "evidence": "ReadyNeuro 论文主结果表列 NeuroSTORM 作跨工作参照，应按表内各模型训练规模解读。", "directed": true}, {"id": "e018", "source": "102", "target": "120", "type": "同题并行", "label": "临床 MRI/CT 与临床 fMRI", "evidence": "NeuroVFM 从院内常规 MRI/CT 学习；NeuroSTORM 的院内证据是功能 MRI。采集场景不同。", "directed": false}, {"id": "e019", "source": "118", "target": "309", "type": "论文基线", "label": "功能表征用于生成对照", "evidence": "BrainWorld 表 1–2 将 Omni-fMRI 列为功能输入对照。", "directed": true}, {"id": "e020", "source": "125", "target": "121", "type": "论文基线", "label": "静态 FC 与异质 TR 动态", "evidence": "Brain Harmony 表 1 比较 BrainMass，后者以静态连接而非原始时序建模。", "directed": true}, {"id": "e021", "source": "125", "target": "103", "type": "论文基线", "label": "静态连接预训练对照", "evidence": "MV-BrainFM §§II–IV 对比同类静态功能连接预训练，包括 BrainMass。", "directed": true}, {"id": "e022", "source": "125", "target": "115", "type": "论文基线", "label": "连接组预训练与脑图提示", "evidence": "BrainGFM 将 BrainMass 作为连接组基线，并比较图构建与输入表征。", "directed": true}, {"id": "e023", "source": "115", "target": "103", "type": "论文基线", "label": "提示适配与多视图一致性", "evidence": "MV-BrainFM 把 BrainGFM 纳入跨图谱相关工作和对比。", "directed": true}, {"id": "e024", "source": "115", "target": "305", "type": "论文基线", "label": "多图谱训练与未见图谱", "evidence": "AREION §4.2.2 在外部 PNC、预训未见的两种图谱上对比 BrainGFM。", "directed": true}, {"id": "e025", "source": "103", "target": "305", "type": "原文引用", "label": "同人视图对齐与脑区上下文", "evidence": "AREION §2 讨论 MV-BrainFM，提出未见图谱适配及脑区上下文建模。", "directed": true}, {"id": "e026", "source": "111", "target": "130", "type": "同题并行", "label": "子图概念与语言增强", "evidence": "ConceptNeuro 用概念子图作为瓶颈，BLEG 用语言增强图表征，二者对解释的承诺不同。", "directed": false}, {"id": "e027", "source": "130", "target": "140", "type": "原文引用", "label": "脑图增强与线索消融", "evidence": "Surface Cues §II 讨论 BLEG，自己的六模型实验隔离通用 LLM 输入线索。", "directed": true}, {"id": "e028", "source": "128", "target": "140", "type": "原文引用", "label": "连接组对齐与线索消融", "evidence": "Surface Cues §II 引用 FCN-LLM，提出识别模型是否使用连边的独立评估问题。", "directed": true}, {"id": "e029", "source": "137", "target": "140", "type": "原文引用", "label": "图检索推理与结构识别", "evidence": "Surface Cues §II 引用 NeuroGraphs，把节点名和结构信息作为独立实验变量。", "directed": true}, {"id": "e030", "source": "111", "target": "140", "type": "评估迁移", "label": "置乱概念名及真实子图", "evidence": "将 Surface Cues 的控制实验迁到概念瓶颈是本图提议，验证语义与拓扑贡献。", "directed": false}, {"id": "e031", "source": "130", "target": "137", "type": "原文引用", "label": "语言增强与检索推理", "evidence": "NeuroGraphs 附录相关工作讨论 BLEG 的语言增强，见 PDF p. 14，随后说明其检索推理方案。", "directed": true}, {"id": "e032", "source": "115", "target": "128", "type": "原文引用", "label": "脑图提示与语言交互", "evidence": "FCN-LLM §2 讨论 BrainGFM，再定义多尺度 FC 与语言对齐。", "directed": true}, {"id": "e033", "source": "125", "target": "128", "type": "原文引用", "label": "连接组编码到图级指令", "evidence": "FCN-LLM §2 引用 BrainMass，区分预训练图表征与 LLM 交互。", "directed": true}, {"id": "e034", "source": "125", "target": "129", "type": "论文基线", "label": "静态连接与时序 token", "evidence": "fMRI-LM 实验表列 BrainMass；两者输入空间与任务接口有别。", "directed": true}, {"id": "e035", "source": "122", "target": "129", "type": "论文基线", "label": "神经预测与语言联合目标", "evidence": "fMRI-LM 引言、方法与实验列 Brain-JEPA 为此前神经信号表征方案。", "directed": true}, {"id": "e036", "source": "302", "target": "129", "type": "原文引用", "label": "EEG token 与 fMRI token", "evidence": "fMRI-LM 参考文献引用 NeuroLM。两文都用神经 token 和语言模型，模态与语料不同。", "directed": true}, {"id": "e037", "source": "124", "target": "129", "type": "同题并行", "label": "刺激描述与通用指令", "evidence": "BrainChat 描述已见刺激；fMRI-LM 将神经时序、结构化描述和下游指令联合建模。", "directed": false}, {"id": "e038", "source": "129", "target": "128", "type": "同题并行", "label": "时序语言化与连接组语言化", "evidence": "两论文分别把 fMRI 时序 token 和静态连接图接到 LLM。", "directed": false}, {"id": "e039", "source": "126", "target": "127", "type": "同题并行", "label": "研究脑图与结构 MRI", "evidence": "两篇同名 NeuroVLM 处理不同输入与任务：统计图生成检索和 AD 临床 T1 图文检索。", "directed": false}, {"id": "e040", "source": "126", "target": "129", "type": "同题并行", "label": "文献统计图与个体时序", "evidence": "把群体研究图文与个体扫描时序的对齐范围区分开。", "directed": false}, {"id": "e041", "source": "128", "target": "137", "type": "同题并行", "label": "指令微调与工具检索", "evidence": "一个优化多任务 FC–LLM 接口，一个用外部知识和反思做分类。", "directed": false}, {"id": "e042", "source": "114", "target": "112", "type": "同题并行", "label": "通道专家与认知专家", "evidence": "两篇 BrainMoE 分别按 EEG 通道路由和按 fMRI 认知状态融合。", "directed": false}, {"id": "e043", "source": "302", "target": "104", "type": "同题并行", "label": "文本对齐与信号保真", "evidence": "NeuroLM 的 VQ 面向语言交互，NeuroRVQ 的 RVQ 面向保真与掩码信号建模。", "directed": false}, {"id": "e044", "source": "302", "target": "304", "type": "同题并行", "label": "语言 token 与冻结潜表征", "evidence": "NeuroLM 做语言接口；Laya 检验潜预测表征，不使用指令调优作为目标。", "directed": false}, {"id": "e045", "source": "301", "target": "304", "type": "沿用或扩展", "label": "LeJEPA 和 SIGReg 迁到 EEG", "evidence": "Laya §3.1–3.2 明确采用 LeJEPA 目标并扩展 query specialization。", "directed": true}, {"id": "e046", "source": "304", "target": "105", "type": "同题并行", "label": "潜预测 EEG 与多模态时频重建", "evidence": "对照目标粒度及单/多模态数据条件，不能据此互推临床收益。", "directed": false}, {"id": "e047", "source": "114", "target": "105", "type": "同题并行", "label": "通道层和多模态专家", "evidence": "专家粒度不同：EEG 通道专用，与跨传感模态共享及路由专家。", "directed": false}, {"id": "e048", "source": "121", "target": "105", "type": "论文基线", "label": "T1–fMRI 与功能信号联合", "evidence": "Brain-OF §4.2 以 BrainHarmonix-F 作 fMRI 基线，再测功能模态融合。", "directed": true}, {"id": "e049", "source": "105", "target": "307", "type": "论文基线", "label": "三模态与五设备", "evidence": "UBM 的 NeuralBench 与模型引用包含 Brain-OF，见本地 PDF pp. 5–9、§A。", "directed": true}, {"id": "e050", "source": "104", "target": "307", "type": "原文引用", "label": "RVQ tokenizer 与多设备模型", "evidence": "UBM 引用 NeuroRVQ，并在设备基准中报告其模型对照。", "directed": true}, {"id": "e051", "source": "302", "target": "107", "type": "原文引用", "label": "EEG 模型与工具编排", "evidence": "NS-Copilot PDF p. 2 引用 NeuroLM 作预训练背景。", "directed": true}, {"id": "e052", "source": "123", "target": "136", "type": "沿用或扩展", "label": "BrainLM 封装为分析工具", "evidence": "FM-as-Tools 明确将 BrainLM 作为 ROI 工具实例。", "directed": true}, {"id": "e053", "source": "118", "target": "136", "type": "沿用或扩展", "label": "Omni-fMRI 封装为体素工具", "evidence": "FM-as-Tools 明确封装 Omni-fMRI，比较 ROI 和体素调用。", "directed": true}, {"id": "e054", "source": "135", "target": "132", "type": "同题并行", "label": "协同议程与脑信号执行", "evidence": "从可信脑–Agent 协作的研究议程对照具体信号解码平台。", "directed": false}, {"id": "e055", "source": "132", "target": "107", "type": "同题并行", "label": "信号管线与预训练模型路由", "evidence": "都是神经信号 Agent。一个按任务分解执行，一个侧重模型库集成。", "directed": false}, {"id": "e056", "source": "107", "target": "136", "type": "同题并行", "label": "模型编排与 fMRI 空间接口", "evidence": "都把模型能力接入工作流，后者专门暴露跨 atlas 与 voxel 坐标约定。", "directed": false}, {"id": "e057", "source": "136", "target": "108", "type": "同题并行", "label": "模型服务与可分发影像工具", "evidence": "把预训练表征模型做工具，对比把分析能力做成可重放的 MCP 服务。", "directed": false}, {"id": "e058", "source": "133", "target": "134", "type": "同题并行", "label": "端到端交互与队列级预处理", "evidence": "NeuroAgent 涵盖下游，NeuroPilot 强调数据标准化、预处理和 QC。", "directed": false}, {"id": "e059", "source": "134", "target": "131", "type": "同题并行", "label": "大规模 QC 与隐私工作台", "evidence": "后者增加本地模型、执行边界与数据治理问题。", "directed": false}, {"id": "e060", "source": "108", "target": "131", "type": "同题并行", "label": "MCP provenance 与私有队列", "evidence": "共同涉及受限环境下的执行与审计，具体模型和集成路径不同。", "directed": false}, {"id": "e061", "source": "108", "target": "138", "type": "同题并行", "label": "重放已选工具与搜索管线", "evidence": "MedMCP 的组件可验证，MedicalMLOmni 决策对象包含训练、架构与超参。", "directed": false}, {"id": "e062", "source": "133", "target": "110", "type": "同题并行", "label": "影像分析链与科研任务链", "evidence": "比较数据处理复做和研究过程追踪的不同覆盖。", "directed": false}, {"id": "e063", "source": "110", "target": "109", "type": "同题并行", "label": "流程可追溯与主张可辩护", "evidence": "BrainPilot 记录过程与审计。Brain Researcher 重点检验多分析结果能支撑何等强度结论。", "directed": false}, {"id": "e064", "source": "131", "target": "109", "type": "同题并行", "label": "执行核查与科学主张核查", "evidence": "分别约束本地分析运行和从结果到结论的证据边界。", "directed": false}, {"id": "e065", "source": "137", "target": "132", "type": "同题并行", "label": "同名工作：脑图与信号", "evidence": "BrainAgent 两篇 PDF 是独立论文，一个处理连接组，一个处理脑信号任务。", "directed": false}, {"id": "e066", "source": "201", "target": "202", "type": "沿用或扩展", "label": "V-信息到点态难度", "evidence": "《Understanding Dataset Difficulty》引言与 §2 明确基于 Xu 等的 V-information，加点态度量。", "directed": true}, {"id": "e067", "source": "202", "target": "211", "type": "评估迁移", "label": "量化训练样本的可用信息", "evidence": "本图提议用 PVI 做站点或低质量切片分析；需控制模型族和数据泄漏。", "directed": false}, {"id": "e068", "source": "203", "target": "205", "type": "沿用或扩展", "label": "唯一 token 到重复数据", "evidence": "Data-Constrained Scaling 明确扩展 Chinchilla 模型，估计重复数据边际收益。", "directed": true}, {"id": "e069", "source": "204", "target": "205", "type": "同题并行", "label": "数据质量与重复量", "evidence": "两作分别衡量语料筛选/合成与重复带来的训练收益。", "directed": false}, {"id": "e070", "source": "203", "target": "207", "type": "原文引用", "label": "预算分配与实训拟合", "evidence": "Llama 3 报告模型开发的缩放分析，具体参考 Chinchilla，见 PDF p. 7 等。", "directed": true}, {"id": "e071", "source": "203", "target": "208", "type": "同题并行", "label": "token 与图节点/边", "evidence": "把数据尺度问题从语言迁到不等大的图，计量单位不同。", "directed": false}, {"id": "e072", "source": "203", "target": "212", "type": "同题并行", "label": "语言 token 与患者事件", "evidence": "两作都用 IsoFLOPs 思路，EHR 样本单位与数据生成机制不同。", "directed": false}, {"id": "e073", "source": "203", "target": "211", "type": "原文引用", "label": "等算力分配迁到 fMRI", "evidence": "fMRI Scaling Study 引用 Hoffmann 等并用受控实验重估影像数据、模型与时长的关系。", "directed": true}, {"id": "e074", "source": "101", "target": "211", "type": "论文基线", "label": "平面 MAE 与受控 ROI 扩展", "evidence": "fMRI Scaling Study 讨论 CortexMAE，并在评估中作为对照；新扩展实验统一为 ROI LeJEPA。", "directed": true}, {"id": "e075", "source": "301", "target": "211", "type": "沿用或扩展", "label": "SIGReg 用于 fMRI 扩展实验", "evidence": "fMRI Scaling Study 方法明确使用 LeJEPA 的 SIGReg，目标改为 fMRI ROI 时序。", "directed": true}, {"id": "e076", "source": "113", "target": "211", "type": "同题并行", "label": "增加真实数据与分配算力", "evidence": "ReadyNeuro 改数据预处理与可用语料；Scaling Study 固定框架拆分预算变量。", "directed": false}, {"id": "e077", "source": "208", "target": "211", "type": "评估迁移", "label": "区分规模的计量单位", "evidence": "将节点/边规模的思路转为受试者、扫描、站点和 token 的对照；本图提出。", "directed": false}, {"id": "e078", "source": "211", "target": "213", "type": "同题并行", "label": "总样本量与域配比", "evidence": "前者在 fMRI 内分配模型与数据规模，后者估计不同 3D 影像域的非对称迁移。", "directed": false}, {"id": "e079", "source": "102", "target": "213", "type": "同题并行", "label": "真实院内数据与数据混合", "evidence": "一个研究院内常规数据训练，一个研究多域训练时应怎样分配数据。", "directed": false}, {"id": "e080", "source": "206", "target": "210", "type": "同题并行", "label": "多采样覆盖与难度自适应", "evidence": "独立生成多个候选和用 verifier 分配预算分别需要不同的选择条件。", "directed": false}, {"id": "e081", "source": "210", "target": "209", "type": "同题并行", "label": "推理预算和协作预算", "evidence": "单模型搜索预算分配与 Agent 架构配置都是计算分配问题。", "directed": false}, {"id": "e082", "source": "209", "target": "214", "type": "同题并行", "label": "协作者数及可调用技能数", "evidence": "分别考察协作拓扑和技能库大小、粒度、暴露策略。", "directed": false}, {"id": "e083", "source": "210", "target": "116", "type": "同题并行", "label": "每题推理与跨题保留编辑", "evidence": "推理搜索是单次计算；自重写设置用练习筛选编辑并保留权重变化。", "directed": false}, {"id": "e084", "source": "214", "target": "134", "type": "评估迁移", "label": "随预处理技能库扩展测错选", "evidence": "借用路由曲线和恢复率检查 NeuroPilot 类系统的大规模技能扩展，本图提出。", "directed": false}, {"id": "e085", "source": "209", "target": "107", "type": "评估迁移", "label": "同工具等算力比较 Agent 架构", "evidence": "把协调/独立的受控实验移植到神经模型编排，隔离外部工具差异。", "directed": false}, {"id": "e086", "source": "206", "target": "109", "type": "评估迁移", "label": "多尝试要计入验证质量", "evidence": "开列分析方案不等于证据成立，可量化候选覆盖和独立验证正确率，本图提出。", "directed": false}], "groups": [{"id": "A", "title": "fMRI 时序与生成", "subtitle": "采样、状态覆盖、结构条件和预测目标", "light": "#A6EFED", "color": "#14676C", "fill": "#EAF7F6", "ids": ["123", "122", "121", "309", "112", "117", "303"]}, {"id": "B", "title": "空间表示与临床数据", "subtitle": "ROI、4D 体素、平面图、原生空间与院内数据", "light": "#B6D7FF", "color": "#2D5E92", "fill": "#ECF3FD", "ids": ["120", "118", "119", "101", "106", "113", "102"]}, {"id": "C", "title": "脑连接组与临床解释", "subtitle": "跨图谱迁移、概念子图、语言增强和结构消融", "light": "#B9E2AE", "color": "#386743", "fill": "#EDF7EC", "ids": ["125", "115", "103", "305", "111", "130", "140"]}, {"id": "D", "title": "EEG 与多设备表征", "subtitle": "token 化、专家路由、潜预测及配对融合", "light": "#DCC8F5", "color": "#684988", "fill": "#F4EFF9", "ids": ["302", "114", "104", "304", "105", "307"]}, {"id": "E", "title": "脑信号与语言", "subtitle": "刺激解码、个体脑图、临床图文和研究图谱", "light": "#EDD0B4", "color": "#8C4D2E", "fill": "#FCF3EB", "ids": ["124", "129", "128", "137", "126", "127"]}, {"id": "F", "title": "神经影像与科研 Agent", "subtitle": "任务编排、工具验证、队列 QC 和主张审查", "light": "#FFD8A5", "color": "#7B521F", "fill": "#FBF4E7", "ids": ["135", "132", "107", "136", "133", "134", "108", "131", "138", "110", "109"]}, {"id": "G", "title": "可用信息与训练扩展", "subtitle": "样本难度、数据/参数预算、数据重复和跨域配比", "light": "#BEE2EC", "color": "#266177", "fill": "#E9F5F9", "ids": ["201", "202", "203", "205", "204", "207", "208", "211", "212", "213", "301"]}, {"id": "H", "title": "推理与 Agent 扩展", "subtitle": "测试时算力、协作拓扑、技能路由和持续编辑", "light": "#F1C9D4", "color": "#873E55", "fill": "#F9EEF1", "ids": ["206", "210", "209", "214", "116"]}], "types": {"沿用或扩展": ["#116E73", "", true], "论文基线": ["#665197", "7 4", true], "原文引用": ["#516775", "3 4", true], "同题并行": ["#708091", "3 4", false], "评估迁移": ["#9A5D22", "2 4", false]}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const seed=JSON.parse($("seed").textContent);
+const storeKey="literature-map-edit-v2";
+const paperFields={title:"图中简称",full:"论文完整标题",year:"年份",venue:"会议 / 期刊",question:"解决的问题",assumptions:"输入与假设",method:"核心机制",result:"论文验证",limit:"局限与验证边界",tech:"待验证的技术问题",scenario:"待验证的场景问题",source:"原文位置",url:"在线来源"};
+const groups=seed.groups;
+const types=seed.types;
+const archivedTitles=new Map(seed.papers.map(p=>[p.id,p.full.replace(/\s+/g," ").trim()]));
+const fullTitle=p=>p.full?.trim().replace(/\s+/g," ")||archivedTitles.get(p.id)||p.title;
+const venueAliases=[
+  ["NeurIPS Workshop",/\bNIPSW\b/i],["CVPR Findings",/\bCVPR-Findings\b/i],["EMNLP Findings",/\bEMNLP-Findings\b/i],
+  ["Nature Medicine",/\bNature\s*Medicine\b/i],["NeurIPS",/\b(?:NeurIPS|NIPS)\b/i],["ICLR",/\bICLR\b/i],
+  ["ICML",/\bICML\b/i],["MICCAI",/\bMICCAI\b/i],["CVPR",/\bCVPR\b/i],["TMI",/\bTMI\b/i],
+  ["ICASSP",/\bICASSP\b/i],["TPAMI",/\bTPAMI\b/i],["WACV Workshop",/\bWACVW\b/i],["WACV",/\bWACV\b/i],["BME",/\bBME\b/i],
+  ["EMNLP",/\bEMNLP\b/i],["Zenodo",/\bZenodo\b/i],["arXiv",/\barxiv\b/i],["bioRxiv",/\bbioRxiv\b/i],
+  ["Meta FAIR",/\bMeta\s+FAIR\b/i]
+];
+function inferVenue(p){return p.venue?.trim()||venueAliases.find(([,pattern])=>pattern.test(p.version||""))?.[0]||((/预印本/.test(p.version||""))?"预印本":"待补")}
+function inferYear(p){return String(p.year||String(p.version||"").match(/(?:19|20)\d{2}/)?.[0]||"待补")}
+function displayVenue(p){return p.venue?.trim()||inferVenue(p)}
+function displayYear(p){return p.year?String(p.year):inferYear(p)}
+function shortLabel(p){
+  const source=p.short?.trim()||String(fullTitle(p)).split(/\s+/).find(word=>word.length>2)||p.title;
+  const chars=Array.from(source);
+  return chars.length>10?chars.slice(0,9).join("")+"…":source;
+}
+let db=validate({papers:seed.papers,edges:seed.edges}), selected=null, editing=null, focus=false, zoom=1;
+let multiSelect=false, selectedPaperIds=new Set();
+try {
+  const saved=localStorage.getItem(storeKey);
+  if(saved) db=validate(JSON.parse(saved));
+} catch(error) {
+  say("浏览器未恢复已保存的编辑。可从导出的 JSON 恢复。");
+}
+function say(text){$("status").textContent=text}
+function validate(state){
+  if(!state||!Array.isArray(state.papers)||!Array.isArray(state.edges))throw Error("缺少 papers 或 edges");
+  const ids=new Set(), eids=new Set();
+  const papers=state.papers.map(p=>{
+    if(typeof p.id!=="string"||ids.has(p.id)||typeof p.title!=="string"||!p.title.trim()||!groups.some(g=>g.id===p.topic))throw Error("论文 ID、标题或主题无效");
+    ids.add(p.id);
+    const clean={id:p.id,topic:p.topic};
+    for(const key of [...Object.keys(paperFields),"short","version"])clean[key]=typeof p[key]==="string"?p[key]:"";
+    clean.year=String(p.year||clean.year||"");
+    clean.venue=String(p.venue||clean.venue||"");
+    if(!clean.year)clean.year=inferYear(p);
+    if(!clean.venue)clean.venue=inferVenue(p);
+    clean.links=Array.isArray(p.links)?p.links.filter(s=>typeof s==="string"&&/^\.\.\/.*\.pdf$/i.test(s)):[];
+    return clean;
+  });
+  const edges=state.edges.map(e=>{
+    if(typeof e.id!=="string"||eids.has(e.id)||!ids.has(e.source)||!ids.has(e.target)||e.source===e.target||!Object.hasOwn(types,e.type)||typeof e.label!=="string")throw Error("关系端点、类型或 ID 无效");
+    eids.add(e.id);
+    return {id:e.id,source:e.source,target:e.target,type:e.type,label:e.label,evidence:typeof e.evidence==="string"?e.evidence:"",directed:types[e.type][2]};
+  });
+  return {papers,edges};
+}
+function save(){
+  try{localStorage.setItem(storeKey,JSON.stringify(db));say("更改已保存在当前浏览器。可导出 JSON 备份。")}
+  catch(error){say("浏览器存储不可用。请导出 JSON 保存本次更改。")}
+}
+function el(tag,cls,text){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!=null)node.textContent=text;
+  return node;
+}
+function sv(tag,attrs,text){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!=null)node.textContent=text;
+  return node;
+}
+function button(text,fn,cls){
+  const node=el("button",cls,text);
+  node.type="button";node.addEventListener("click",fn);
+  return node;
+}
+function option(select,value,label){
+  const item=el("option","",label);item.value=value;select.append(item);
+}
+groups.forEach(g=>option($("topic"),g.id,g.title));
+for(const [name,[color,dash]] of Object.entries(types)){
+  option($("kind"),name,name);
+  const key=el("span"), line=el("i",dash?"dash":"");
+  line.style.borderColor=color;
+  key.append(line,document.createTextNode(name));$("legend").append(key);
+}
+const paper=id=>db.papers.find(p=>p.id===id);
+const relation=id=>db.edges.find(e=>e.id===id);
+const joins=id=>db.edges.filter(e=>e.source===id||e.target===id);
+const peer=(e,id)=>e.source===id?e.target:e.source;
+function setSelection(type,id){
+  if(editing&&!confirm("放弃表单里未保存的更改？"))return;
+  selected={type,id};editing=null;render();
+  if(matchMedia("(max-width:860px)").matches)$("detail").scrollIntoView({block:"nearest"});
+}
+function active(key){
+  if(selectedPaperIds.has(key))return true;
+  if(selected?.type==="paper")return selected.id===key;
+  if(selected?.type==="edge"){const e=relation(selected.id);return !!e&&(e.source===key||e.target===key)}
+  return false;
+}
+function togglePaperSelection(id){
+  if(selectedPaperIds.has(id))selectedPaperIds.delete(id);else selectedPaperIds.add(id);
+  selected=selectedPaperIds.has(id)?{type:"paper",id}:
+    selectedPaperIds.size?{type:"paper",id:selectedPaperIds.values().next().value}:null;
+  render();
+}
+const cardWidth=260, cardHeight=66;
+const sectionWidth=600, sectionGap=180, rowGap=172, margin=64;
+const slotHeight=91, firstCardY=76;
+
+function renderGraph(){
+  const view=$("graph");
+  const viewWidth=view.clientWidth||900;
+  const topic=$("topic").value;
+  const kind=$("kind").value;
+  const query=$("search").value.trim().toLowerCase();
+  const focusIds=focus?(multiSelect&&selectedPaperIds.size?new Set(selectedPaperIds):
+    selected?.type==="paper"?new Set([selected.id]):null):null;
+  const keep=focusIds?new Set(focusIds):null;
+  if(keep)for(const id of focusIds)for(const edge of joins(id))keep.add(peer(edge,id));
+  const allowed=db.papers.filter(p=>(!topic||p.topic===topic)&&(!keep||keep.has(p.id))&&
+    (!query||[p.title,p.short,fullTitle(p),p.year,displayVenue(p),p.question,p.method,p.source].some(s=>(s||"").toLowerCase().includes(query))));
+  const shown=groups.map(g=>({...g,papers:allowed.filter(p=>p.topic===g.id)})).filter(g=>g.papers.length);
+  const maxColumns=viewWidth>=1508?2:1;
+  const columns=Math.min(shown.length||1,maxColumns);
+  const rowHeights=[];
+  const candidate=new Map();
+  const width=2*margin+columns*sectionWidth+(columns-1)*sectionGap;
+  for(let i=0;i<shown.length;i+=columns){
+    const cardRows=Math.max(...shown.slice(i,i+columns).map(g=>Math.ceil(g.papers.length/2)));
+    rowHeights.push(firstCardY+(cardRows-1)*slotHeight+cardHeight+27);
+  }
+  const height=rowHeights.reduce((sum,h)=>sum+h+rowGap,2*margin-rowGap);
+  const displayHeight=Math.max(150,height);
+  const scale=zoom;
+  const svg=sv("svg",{viewBox:`0 0 ${width} ${displayHeight}`,width:Math.round(width*scale),height:Math.round(displayHeight*scale),
+    role:"group","aria-label":"点击论文方框或连线查看证据"});
+  const defs=sv("defs",{});
+  const typeNames=Object.keys(types);
+  typeNames.forEach((type,i)=>{
+    const [color,,directed]=types[type];
+    if(!directed)return;
+    const arrow=sv("marker",{id:"end-"+i,markerWidth:11,markerHeight:10,refX:10,refY:5,orient:"auto",markerUnits:"userSpaceOnUse"});
+    arrow.append(sv("path",{d:"M0,0 10,5 0,10z",fill:color}));
+    defs.append(arrow);
+  });
+  svg.append(defs);
+  const backgrounds=sv("g",{"aria-hidden":"true"});
+  let y=margin;
+  for(const [i,g] of shown.entries()){
+    const r=Math.floor(i/columns), c=i%columns;
+    const x=margin+c*(sectionWidth+sectionGap);
+    const section={x,y,h:rowHeights[r],row:r};
+    backgrounds.append(sv("rect",{x,y,width:sectionWidth,height:section.h,rx:12,fill:g.fill,stroke:"#d8e2e6"}));
+    backgrounds.append(sv("text",{x:x+24,y:y+28,fill:g.color,"font-size":17,class:"group-title"},g.title+"  ·  "+g.papers.length));
+    backgrounds.append(sv("text",{x:x+24,y:y+48,"font-size":12,class:"group-sub"},g.subtitle));
+    g.papers.forEach((p,j)=>{
+      const col=j%2;
+      candidate.set(p.id,{x:x+(col?320:20),y:y+firstCardY+Math.floor(j/2)*slotHeight,col,section,g,p});
+    });
+    if(c===columns-1)y+=section.h+rowGap;
+  }
+  svg.append(backgrounds);
+  if(!shown.length)svg.append(sv("text",{x:24,y:40,fill:"#536872","font-size":15},"没有匹配的论文"));
+
+  const visible=db.edges.filter(e=>candidate.has(e.source)&&candidate.has(e.target)&&
+    (!kind||e.type===kind)&&(!focusIds||focusIds.has(e.source)||focusIds.has(e.target)));
+  const marked=multiSelect?selectedPaperIds:new Set(selected?.type==="paper"?[selected.id]:[]);
+  const hot=e=>selected?.type==="edge"&&selected.id===e.id||
+    (marked.size>1?marked.has(e.source)&&marked.has(e.target):marked.size===1&&(e.source===marked.values().next().value||e.target===marked.values().next().value));
+  const warm=e=>marked.size>1&&(marked.has(e.source)!==marked.has(e.target));
+  const nodesWithActiveEdges=new Set(visible.filter(e=>hot(e)||warm(e)).flatMap(e=>[e.source,e.target]));
+  const ports=new Map();
+  const routes=visible.map(e=>{
+    const a=candidate.get(e.source), b=candidate.get(e.target);
+    const inner=a.section===b.section&&a.col!==b.col;
+    const sideA=inner?(a.col?-1:1):(a.col?1:-1);
+    const sideB=inner?(b.col?-1:1):(b.col?1:-1);
+    const from=assignPort(ports,a,sideA,b);
+    const to=assignPort(ports,b,sideB,a);
+    return {e,a,b,inner,from,to};
+  });
+  for(const list of ports.values()){
+    list.sort((a,b)=>a.other.y-b.other.y||a.other.x-b.other.x);
+    const step=Math.min(10,40/Math.max(1,list.length-1));
+    list.forEach((p,i)=>{
+      p.index=i;
+      p.y=p.node.y+cardHeight/2+(i-(list.length-1)/2)*step;
+    });
+  }
+  const orderedRoutes=[...routes.filter(r=>!hot(r.e)),...routes.filter(r=>hot(r.e))];
+  for(const r of orderedRoutes){
+    const {e,a,b,from,to}=r;
+    const activeLine=hot(e), relatedLine=warm(e);
+    const [color,dash]=types[e.type];
+    const d=routeEdge(r);
+    const direction=e.directed?" → ":" — ";
+    const dimmed=!!selected&&!activeLine&&!relatedLine;
+    const g=sv("g",{class:"edge-press",role:"button",tabindex:0,opacity:activeLine?1:relatedLine?0.42:(dimmed?0.09:0.58),
+      "aria-label":a.p.title+direction+b.p.title+" · "+e.label});
+    g.append(sv("path",{d,stroke:color,fill:"none","stroke-width":activeLine?3.2:relatedLine?2:1.6,"stroke-dasharray":dash,
+      "stroke-linecap":"round","stroke-linejoin":"round",...(e.directed?{"marker-end":"url(#end-"+typeNames.indexOf(e.type)+")"}:{})}));
+    g.append(sv("path",{d,stroke:"transparent",fill:"none","stroke-width":11}));
+    if(e.directed)g.append(sv("circle",{cx:from.x,cy:from.y,r:activeLine?3.1:2.3,fill:color,stroke:"#fff","stroke-width":1}));
+    g.append(sv("title",{},a.p.title+direction+b.p.title+" · "+e.type+" · "+e.label+" · "+e.evidence));
+    activate(g,()=>setSelection("edge",e.id));
+    svg.append(g);
+  }
+  for(const {x,y,g,p} of candidate.values()){
+    const neighbor=nodesWithActiveEdges.has(p.id)&&!active(p.id);
+    const metaLabel=displayYear(p)+" · "+displayVenue(p);
+    const node=sv("g",{class:neighbor?"paper neighbor":"paper",role:"button",tabindex:0,
+      "aria-label":shortLabel(p)+" · "+metaLabel+" · "+fullTitle(p),"aria-pressed":active(p.id),"data-paper-id":p.id});
+    node.append(sv("rect",{x,y,width:cardWidth,height:cardHeight,rx:8,fill:"#fff",stroke:"#c9d9df"}));
+    node.append(sv("circle",{cx:x+15,cy:y+21,r:4.8,fill:g.color}));
+    const text=sv("text",{class:"paper-name",x:x+28,y:y+25,"font-size":14,fill:"#1d2e37","font-weight":700},shortLabel(p));
+    node.append(text,sv("text",{class:"paper-meta",x:x+15,y:y+50,"font-size":12,fill:"#405863","font-weight":600},metaLabel),sv("title",{},fullTitle(p)+" · "+metaLabel));
+    activate(node,()=>{
+      if(multiSelect)togglePaperSelection(p.id);
+      else{selectedPaperIds.clear();setSelection("paper",p.id)}
+    });
+    svg.append(node);
+  }
+  view.replaceChildren(svg);
+  for(const text of svg.querySelectorAll(".paper-name")){
+    const maxWidth=cardWidth-40;
+    if(text.getComputedTextLength()<=maxWidth)continue;
+    const letters=Array.from(text.textContent);
+    while(letters.length){
+      letters.pop();
+      text.textContent=letters.join("")+"…";
+      if(text.getComputedTextLength()<=maxWidth)break;
+    }
+  }
+  const betweenCount=visible.filter(e=>marked.size>1&&marked.has(e.source)&&marked.has(e.target)).length;
+  const multiLabel=multiSelect?` · 已选 ${selectedPaperIds.size} 篇 · 所选论文间 ${betweenCount} 条关系`:"";
+  $("totals").textContent=`${db.papers.length} 篇论文 · ${db.edges.length} 条关系 · 当前显示 ${allowed.length} 篇 / ${visible.length} 条${multiLabel}`;
+}
+
+function assignPort(ports,node,side,other){
+  const port={node,side,other,x:node.x+(side===1?cardWidth:0)+side*5};
+  const key=node.p.id+"/"+side;
+  if(!ports.has(key))ports.set(key,[]);
+  ports.get(key).push(port);
+  return port;
+}
+
+function routeEdge({a,b,inner,from,to}){
+  const path=(...corners)=>[[from.x,from.y],...corners,[to.x,to.y]]
+    .map(([x,y],i)=>(i?"L":"M")+" "+x+" "+y).join(" ");
+  const lane=(from.index*3+to.index*5)%9-4;
+  if(a.section===b.section){
+    const track=inner?a.section.x+300+lane*3:
+      from.x+from.side*(8+(lane+4));
+    return path([track,from.y],[track,to.y]);
+  }
+  if(a.section.row===b.section.row&&Math.abs(a.section.x-b.section.x)===sectionWidth+sectionGap&&from.side!==to.side&&
+      (b.x-a.x)*from.side>0){
+    const track=(from.x+to.x)/2+lane*5;
+    return path([track,from.y],[track,to.y]);
+  }
+  const exit=p=>p.side===1?p.node.section.x+sectionWidth+12+p.index%6*4:p.node.section.x-12-p.index%6*4;
+  const lower=a.section.row>=b.section.row?b:a;
+  const top=a.section.row===b.section.row?lower.section.y:lower.section.y+lower.section.h;
+  const deck=a.section.row===b.section.row?top-22+lane*4:top+rowGap/2+lane*6;
+  const xA=exit(from), xB=exit(to);
+  if(Math.abs(a.section.row-b.section.row)<=1||a.section.x===b.section.x&&from.side===to.side){
+    return path([xA,from.y],[xA,deck],[xB,deck],[xB,to.y]);
+  }
+  const upper=a===lower?b:a;
+  const lowerDeck=upper.section.y-rowGap/2+lane*6;
+  const trunk=from.side===1&&to.side===1?
+    Math.max(a.section.x,b.section.x)+sectionWidth+33:
+    Math.min(a.section.x,b.section.x)-33;
+  const deckA=a===lower?deck:lowerDeck, deckB=b===lower?deck:lowerDeck;
+  return path([xA,from.y],[xA,deckA],[trunk,deckA],[trunk,deckB],[xB,deckB],[xB,to.y]);
+}
+function activate(node,fn){
+  node.addEventListener("click",fn);
+  node.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();fn()}
+  });
+}
+function heading(container,title,label){
+  if(label)container.append(el("p","tag",label));
+  container.append(el("h2","",title));
+}
+function field(container,title,text){
+  if(text)container.append(el("h3","",title),el("p","",text));
+}
+function renderDetail(){
+  const box=$("detail");
+  box.replaceChildren();
+  if(editing){renderForm(box);return}
+  if(!selected){
+    heading(box,"选择一篇论文");
+    box.append(el("p","","点击方框查看论文卡。点击连线查看依据。可以按主题或关系类型收窄。多选后使用“只看邻居”，查看所有已选论文及各自的一跳邻居。"));
+    field(box,"有向关系","箭头从前作指向后作。沿用或扩展、论文基线和普通引用各自标注。");
+    field(box,"并行研究与待验证思路","同题并行和评估迁移用于比较设计、证据或研究问题。");
+    return;
+  }
+  if(selected.type==="paper"){
+    const p=paper(selected.id);
+    if(!p)return;
+    heading(box,fullTitle(p),groups.find(g=>g.id===p.topic).title);
+    const meta=el("div","paper-meta");
+    meta.append(el("span","","年份 · "+displayYear(p)),el("span","","会议 / 期刊 · "+displayVenue(p)));
+    box.append(meta);
+    if(multiSelect){
+      const links=db.edges.filter(e=>selectedPaperIds.has(e.source)&&selectedPaperIds.has(e.target));
+      box.append(el("h3","","多选关系 · "+selectedPaperIds.size+" 篇 · "+links.length+" 条相连关系"));
+      box.append(el("p","","已选论文之间的关系会突出显示，单端相连的关系会半透明显示。点击已选方框可取消选择。"));
+      const chosen=el("div","selection-list");
+      for(const id of selectedPaperIds){
+        const item=paper(id);
+        if(item)chosen.append(button(shortLabel(item),()=>{selected={type:"paper",id};render()}));
+      }
+      box.append(chosen);
+    }
+    const tools=el("div","tools");
+    tools.append(button("编辑论文卡",()=>start("paper",p.id),"primary"),
+      button("连到另一篇",()=>start("edge",null,p.id)));
+    box.append(tools);
+    for(const [key,label] of Object.entries(paperFields)){
+      if(!["title","full","year","venue","url"].includes(key))field(box,label,p[key]);
+    }
+    const links=el("div","sources");
+    for(const [i,url] of (p.links||[]).entries()){
+      if(/^\.\.\/.*\.pdf$/i.test(url))addLink(links,url,i?"项目 PDF · 审稿版本":"打开项目 PDF");
+    }
+    if(/^https?:\/\//i.test(p.url||""))addLink(links,p.url,"打开在线来源");
+    box.append(links);
+    const related=joins(p.id);
+    if(related.length){
+      box.append(el("h3","","直接关系 · "+related.length));
+      const ns=el("div","neighbors");
+      for(const e of related){
+        const b=button((e.directed?(e.source===p.id?"→ ":"← "):"")+paper(peer(e,p.id)).title,()=>setSelection("edge",e.id));
+        b.append(el("small","",e.type+" · "+e.label));
+        ns.append(b);
+      }
+      box.append(ns);
+    }
+    return;
+  }
+  const e=relation(selected.id);
+  if(!e)return;
+  heading(box,e.label,e.type);
+  const tools=el("div","tools");
+  tools.append(button("编辑关系",()=>start("edge",e.id),"primary"),
+    button(paper(e.source).title,()=>setSelection("paper",e.source)),
+    button(paper(e.target).title,()=>setSelection("paper",e.target)));
+  box.append(tools);
+  field(box,"关系依据",e.evidence);
+}
+function addLink(box,href,label){
+  const a=el("a","",label);a.href=href;a.target="_blank";a.rel="noopener noreferrer";box.append(a);
+}
+function start(type,id,source){
+  if(editing&&!confirm("放弃表单里未保存的更改？"))return;
+  editing={type,id,source};renderDetail();
+  $("detail").querySelector("input,select")?.focus();
+  if(matchMedia("(max-width:860px)").matches)$("detail").scrollIntoView({block:"nearest"});
+}
+function newId(){
+  return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+function renderForm(container){
+  const {type,id,source}=editing;
+  const isPaper=type==="paper";
+  const old=id?(isPaper?paper(id):relation(id)):null;
+  heading(container,(id?"编辑":"添加")+(isPaper?"论文":"关系"));
+  const form=el("form"), tools=el("div","tools");
+  if(isPaper){
+    input(form,"title","论文名",old?.title,"text",true);
+    select(form,"topic","主题",groups.map(g=>[g.id,g.title]),old?.topic||$("topic").value);
+    for(const [key,label] of Object.entries(paperFields)){
+      if(key!=="title")input(form,key,label,old?.[key],key==="url"?"url":key==="year"?"text":"textarea");
+    }
+  }else{
+    const options=db.papers.map(p=>[p.id,p.title]);
+    select(form,"source","起点论文",options,old?.source||source);
+    select(form,"target","终点论文",options,old?.target);
+    select(form,"type","关系类型",Object.keys(types).map(t=>[t,t]),old?.type||"同题并行");
+    input(form,"label","箭头标签",old?.label,"text",true);
+    input(form,"evidence","关系依据",old?.evidence,"textarea");
+  }
+  const submit=el("button","primary","保存");submit.type="submit";
+  tools.append(submit,button("取消",()=>{editing=null;renderDetail()}));
+  if(id)tools.append(button(isPaper?"删除论文":"删除连线",()=>{
+    if(!confirm(isPaper?"删除论文及所有相连关系？":"删除这条连线？"))return;
+    if(isPaper){
+      db.papers=db.papers.filter(p=>p.id!==id);
+      db.edges=db.edges.filter(e=>e.source!==id&&e.target!==id);
+    }else db.edges=db.edges.filter(e=>e.id!==id);
+    selectedPaperIds.delete(id);
+    const nextSelected=selectedPaperIds.values().next().value;
+    selected=nextSelected?{type:"paper",id:nextSelected}:null;editing=null;focus=false;save();render();
+  }));
+  form.append(tools);container.append(form);
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const values=Object.fromEntries(Array.from(new FormData(form),([k,v])=>[k,v.trim()]));
+    if(isPaper&&!values.title){say("请输入论文名。");return}
+    if(!isPaper&&(values.source===values.target||!values.label)){say("请填写关系标签，并选择两篇不同的论文。");return}
+    const ident=id||newId();
+    const item={...old,...values,id:ident};
+    if(isPaper&&item.title!==old?.title)item.short=item.title;
+    if(isPaper&&multiSelect)selectedPaperIds.add(ident);
+    if(!isPaper)item.directed=types[item.type][2];
+    const array=isPaper?db.papers:db.edges;
+    if(id)array[array.findIndex(d=>d.id===id)]=item; else array.push(item);
+    selected={type,id:ident};editing=null;save();render();
+  });
+}
+function select(form,name,label,values,value){
+  const wrap=el("label","",label),node=el("select");node.name=name;
+  for(const [key,title] of values)option(node,key,title);
+  if(value)node.value=value;wrap.append(node);form.append(wrap);
+}
+function input(form,name,label,value,type="text",required=false){
+  const wrap=el("label","",label),node=el(type==="textarea"?"textarea":"input");
+  if(type!=="textarea")node.type=type;
+  node.name=name;node.value=value||"";node.required=required;wrap.append(node);form.append(wrap);
+}
+function render(){
+  $("focus").disabled=selected?.type!=="paper";
+  $("focus").setAttribute("aria-pressed",String(focus&&selected?.type==="paper"));
+  $("multi-select").setAttribute("aria-pressed",String(multiSelect));
+  renderGraph();renderDetail();
+}
+["topic","kind"].forEach(id=>$(id).addEventListener("change",renderGraph));
+$("search").addEventListener("input",renderGraph);
+$("focus").addEventListener("click",()=>{focus=!focus;render()});
+$("multi-select").addEventListener("click",()=>{
+  multiSelect=!multiSelect;
+  if(multiSelect){if(selected?.type==="paper")selectedPaperIds.add(selected.id)}
+  else{
+    selectedPaperIds.clear();
+    selected=selected?.type==="paper"?selected:null;
+  }
+  render();
+});
+$("smaller").addEventListener("click",()=>{zoom=Math.max(.75,zoom/1.25);renderGraph()});
+$("larger").addEventListener("click",()=>{zoom=Math.min(3,zoom*1.25);renderGraph()});
+$("fit").addEventListener("click",()=>{zoom=1;renderGraph()});
+$("new-paper").addEventListener("click",()=>start("paper"));
+$("new-edge").addEventListener("click",()=>{if(db.papers.length<2)say("添加关系前需要两篇论文。");else start("edge")});
+$("import").addEventListener("click",()=>$("upload").click());
+$("upload").addEventListener("change",async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try{
+    const next=validate(JSON.parse(await file.text()));
+    if(confirm("用这个 JSON 替换当前图谱？")){db=next;selected=null;editing=null;focus=false;selectedPaperIds.clear();multiSelect=false;save();render()}
+  }catch(error){say("导入失败。"+error.message)}
+  event.target.value="";
+});
+$("export").addEventListener("click",()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+  const a=el("a");a.href=url;a.download="research-literature.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  say("已发起 JSON 下载。");
+});
+let resize;
+window.addEventListener("resize",()=>{clearTimeout(resize);resize=setTimeout(renderGraph,100)});
+render();
+</script>
+</html>

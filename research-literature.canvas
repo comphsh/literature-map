@@ -1,0 +1,1546 @@
+{
+  "nodes": [
+    {
+      "id": "group-A",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 1010,
+      "height": 1160,
+      "label": "fMRI 时序与生成 · 7 篇",
+      "color": "#14676C"
+    },
+    {
+      "id": "paper-123",
+      "type": "file",
+      "x": 37,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/123-brainlm.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "paper-122",
+      "type": "file",
+      "x": 525,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/122-brain-jepa.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "paper-121",
+      "type": "file",
+      "x": 37,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/121-brain-harmony.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "paper-309",
+      "type": "file",
+      "x": 525,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/309-brainworld.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "paper-112",
+      "type": "file",
+      "x": 37,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/112-brainmoe-fmri.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "paper-117",
+      "type": "file",
+      "x": 525,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/117-brain-dit.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "paper-303",
+      "type": "file",
+      "x": 37,
+      "y": 594,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/303-multi-scale-masking-vicreg.md",
+      "color": "#A6EFED"
+    },
+    {
+      "id": "group-B",
+      "type": "group",
+      "x": 1060,
+      "y": 0,
+      "width": 1010,
+      "height": 1160,
+      "label": "空间表示与临床数据 · 7 篇",
+      "color": "#2D5E92"
+    },
+    {
+      "id": "paper-120",
+      "type": "file",
+      "x": 1097,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/120-neurostorm.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "paper-118",
+      "type": "file",
+      "x": 1585,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/118-omni-fmri.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "paper-119",
+      "type": "file",
+      "x": 1097,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/119-slim-brain.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "paper-101",
+      "type": "file",
+      "x": 1585,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/101-cortexmae-brainmarks.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "paper-106",
+      "type": "file",
+      "x": 1097,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/106-flatclip.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "paper-113",
+      "type": "file",
+      "x": 1585,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/113-readyneuro-cortexmae.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "paper-102",
+      "type": "file",
+      "x": 1097,
+      "y": 594,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/102-neurovfm.md",
+      "color": "#B6D7FF"
+    },
+    {
+      "id": "group-C",
+      "type": "group",
+      "x": 2120,
+      "y": 0,
+      "width": 1010,
+      "height": 1160,
+      "label": "脑连接组与临床解释 · 7 篇",
+      "color": "#386743"
+    },
+    {
+      "id": "paper-125",
+      "type": "file",
+      "x": 2157,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/125-brainmass.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "paper-115",
+      "type": "file",
+      "x": 2645,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/115-braingfm.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "paper-103",
+      "type": "file",
+      "x": 2157,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/103-mv-brainfm.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "paper-305",
+      "type": "file",
+      "x": 2645,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/305-areion.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "paper-111",
+      "type": "file",
+      "x": 2157,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/111-conceptneuro.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "paper-130",
+      "type": "file",
+      "x": 2645,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/130-bleg.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "paper-140",
+      "type": "file",
+      "x": 2157,
+      "y": 594,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/140-surface-cues-over-structure.md",
+      "color": "#B9E2AE"
+    },
+    {
+      "id": "group-D",
+      "type": "group",
+      "x": 3180,
+      "y": 0,
+      "width": 1010,
+      "height": 1160,
+      "label": "EEG 与多设备表征 · 6 篇",
+      "color": "#684988"
+    },
+    {
+      "id": "paper-302",
+      "type": "file",
+      "x": 3217,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/302-neurolm.md",
+      "color": "#DCC8F5"
+    },
+    {
+      "id": "paper-114",
+      "type": "file",
+      "x": 3705,
+      "y": 69,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/114-brainmoe-eeg.md",
+      "color": "#DCC8F5"
+    },
+    {
+      "id": "paper-104",
+      "type": "file",
+      "x": 3217,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/104-neurorvq.md",
+      "color": "#DCC8F5"
+    },
+    {
+      "id": "paper-304",
+      "type": "file",
+      "x": 3705,
+      "y": 244,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/304-laya.md",
+      "color": "#DCC8F5"
+    },
+    {
+      "id": "paper-105",
+      "type": "file",
+      "x": 3217,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/105-brain-of.md",
+      "color": "#DCC8F5"
+    },
+    {
+      "id": "paper-307",
+      "type": "file",
+      "x": 3705,
+      "y": 419,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/307-universal-brain-model.md",
+      "color": "#DCC8F5"
+    },
+    {
+      "id": "group-E",
+      "type": "group",
+      "x": 0,
+      "y": 1310,
+      "width": 1010,
+      "height": 1160,
+      "label": "脑信号与语言 · 6 篇",
+      "color": "#8C4D2E"
+    },
+    {
+      "id": "paper-124",
+      "type": "file",
+      "x": 37,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/124-brainchat.md",
+      "color": "#EDD0B4"
+    },
+    {
+      "id": "paper-129",
+      "type": "file",
+      "x": 525,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/129-fmri-lm.md",
+      "color": "#EDD0B4"
+    },
+    {
+      "id": "paper-128",
+      "type": "file",
+      "x": 37,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/128-fcn-llm.md",
+      "color": "#EDD0B4"
+    },
+    {
+      "id": "paper-137",
+      "type": "file",
+      "x": 525,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/137-brainagent-neurographs.md",
+      "color": "#EDD0B4"
+    },
+    {
+      "id": "paper-126",
+      "type": "file",
+      "x": 37,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/126-neurovlm.md",
+      "color": "#EDD0B4"
+    },
+    {
+      "id": "paper-127",
+      "type": "file",
+      "x": 525,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/127-neurovlm-ad.md",
+      "color": "#EDD0B4"
+    },
+    {
+      "id": "group-F",
+      "type": "group",
+      "x": 1060,
+      "y": 1310,
+      "width": 1010,
+      "height": 1160,
+      "label": "神经影像与科研 Agent · 11 篇",
+      "color": "#7B521F"
+    },
+    {
+      "id": "paper-135",
+      "type": "file",
+      "x": 1097,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/135-trustworthy-bac.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-132",
+      "type": "file",
+      "x": 1585,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/132-brainagent.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-107",
+      "type": "file",
+      "x": 1097,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/107-ns-copilot.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-136",
+      "type": "file",
+      "x": 1585,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/136-fm-as-tools.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-133",
+      "type": "file",
+      "x": 1097,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/133-neuroagent.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-134",
+      "type": "file",
+      "x": 1585,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/134-neuropilot.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-108",
+      "type": "file",
+      "x": 1097,
+      "y": 1904,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/108-medmcp.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-131",
+      "type": "file",
+      "x": 1585,
+      "y": 1904,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/131-cyberneuro.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-138",
+      "type": "file",
+      "x": 1097,
+      "y": 2079,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/138-medicalmlomni.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-110",
+      "type": "file",
+      "x": 1585,
+      "y": 2079,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/110-brainpilot.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "paper-109",
+      "type": "file",
+      "x": 1097,
+      "y": 2254,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/109-brain-researcher.md",
+      "color": "#FFD8A5"
+    },
+    {
+      "id": "group-G",
+      "type": "group",
+      "x": 2120,
+      "y": 1310,
+      "width": 1010,
+      "height": 1160,
+      "label": "可用信息与训练扩展 · 11 篇",
+      "color": "#266177"
+    },
+    {
+      "id": "paper-201",
+      "type": "file",
+      "x": 2157,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/201-v-information.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-202",
+      "type": "file",
+      "x": 2645,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/202-pvi-dataset-difficulty.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-203",
+      "type": "file",
+      "x": 2157,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/203-chinchilla.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-205",
+      "type": "file",
+      "x": 2645,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/205-data-constrained-scaling.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-204",
+      "type": "file",
+      "x": 2157,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/204-textbooks-are-all-you-need.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-207",
+      "type": "file",
+      "x": 2645,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/207-llama-3.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-208",
+      "type": "file",
+      "x": 2157,
+      "y": 1904,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/208-graph-scaling-laws.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-211",
+      "type": "file",
+      "x": 2645,
+      "y": 1904,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/211-fmri-scaling-study.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-212",
+      "type": "file",
+      "x": 2157,
+      "y": 2079,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/212-ehr-scaling-laws.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-213",
+      "type": "file",
+      "x": 2645,
+      "y": 2079,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/213-3d-medical-scaling.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "paper-301",
+      "type": "file",
+      "x": 2157,
+      "y": 2254,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/301-lejepa.md",
+      "color": "#BEE2EC"
+    },
+    {
+      "id": "group-H",
+      "type": "group",
+      "x": 3180,
+      "y": 1310,
+      "width": 1010,
+      "height": 1160,
+      "label": "推理与 Agent 扩展 · 5 篇",
+      "color": "#873E55"
+    },
+    {
+      "id": "paper-206",
+      "type": "file",
+      "x": 3217,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/206-large-language-monkeys.md",
+      "color": "#F1C9D4"
+    },
+    {
+      "id": "paper-210",
+      "type": "file",
+      "x": 3705,
+      "y": 1379,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/210-optimal-test-time-compute.md",
+      "color": "#F1C9D4"
+    },
+    {
+      "id": "paper-209",
+      "type": "file",
+      "x": 3217,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/209-scaling-agent-systems.md",
+      "color": "#F1C9D4"
+    },
+    {
+      "id": "paper-214",
+      "type": "file",
+      "x": 3705,
+      "y": 1554,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/214-scaling-laws-of-skills.md",
+      "color": "#F1C9D4"
+    },
+    {
+      "id": "paper-116",
+      "type": "file",
+      "x": 3217,
+      "y": 1729,
+      "width": 449,
+      "height": 146,
+      "file": "paper_name/全局观/literature-map/papers/116-llm-self-rewriting.md",
+      "color": "#F1C9D4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e001",
+      "fromNode": "paper-123",
+      "toNode": "paper-122",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "波形目标改为潜预测",
+      "color": "#116E73"
+    },
+    {
+      "id": "e002",
+      "fromNode": "paper-122",
+      "toNode": "paper-121",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "TAPE 适配异质 TR",
+      "color": "#116E73"
+    },
+    {
+      "id": "e003",
+      "fromNode": "paper-121",
+      "toNode": "paper-309",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "融合表征与未来生成",
+      "color": "#665197"
+    },
+    {
+      "id": "e004",
+      "fromNode": "paper-112",
+      "toNode": "paper-117",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "多状态专家与扩散",
+      "color": "#708091"
+    },
+    {
+      "id": "e005",
+      "fromNode": "paper-117",
+      "toNode": "paper-309",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "toEnd": "none",
+      "label": "扩散表征与滚动生成",
+      "color": "#708091"
+    },
+    {
+      "id": "e006",
+      "fromNode": "paper-122",
+      "toNode": "paper-303",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "多尺度掩码与 VICReg",
+      "color": "#116E73"
+    },
+    {
+      "id": "e007",
+      "fromNode": "paper-301",
+      "toNode": "paper-303",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "分布约束的理论动机",
+      "color": "#516775"
+    },
+    {
+      "id": "e008",
+      "fromNode": "paper-122",
+      "toNode": "paper-118",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ROI 时序与体素",
+      "color": "#665197"
+    },
+    {
+      "id": "e009",
+      "fromNode": "paper-120",
+      "toNode": "paper-118",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "体素骨干与动态分块",
+      "color": "#665197"
+    },
+    {
+      "id": "e010",
+      "fromNode": "paper-122",
+      "toNode": "paper-119",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ROI JEPA 与 4D Hiera-JEPA",
+      "color": "#665197"
+    },
+    {
+      "id": "e011",
+      "fromNode": "paper-119",
+      "toNode": "paper-117",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "选窗 JEPA 与扩散",
+      "color": "#665197"
+    },
+    {
+      "id": "e012",
+      "fromNode": "paper-118",
+      "toNode": "paper-119",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "空间分块与时间选窗",
+      "color": "#708091"
+    },
+    {
+      "id": "e013",
+      "fromNode": "paper-120",
+      "toNode": "paper-101",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "4D 体积与平面图",
+      "color": "#665197"
+    },
+    {
+      "id": "e014",
+      "fromNode": "paper-118",
+      "toNode": "paper-106",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "体素预训练与冻结视觉",
+      "color": "#665197"
+    },
+    {
+      "id": "e015",
+      "fromNode": "paper-101",
+      "toNode": "paper-106",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "平面图上的两种骨干",
+      "color": "#516775"
+    },
+    {
+      "id": "e016",
+      "fromNode": "paper-101",
+      "toNode": "paper-113",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "CortexMAE 迁到原生空间",
+      "color": "#116E73"
+    },
+    {
+      "id": "e017",
+      "fromNode": "paper-120",
+      "toNode": "paper-113",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "原生与模板空间建模",
+      "color": "#665197"
+    },
+    {
+      "id": "e018",
+      "fromNode": "paper-102",
+      "toNode": "paper-120",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "toEnd": "none",
+      "label": "临床 MRI/CT 与临床 fMRI",
+      "color": "#708091"
+    },
+    {
+      "id": "e019",
+      "fromNode": "paper-118",
+      "toNode": "paper-309",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "功能表征用于生成对照",
+      "color": "#665197"
+    },
+    {
+      "id": "e020",
+      "fromNode": "paper-125",
+      "toNode": "paper-121",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "静态 FC 与异质 TR 动态",
+      "color": "#665197"
+    },
+    {
+      "id": "e021",
+      "fromNode": "paper-125",
+      "toNode": "paper-103",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "静态连接预训练对照",
+      "color": "#665197"
+    },
+    {
+      "id": "e022",
+      "fromNode": "paper-125",
+      "toNode": "paper-115",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "连接组预训练与脑图提示",
+      "color": "#665197"
+    },
+    {
+      "id": "e023",
+      "fromNode": "paper-115",
+      "toNode": "paper-103",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "提示适配与多视图一致性",
+      "color": "#665197"
+    },
+    {
+      "id": "e024",
+      "fromNode": "paper-115",
+      "toNode": "paper-305",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "多图谱训练与未见图谱",
+      "color": "#665197"
+    },
+    {
+      "id": "e025",
+      "fromNode": "paper-103",
+      "toNode": "paper-305",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "同人视图对齐与脑区上下文",
+      "color": "#516775"
+    },
+    {
+      "id": "e026",
+      "fromNode": "paper-111",
+      "toNode": "paper-130",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "子图概念与语言增强",
+      "color": "#708091"
+    },
+    {
+      "id": "e027",
+      "fromNode": "paper-130",
+      "toNode": "paper-140",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "脑图增强与线索消融",
+      "color": "#516775"
+    },
+    {
+      "id": "e028",
+      "fromNode": "paper-128",
+      "toNode": "paper-140",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "连接组对齐与线索消融",
+      "color": "#516775"
+    },
+    {
+      "id": "e029",
+      "fromNode": "paper-137",
+      "toNode": "paper-140",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "图检索推理与结构识别",
+      "color": "#516775"
+    },
+    {
+      "id": "e030",
+      "fromNode": "paper-111",
+      "toNode": "paper-140",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "置乱概念名及真实子图",
+      "color": "#9A5D22"
+    },
+    {
+      "id": "e031",
+      "fromNode": "paper-130",
+      "toNode": "paper-137",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "语言增强与检索推理",
+      "color": "#516775"
+    },
+    {
+      "id": "e032",
+      "fromNode": "paper-115",
+      "toNode": "paper-128",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "脑图提示与语言交互",
+      "color": "#516775"
+    },
+    {
+      "id": "e033",
+      "fromNode": "paper-125",
+      "toNode": "paper-128",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "连接组编码到图级指令",
+      "color": "#516775"
+    },
+    {
+      "id": "e034",
+      "fromNode": "paper-125",
+      "toNode": "paper-129",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "静态连接与时序 token",
+      "color": "#665197"
+    },
+    {
+      "id": "e035",
+      "fromNode": "paper-122",
+      "toNode": "paper-129",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "神经预测与语言联合目标",
+      "color": "#665197"
+    },
+    {
+      "id": "e036",
+      "fromNode": "paper-302",
+      "toNode": "paper-129",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "EEG token 与 fMRI token",
+      "color": "#516775"
+    },
+    {
+      "id": "e037",
+      "fromNode": "paper-124",
+      "toNode": "paper-129",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "刺激描述与通用指令",
+      "color": "#708091"
+    },
+    {
+      "id": "e038",
+      "fromNode": "paper-129",
+      "toNode": "paper-128",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "时序语言化与连接组语言化",
+      "color": "#708091"
+    },
+    {
+      "id": "e039",
+      "fromNode": "paper-126",
+      "toNode": "paper-127",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "研究脑图与结构 MRI",
+      "color": "#708091"
+    },
+    {
+      "id": "e040",
+      "fromNode": "paper-126",
+      "toNode": "paper-129",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "文献统计图与个体时序",
+      "color": "#708091"
+    },
+    {
+      "id": "e041",
+      "fromNode": "paper-128",
+      "toNode": "paper-137",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "指令微调与工具检索",
+      "color": "#708091"
+    },
+    {
+      "id": "e042",
+      "fromNode": "paper-114",
+      "toNode": "paper-112",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "通道专家与认知专家",
+      "color": "#708091"
+    },
+    {
+      "id": "e043",
+      "fromNode": "paper-302",
+      "toNode": "paper-104",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "文本对齐与信号保真",
+      "color": "#708091"
+    },
+    {
+      "id": "e044",
+      "fromNode": "paper-302",
+      "toNode": "paper-304",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "语言 token 与冻结潜表征",
+      "color": "#708091"
+    },
+    {
+      "id": "e045",
+      "fromNode": "paper-301",
+      "toNode": "paper-304",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "LeJEPA 和 SIGReg 迁到 EEG",
+      "color": "#116E73"
+    },
+    {
+      "id": "e046",
+      "fromNode": "paper-304",
+      "toNode": "paper-105",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "潜预测 EEG 与多模态时频重建",
+      "color": "#708091"
+    },
+    {
+      "id": "e047",
+      "fromNode": "paper-114",
+      "toNode": "paper-105",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "通道层和多模态专家",
+      "color": "#708091"
+    },
+    {
+      "id": "e048",
+      "fromNode": "paper-121",
+      "toNode": "paper-105",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "T1–fMRI 与功能信号联合",
+      "color": "#665197"
+    },
+    {
+      "id": "e049",
+      "fromNode": "paper-105",
+      "toNode": "paper-307",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "三模态与五设备",
+      "color": "#665197"
+    },
+    {
+      "id": "e050",
+      "fromNode": "paper-104",
+      "toNode": "paper-307",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "RVQ tokenizer 与多设备模型",
+      "color": "#516775"
+    },
+    {
+      "id": "e051",
+      "fromNode": "paper-302",
+      "toNode": "paper-107",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "EEG 模型与工具编排",
+      "color": "#516775"
+    },
+    {
+      "id": "e052",
+      "fromNode": "paper-123",
+      "toNode": "paper-136",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "BrainLM 封装为分析工具",
+      "color": "#116E73"
+    },
+    {
+      "id": "e053",
+      "fromNode": "paper-118",
+      "toNode": "paper-136",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "Omni-fMRI 封装为体素工具",
+      "color": "#116E73"
+    },
+    {
+      "id": "e054",
+      "fromNode": "paper-135",
+      "toNode": "paper-132",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "协同议程与脑信号执行",
+      "color": "#708091"
+    },
+    {
+      "id": "e055",
+      "fromNode": "paper-132",
+      "toNode": "paper-107",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "信号管线与预训练模型路由",
+      "color": "#708091"
+    },
+    {
+      "id": "e056",
+      "fromNode": "paper-107",
+      "toNode": "paper-136",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "模型编排与 fMRI 空间接口",
+      "color": "#708091"
+    },
+    {
+      "id": "e057",
+      "fromNode": "paper-136",
+      "toNode": "paper-108",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "模型服务与可分发影像工具",
+      "color": "#708091"
+    },
+    {
+      "id": "e058",
+      "fromNode": "paper-133",
+      "toNode": "paper-134",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "端到端交互与队列级预处理",
+      "color": "#708091"
+    },
+    {
+      "id": "e059",
+      "fromNode": "paper-134",
+      "toNode": "paper-131",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "大规模 QC 与隐私工作台",
+      "color": "#708091"
+    },
+    {
+      "id": "e060",
+      "fromNode": "paper-108",
+      "toNode": "paper-131",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "MCP provenance 与私有队列",
+      "color": "#708091"
+    },
+    {
+      "id": "e061",
+      "fromNode": "paper-108",
+      "toNode": "paper-138",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "重放已选工具与搜索管线",
+      "color": "#708091"
+    },
+    {
+      "id": "e062",
+      "fromNode": "paper-133",
+      "toNode": "paper-110",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "影像分析链与科研任务链",
+      "color": "#708091"
+    },
+    {
+      "id": "e063",
+      "fromNode": "paper-110",
+      "toNode": "paper-109",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "流程可追溯与主张可辩护",
+      "color": "#708091"
+    },
+    {
+      "id": "e064",
+      "fromNode": "paper-131",
+      "toNode": "paper-109",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "执行核查与科学主张核查",
+      "color": "#708091"
+    },
+    {
+      "id": "e065",
+      "fromNode": "paper-137",
+      "toNode": "paper-132",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "同名工作：脑图与信号",
+      "color": "#708091"
+    },
+    {
+      "id": "e066",
+      "fromNode": "paper-201",
+      "toNode": "paper-202",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "V-信息到点态难度",
+      "color": "#116E73"
+    },
+    {
+      "id": "e067",
+      "fromNode": "paper-202",
+      "toNode": "paper-211",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "量化训练样本的可用信息",
+      "color": "#9A5D22"
+    },
+    {
+      "id": "e068",
+      "fromNode": "paper-203",
+      "toNode": "paper-205",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "唯一 token 到重复数据",
+      "color": "#116E73"
+    },
+    {
+      "id": "e069",
+      "fromNode": "paper-204",
+      "toNode": "paper-205",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "数据质量与重复量",
+      "color": "#708091"
+    },
+    {
+      "id": "e070",
+      "fromNode": "paper-203",
+      "toNode": "paper-207",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "预算分配与实训拟合",
+      "color": "#516775"
+    },
+    {
+      "id": "e071",
+      "fromNode": "paper-203",
+      "toNode": "paper-208",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "token 与图节点/边",
+      "color": "#708091"
+    },
+    {
+      "id": "e072",
+      "fromNode": "paper-203",
+      "toNode": "paper-212",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "语言 token 与患者事件",
+      "color": "#708091"
+    },
+    {
+      "id": "e073",
+      "fromNode": "paper-203",
+      "toNode": "paper-211",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "等算力分配迁到 fMRI",
+      "color": "#516775"
+    },
+    {
+      "id": "e074",
+      "fromNode": "paper-101",
+      "toNode": "paper-211",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "平面 MAE 与受控 ROI 扩展",
+      "color": "#665197"
+    },
+    {
+      "id": "e075",
+      "fromNode": "paper-301",
+      "toNode": "paper-211",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "SIGReg 用于 fMRI 扩展实验",
+      "color": "#116E73"
+    },
+    {
+      "id": "e076",
+      "fromNode": "paper-113",
+      "toNode": "paper-211",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "增加真实数据与分配算力",
+      "color": "#708091"
+    },
+    {
+      "id": "e077",
+      "fromNode": "paper-208",
+      "toNode": "paper-211",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "区分规模的计量单位",
+      "color": "#9A5D22"
+    },
+    {
+      "id": "e078",
+      "fromNode": "paper-211",
+      "toNode": "paper-213",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "none",
+      "label": "总样本量与域配比",
+      "color": "#708091"
+    },
+    {
+      "id": "e079",
+      "fromNode": "paper-102",
+      "toNode": "paper-213",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "真实院内数据与数据混合",
+      "color": "#708091"
+    },
+    {
+      "id": "e080",
+      "fromNode": "paper-206",
+      "toNode": "paper-210",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "多采样覆盖与难度自适应",
+      "color": "#708091"
+    },
+    {
+      "id": "e081",
+      "fromNode": "paper-210",
+      "toNode": "paper-209",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "推理预算和协作预算",
+      "color": "#708091"
+    },
+    {
+      "id": "e082",
+      "fromNode": "paper-209",
+      "toNode": "paper-214",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "协作者数及可调用技能数",
+      "color": "#708091"
+    },
+    {
+      "id": "e083",
+      "fromNode": "paper-210",
+      "toNode": "paper-116",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "每题推理与跨题保留编辑",
+      "color": "#708091"
+    },
+    {
+      "id": "e084",
+      "fromNode": "paper-214",
+      "toNode": "paper-134",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "随预处理技能库扩展测错选",
+      "color": "#9A5D22"
+    },
+    {
+      "id": "e085",
+      "fromNode": "paper-209",
+      "toNode": "paper-107",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "同工具等算力比较 Agent 架构",
+      "color": "#9A5D22"
+    },
+    {
+      "id": "e086",
+      "fromNode": "paper-206",
+      "toNode": "paper-109",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "none",
+      "label": "多尝试要计入验证质量",
+      "color": "#9A5D22"
+    }
+  ]
+}
