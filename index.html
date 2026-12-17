@@ -111,9 +111,31 @@ function inferYear(p){return String(p.year||String(p.version||"").match(/(?:19|2
 function displayVenue(p){return p.venue?.trim()||inferVenue(p)}
 function displayYear(p){return p.year?String(p.year):inferYear(p)}
 function shortLabel(p){
-  const source=p.short?.trim()||String(fullTitle(p)).split(/\s+/).find(word=>word.length>2)||p.title;
-  const chars=Array.from(source);
-  return chars.length>10?chars.slice(0,9).join("")+"…":source;
+  return p.short?.trim()||String(fullTitle(p)).split(/\s+/).find(word=>word.length>2)||p.title;
+}
+const titleMeasure=document.createElement("canvas").getContext("2d");
+function wrapLabel(value,maxWidth){
+  if(titleMeasure)titleMeasure.font='700 14px "Geist","Inter","Noto Sans CJK SC",system-ui,sans-serif';
+  const measure=text=>titleMeasure?titleMeasure.measureText(text).width:Array.from(text).length*14;
+  const lines=[];
+  let line="";
+  for(const part of value.split(/(\s+)/).filter(Boolean)){
+    if(/^\s+$/.test(part)){
+      if(line&&measure(line+part)<=maxWidth)line+=part;
+      continue;
+    }
+    if(measure(part)>maxWidth){
+      if(line.trim())lines.push(line.trimEnd());
+      line="";
+      for(const char of Array.from(part)){
+        if(line&&measure(line+char)>maxWidth){lines.push(line);line=char}else line+=char;
+      }
+    }else if(line&&measure(line+part)>maxWidth){
+      lines.push(line.trimEnd());line=part;
+    }else line+=part;
+  }
+  if(line.trim()||!lines.length)lines.push(line.trimEnd());
+  return lines;
 }
 let db=validate({papers:seed.papers,edges:seed.edges}), selected=null, editing=null, focus=false, zoom=1;
 let multiSelect=false, selectedPaperIds=new Set();
@@ -198,9 +220,9 @@ function togglePaperSelection(id){
     selectedPaperIds.size?{type:"paper",id:selectedPaperIds.values().next().value}:null;
   render();
 }
-const cardWidth=260, cardHeight=66;
-const sectionWidth=600, sectionGap=180, rowGap=172, margin=64;
-const slotHeight=91, firstCardY=76;
+const cardWidth=380, baseCardHeight=66, cardGap=16;
+const sectionWidth=840, sectionGap=180, rowGap=172, margin=64;
+const firstCardY=76, titleLineHeight=18;
 
 function renderGraph(){
   const view=$("graph");
@@ -215,14 +237,25 @@ function renderGraph(){
   const allowed=db.papers.filter(p=>(!topic||p.topic===topic)&&(!keep||keep.has(p.id))&&
     (!query||[p.title,p.short,fullTitle(p),p.year,displayVenue(p),p.question,p.method,p.source].some(s=>(s||"").toLowerCase().includes(query))));
   const shown=groups.map(g=>({...g,papers:allowed.filter(p=>p.topic===g.id)})).filter(g=>g.papers.length);
-  const maxColumns=viewWidth>=1508?2:1;
+  const titleLines=new Map(allowed.map(p=>[p.id,wrapLabel(shortLabel(p),cardWidth-46)]));
+  const paperHeight=p=>baseCardHeight+Math.max(0,titleLines.get(p.id).length-1)*titleLineHeight;
+  for(const g of shown){
+    g.rowOffsets=[];
+    let offset=firstCardY;
+    for(let i=0;i<g.papers.length;i+=2){
+      g.rowOffsets.push(offset);
+      const rowHeight=Math.max(paperHeight(g.papers[i]),paperHeight(g.papers[i+1]||g.papers[i]));
+      offset+=rowHeight+cardGap;
+    }
+    g.sectionHeight=offset-cardGap+27;
+  }
+  const maxColumns=viewWidth>=2020?2:1;
   const columns=Math.min(shown.length||1,maxColumns);
   const rowHeights=[];
   const candidate=new Map();
   const width=2*margin+columns*sectionWidth+(columns-1)*sectionGap;
   for(let i=0;i<shown.length;i+=columns){
-    const cardRows=Math.max(...shown.slice(i,i+columns).map(g=>Math.ceil(g.papers.length/2)));
-    rowHeights.push(firstCardY+(cardRows-1)*slotHeight+cardHeight+27);
+    rowHeights.push(Math.max(...shown.slice(i,i+columns).map(g=>g.sectionHeight)));
   }
   const height=rowHeights.reduce((sum,h)=>sum+h+rowGap,2*margin-rowGap);
   const displayHeight=Math.max(150,height);
@@ -250,7 +283,7 @@ function renderGraph(){
     backgrounds.append(sv("text",{x:x+24,y:y+48,"font-size":12,class:"group-sub"},g.subtitle));
     g.papers.forEach((p,j)=>{
       const col=j%2;
-      candidate.set(p.id,{x:x+(col?320:20),y:y+firstCardY+Math.floor(j/2)*slotHeight,col,section,g,p});
+      candidate.set(p.id,{x:x+(col?440:20),y:y+g.rowOffsets[Math.floor(j/2)],h:paperHeight(p),lines:titleLines.get(p.id),col,section,g,p});
     });
     if(c===columns-1)y+=section.h+rowGap;
   }
@@ -279,7 +312,7 @@ function renderGraph(){
     const step=Math.min(10,40/Math.max(1,list.length-1));
     list.forEach((p,i)=>{
       p.index=i;
-      p.y=p.node.y+cardHeight/2+(i-(list.length-1)/2)*step;
+      p.y=p.node.y+p.node.h/2+(i-(list.length-1)/2)*step;
     });
   }
   const orderedRoutes=[...routes.filter(r=>!hot(r.e)),...routes.filter(r=>hot(r.e))];
@@ -300,15 +333,16 @@ function renderGraph(){
     activate(g,()=>setSelection("edge",e.id));
     svg.append(g);
   }
-  for(const {x,y,g,p} of candidate.values()){
+  for(const {x,y,h,lines,g,p} of candidate.values()){
     const neighbor=nodesWithActiveEdges.has(p.id)&&!active(p.id);
     const metaLabel=displayYear(p)+" · "+displayVenue(p);
     const node=sv("g",{class:neighbor?"paper neighbor":"paper",role:"button",tabindex:0,
       "aria-label":shortLabel(p)+" · "+metaLabel+" · "+fullTitle(p),"aria-pressed":active(p.id),"data-paper-id":p.id});
-    node.append(sv("rect",{x,y,width:cardWidth,height:cardHeight,rx:8,fill:"#fff",stroke:"#c9d9df"}));
+    node.append(sv("rect",{x,y,width:cardWidth,height:h,rx:8,fill:"#fff",stroke:"#c9d9df"}));
     node.append(sv("circle",{cx:x+15,cy:y+21,r:4.8,fill:g.color}));
-    const text=sv("text",{class:"paper-name",x:x+28,y:y+25,"font-size":14,fill:"#1d2e37","font-weight":700},shortLabel(p));
-    node.append(text,sv("text",{class:"paper-meta",x:x+15,y:y+50,"font-size":12,fill:"#405863","font-weight":600},metaLabel),sv("title",{},fullTitle(p)+" · "+metaLabel));
+    const text=sv("text",{class:"paper-name",x:x+28,y:y+25,"font-size":14,fill:"#1d2e37","font-weight":700},lines[0]);
+    for(const line of lines.slice(1))text.append(sv("tspan",{x:x+28,dy:titleLineHeight},line));
+    node.append(text,sv("text",{class:"paper-meta",x:x+15,y:y+50+(lines.length-1)*titleLineHeight,"font-size":12,fill:"#405863","font-weight":600},metaLabel),sv("title",{},fullTitle(p)+" · "+metaLabel));
     activate(node,()=>{
       if(multiSelect)togglePaperSelection(p.id);
       else{selectedPaperIds.clear();setSelection("paper",p.id)}
@@ -316,16 +350,6 @@ function renderGraph(){
     svg.append(node);
   }
   view.replaceChildren(svg);
-  for(const text of svg.querySelectorAll(".paper-name")){
-    const maxWidth=cardWidth-40;
-    if(text.getComputedTextLength()<=maxWidth)continue;
-    const letters=Array.from(text.textContent);
-    while(letters.length){
-      letters.pop();
-      text.textContent=letters.join("")+"…";
-      if(text.getComputedTextLength()<=maxWidth)break;
-    }
-  }
   const betweenCount=visible.filter(e=>marked.size>1&&marked.has(e.source)&&marked.has(e.target)).length;
   const multiLabel=multiSelect?` · 已选 ${selectedPaperIds.size} 篇 · 所选论文间 ${betweenCount} 条关系`:"";
   $("totals").textContent=`${db.papers.length} 篇论文 · ${db.edges.length} 条关系 · 当前显示 ${allowed.length} 篇 / ${visible.length} 条${multiLabel}`;
@@ -344,7 +368,7 @@ function routeEdge({a,b,inner,from,to}){
     .map(([x,y],i)=>(i?"L":"M")+" "+x+" "+y).join(" ");
   const lane=(from.index*3+to.index*5)%9-4;
   if(a.section===b.section){
-    const track=inner?a.section.x+300+lane*3:
+    const track=inner?a.section.x+420+lane*3:
       from.x+from.side*(8+(lane+4));
     return path([track,from.y],[track,to.y]);
   }
